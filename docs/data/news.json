@@ -114,8 +114,8 @@
       "language": "ZH",
       "note": "Google News HK 繁體",
       "status": "ok",
-      "fetched": 48,
-      "matched": 3,
+      "fetched": 1,
+      "matched": 0,
       "message": ""
     },
     {
@@ -126,8 +126,8 @@
       "language": "ZH",
       "note": "Google News HK 繁體",
       "status": "ok",
-      "fetched": 47,
-      "matched": 3,
+      "fetched": 1,
+      "matched": 1,
       "message": ""
     },
     {
@@ -162,7 +162,7 @@
       "language": "ZH",
       "note": "HK01 專屬檢索",
       "status": "ok",
-      "fetched": 100,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -222,7 +222,7 @@
       "language": "ZH",
       "note": "明報專屬檢索",
       "status": "ok",
-      "fetched": 100,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -282,7 +282,7 @@
       "language": "EN",
       "note": "UN OCHA 國際人道報告",
       "status": "ok",
-      "fetched": 100,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     }
@@ -295,8 +295,8 @@
       "language": "EN",
       "note": "IG 公開帖文索引",
       "status": "ok",
-      "fetched": 100,
-      "matched": 1,
+      "fetched": 9,
+      "matched": 0,
       "message": ""
     },
     {
@@ -317,7 +317,7 @@
       "language": "EN",
       "note": "IG 各國分會公開帖文",
       "status": "ok",
-      "fetched": 100,
+      "fetched": 37,
       "matched": 0,
       "message": ""
     },
@@ -328,7 +328,7 @@
       "language": "EN",
       "note": "LinkedIn 公開帖文",
       "status": "ok",
-      "fetched": 3,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -350,7 +350,7 @@
       "language": "EN",
       "note": "LinkedIn 全球分會",
       "status": "ok",
-      "fetched": 13,
+      "fetched": 2,
       "matched": 0,
       "message": ""
     },
@@ -416,7 +416,7 @@
       "language": "EN",
       "note": "歐美澳分會官網",
       "status": "ok",
-      "fetched": 1,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     }
