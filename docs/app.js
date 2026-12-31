@@ -2,7 +2,7 @@
   'use strict';
 
   const DATA_URL = './data/news.json';
-  const STAR_KEY = 'wv_china_dual_monitor_starred_v1';
+  const STAR_KEY = 'wv_china_media_monitor_starred_v1';
   const PAGE_SIZE = 30;
 
   const RISK_ORDER = ['high', 'watch', 'positive', 'neutral'];
@@ -15,14 +15,12 @@
 
   const state = {
     data: null,
-    activeTab: 'media',     // media | offices
-    subFilter: 'all',       // media: all|hk|overseas ; offices: all|instagram|linkedin|facebook|website
-    officeId: 'all',        // WV office filter on offices tab
+    subFilter: 'all',       // all | hk | overseas
     riskLevel: 'all',
     riskOnly: false,
     region: 'all',
     topic: 'all',
-    entity: 'all',          // outlet (media) or office_label (offices)
+    entity: 'all',          // outlet
     timeRange: 'all',
     monthBucket: null,
     search: '',
@@ -95,34 +93,23 @@
     showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
-  function currentCollection() {
-    if (!state.data) return [];
-    return state.activeTab === 'media'
-      ? (state.data.articles || [])
-      : (state.data.office_posts || []);
+  function allArticles() {
+    return (state.data && Array.isArray(state.data.articles)) ? state.data.articles : [];
   }
 
   function getFilteredItems(opts = {}) {
-    const items = currentCollection();
+    const items = allArticles();
     const ignoreBucket = Boolean(opts.ignoreBucket);
     const cutoff = timeCutoffMs(state.timeRange);
     const q = state.search.trim().toLowerCase();
 
     return items.filter((item) => {
-      if (state.activeTab === 'media') {
-        if (state.subFilter !== 'all' && item.group !== state.subFilter) return false;
-      } else {
-        if (state.subFilter !== 'all' && item.channel !== state.subFilter) return false;
-        if (state.officeId !== 'all' && item.office_id !== state.officeId) return false;
-      }
+      if (state.subFilter !== 'all' && item.group !== state.subFilter) return false;
       if (state.riskOnly && item.risk_level !== 'high' && item.risk_level !== 'watch') return false;
       if (state.riskLevel !== 'all' && item.risk_level !== state.riskLevel) return false;
       if (state.region !== 'all' && !(item.priority_regions || []).includes(state.region)) return false;
       if (state.topic !== 'all' && !(item.topics || [item.topic]).includes(state.topic)) return false;
-      if (state.entity !== 'all') {
-        const ent = state.activeTab === 'media' ? item.outlet : item.office_label;
-        if (ent !== state.entity) return false;
-      }
+      if (state.entity !== 'all' && item.outlet !== state.entity) return false;
       if (state.starredOnly && !state.starred.has(item.id)) return false;
       if (cutoff > 0) {
         const ts = new Date(item.published_at).getTime();
@@ -134,8 +121,6 @@
           item.title,
           item.summary,
           item.outlet,
-          item.office_label,
-          item.channel_label,
           item.domain,
           ...(item.matched_keywords || []),
           ...(item.priority_labels || []),
@@ -151,26 +136,20 @@
     const d = state.data;
     document.getElementById('last-updated').textContent = d.updated_at_hkt || formatHkt(d.updated_at);
     document.getElementById('footer-updated').textContent = `最後同步：${d.updated_at_hkt || formatHkt(d.updated_at)}`;
-    document.getElementById('tab-count-media').textContent = (d.articles || []).length;
-    document.getElementById('tab-count-offices').textContent = (d.office_posts || []).length;
 
     const mh = Array.isArray(d.source_health) ? d.source_health : [];
-    const oh = Array.isArray(d.office_source_health) ? d.office_source_health : [];
-    const allH = [...mh, ...oh];
-    const okCnt = allH.filter((h) => h.status === 'ok').length;
-    const errCnt = allH.filter((h) => h.status === 'error').length;
+    const okCnt = mh.filter((h) => h.status === 'ok').length;
+    const errCnt = mh.filter((h) => h.status === 'error').length;
     const dot = document.getElementById('health-dot');
     dot.classList.remove('warn', 'err');
     if (errCnt > 0 && okCnt === 0) dot.classList.add('err');
     else if (errCnt > 0) dot.classList.add('warn');
-    document.getElementById('sources-summary').textContent = `${okCnt}/${allH.length} 正常`;
+    document.getElementById('sources-summary').textContent = `${okCnt}/${mh.length} 正常`;
     document.getElementById('modal-sources-sub').textContent =
-      `上次掃描：${d.updated_at_hkt || formatHkt(d.updated_at)} · 傳媒 ${mh.length} 組 ＋ 全球分會 ${oh.length} 組`;
+      `上次掃描：${d.updated_at_hkt || formatHkt(d.updated_at)} · 共 ${mh.length} 組傳媒監察來源`;
 
-    const renderRows = (list, isOffice) => list.map((h) => {
-      const cat = isOffice
-        ? ({ instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', website: '分會官網' }[h.channel] || h.channel)
-        : (h.group === 'hk' ? '香港傳媒' : '海外傳媒');
+    document.getElementById('sources-tbody').innerHTML = mh.map((h) => {
+      const cat = h.group === 'hk' ? '香港傳媒' : '海外傳媒';
       const cls = h.status === 'ok' ? 'status-ok' : h.status === 'error' ? 'status-error' : 'status-skipped';
       const txt = h.status === 'ok' ? '正常' : h.status === 'error' ? '異常' : '停用';
       return `
@@ -185,34 +164,14 @@
         </tr>
       `;
     }).join('');
-
-    document.getElementById('sources-tbody').innerHTML = renderRows(mh, false);
-    document.getElementById('office-sources-tbody').innerHTML = renderRows(oh, true);
   }
 
   function renderSubFilterSegmented() {
-    const wrap = document.getElementById('subfilter-segmented');
-    const options = state.activeTab === 'media'
-      ? [
-          { id: 'all', label: '全部傳媒' },
-          { id: 'hk', label: '香港傳媒' },
-          { id: 'overseas', label: '海外傳媒' },
-        ]
-      : [
-          { id: 'all', label: '全部渠道' },
-          { id: 'instagram', label: 'Instagram' },
-          { id: 'linkedin', label: 'LinkedIn' },
-          { id: 'facebook', label: 'Facebook' },
-          { id: 'website', label: '分會官網' },
-        ];
-    wrap.innerHTML = options.map((o) => `
-      <button type="button" class="seg-btn ${state.subFilter === o.id ? 'active' : ''}" data-sub="${o.id}" role="tab" aria-selected="${state.subFilter === o.id}">
-        ${escHtml(o.label)}
-      </button>
-    `).join('');
-
-    document.getElementById('tab-bd-entity').textContent = state.activeTab === 'media' ? '傳媒' : '分會';
-    document.getElementById('office-chips-bar').hidden = state.activeTab !== 'offices';
+    document.querySelectorAll('#subfilter-segmented [data-sub]').forEach((btn) => {
+      const active = btn.dataset.sub === state.subFilter;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
   }
 
   function renderKpis(filtered) {
@@ -221,46 +180,29 @@
     const last7 = filtered.filter((a) => new Date(a.published_at).getTime() >= now - 7 * 86400000).length;
     const hi = filtered.filter((a) => a.risk_level === 'high').length;
     const wa = filtered.filter((a) => a.risk_level === 'watch').length;
+    const hk = filtered.filter((a) => a.group === 'hk').length;
+    const os = filtered.filter((a) => a.group === 'overseas').length;
+
+    const counts = {};
+    filtered.forEach((a) => { const k = a.outlet || '未知'; counts[k] = (counts[k] || 0) + 1; });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
 
     document.getElementById('kpi-total').textContent = filtered.length.toLocaleString('zh-HK');
+    document.getElementById('kpi-split').textContent = `香港傳媒 ${hk} · 海外傳媒 ${os}`;
     document.getElementById('kpi-risk').textContent = (hi + wa).toLocaleString('zh-HK');
     document.getElementById('kpi-risk-note').textContent = `高風險 ${hi} · 需關注 ${wa}`;
     document.getElementById('kpi-30d').textContent = last30.toLocaleString('zh-HK');
     document.getElementById('kpi-7d-note').textContent = `過去 7 日：${last7} 則`;
+    document.getElementById('kpi-entities').textContent = Object.keys(counts).length;
+    document.getElementById('kpi-top-entity').textContent = top ? `最常報導：${top[0]} (${top[1]})` : '最常報導：—';
 
-    if (state.activeTab === 'media') {
-      const hk = filtered.filter((a) => a.group === 'hk').length;
-      const os = filtered.filter((a) => a.group === 'overseas').length;
-      const counts = {};
-      filtered.forEach((a) => { const k = a.outlet || '未知'; counts[k] = (counts[k] || 0) + 1; });
-      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-      document.getElementById('kpi-lbl-1').textContent = '符合條件報導';
-      document.getElementById('kpi-split').textContent = `香港傳媒 ${hk} · 海外傳媒 ${os}`;
-      document.getElementById('kpi-lbl-4').textContent = '涵蓋傳媒機構';
-      document.getElementById('kpi-entities').textContent = Object.keys(counts).length;
-      document.getElementById('kpi-top-entity').textContent = top ? `最常報導：${top[0]} (${top[1]})` : '最常報導：—';
-    } else {
-      const ig = filtered.filter((p) => p.channel === 'instagram').length;
-      const li = filtered.filter((p) => p.channel === 'linkedin').length;
-      const fb = filtered.filter((p) => p.channel === 'facebook').length;
-      const web = filtered.filter((p) => p.channel === 'website').length;
-      const counts = {};
-      filtered.forEach((p) => { const k = p.office_label || '其他分會'; counts[k] = (counts[k] || 0) + 1; });
-      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-      document.getElementById('kpi-lbl-1').textContent = '分會動態帖文';
-      document.getElementById('kpi-split').textContent = `IG ${ig} · LI ${li} · FB ${fb} · 官網 ${web}`;
-      document.getElementById('kpi-lbl-4').textContent = '涉及全球分會';
-      document.getElementById('kpi-entities').textContent = Object.keys(counts).length;
-      document.getElementById('kpi-top-entity').textContent = top ? `最活躍：${top[0]} (${top[1]})` : '最活躍：—';
-    }
-
-    const coll = currentCollection();
+    const coll = allArticles();
     document.getElementById('risk-total-count').textContent = coll.filter((x) => x.risk_level === 'high' || x.risk_level === 'watch').length;
     document.getElementById('starred-count').textContent = state.starred.size;
   }
 
   function renderChips() {
-    const coll = currentCollection();
+    const coll = allArticles();
     const regions = state.data.priority_regions || [];
     const rCounts = {};
     coll.forEach((x) => (x.priority_regions || []).forEach((r) => { rCounts[r] = (rCounts[r] || 0) + 1; }));
@@ -270,23 +212,10 @@
         <span class="chip-num">${rCounts[r.id] || 0}</span>
       </button>
     `).join('');
-
-    if (state.activeTab === 'offices') {
-      const offices = state.data.wv_offices || [];
-      const oCounts = {};
-      coll.forEach((x) => { oCounts[x.office_id] = (oCounts[x.office_id] || 0) + 1; });
-      const activeOffices = offices.filter((o) => (oCounts[o.id] || 0) > 0 || ['wv_sg', 'wv_hk', 'wv_intl', 'wv_my'].includes(o.id));
-      document.getElementById('office-chips').innerHTML = activeOffices.map((o) => `
-        <button type="button" class="kw-chip ${state.officeId === o.id ? 'active' : ''}" data-office="${escHtml(o.id)}">
-          <span>${escHtml(o.label)}</span>
-          <span class="chip-num">${oCounts[o.id] || 0}</span>
-        </button>
-      `).join('');
-    }
   }
 
   function renderRiskPills() {
-    const coll = currentCollection();
+    const coll = allArticles();
     const counts = { all: coll.length, high: 0, watch: 0, positive: 0, neutral: 0 };
     coll.forEach((x) => { if (counts[x.risk_level] !== undefined) counts[x.risk_level] += 1; });
 
@@ -307,12 +236,8 @@
       const rObj = (state.data.priority_regions || []).find((r) => r.id === state.region);
       tags.push({ label: `省市：${rObj ? rObj.label : state.region}`, clear: () => { state.region = 'all'; } });
     }
-    if (state.officeId !== 'all') {
-      const oObj = (state.data.wv_offices || []).find((o) => o.id === state.officeId);
-      tags.push({ label: `分會：${oObj ? oObj.label : state.officeId}`, clear: () => { state.officeId = 'all'; } });
-    }
     if (state.topic !== 'all') tags.push({ label: `議題：${state.data.topics?.[state.topic]?.label_zh || state.topic}`, clear: () => { state.topic = 'all'; } });
-    if (state.entity !== 'all') tags.push({ label: `${state.activeTab === 'media' ? '傳媒' : '分會'}：${state.entity}`, clear: () => { state.entity = 'all'; } });
+    if (state.entity !== 'all') tags.push({ label: `傳媒：${state.entity}`, clear: () => { state.entity = 'all'; } });
     if (state.monthBucket) tags.push({ label: `月份：${state.monthBucket}`, clear: () => { state.monthBucket = null; } });
     if (state.starredOnly) tags.push({ label: '★ 已標記', clear: () => { state.starredOnly = false; } });
     if (state.search.trim()) tags.push({ label: `搜尋：${state.search.trim()}`, clear: () => { state.search = ''; document.getElementById('search-input').value = ''; } });
@@ -328,7 +253,6 @@
     }));
     document.getElementById('btn-clear-all')?.addEventListener('click', () => {
       state.subFilter = 'all';
-      state.officeId = 'all';
       state.riskLevel = 'all';
       state.riskOnly = false;
       state.region = 'all';
@@ -345,14 +269,6 @@
 
   function renderTimeline() {
     const items = getFilteredItems({ ignoreBucket: true });
-    const isMedia = state.activeTab === 'media';
-    document.getElementById('timeline-title').textContent = isMedia
-      ? '過去 12 個月報導趨勢（香港傳媒 vs 海外傳媒）'
-      : '過去 12 個月分會動態趨勢（社媒 IG/LI/FB vs 分會官網）';
-    document.getElementById('timeline-legend').innerHTML = isMedia
-      ? '<span class="legend-item"><i class="swatch swatch-hk"></i>香港傳媒</span><span class="legend-item"><i class="swatch swatch-overseas"></i>海外傳媒</span>'
-      : '<span class="legend-item"><i class="swatch swatch-social"></i>社媒（IG/LI/FB）</span><span class="legend-item"><i class="swatch swatch-web"></i>分會官網</span>';
-
     const now = new Date();
     const buckets = [];
     for (let i = 11; i >= 0; i -= 1) {
@@ -364,18 +280,12 @@
     items.forEach((x) => {
       const k = hktMonthKey(x.published_at);
       if (!map[k]) return;
-      if (isMedia) {
-        if (x.group === 'hk') map[k].a += 1; else map[k].b += 1;
-      } else {
-        if (x.channel === 'website') map[k].b += 1; else map[k].a += 1;
-      }
+      if (x.group === 'hk') map[k].a += 1; else map[k].b += 1;
     });
 
     const maxVal = Math.max(1, ...buckets.map((b) => b.a + b.b));
     const wrap = document.getElementById('timeline-chart');
     const tooltip = document.getElementById('chart-tooltip');
-    const clsA = isMedia ? 'bar-seg-a' : 'bar-seg-social';
-    const clsB = isMedia ? 'bar-seg-b' : 'bar-seg-web';
 
     wrap.innerHTML = buckets.map((b) => {
       const tot = b.a + b.b;
@@ -385,8 +295,8 @@
         <div class="bar-col ${state.monthBucket === b.key ? 'selected' : ''}" data-bucket="${b.key}" data-a="${b.a}" data-b="${b.b}">
           <div class="bar-stack">
             ${tot === 0 ? '<div class="bar-seg-zero"></div>' : `
-              ${b.a > 0 ? `<div class="${clsA}" style="height:${Math.max(4, hA)}px"></div>` : ''}
-              ${b.b > 0 ? `<div class="${clsB}" style="height:${Math.max(4, hB)}px"></div>` : ''}
+              ${b.a > 0 ? `<div class="bar-seg-a" style="height:${Math.max(4, hA)}px"></div>` : ''}
+              ${b.b > 0 ? `<div class="bar-seg-b" style="height:${Math.max(4, hB)}px"></div>` : ''}
             `}
           </div>
           <span class="bar-label">${b.label}</span>
@@ -405,8 +315,7 @@
         const k = col.dataset.bucket;
         const a = Number(col.dataset.a);
         const b = Number(col.dataset.b);
-        const lbls = isMedia ? ['香港傳媒', '海外傳媒'] : ['社媒(IG/LI/FB)', '分會官網'];
-        tooltip.innerHTML = `<strong>${k}</strong><br>${lbls[0]}：${a}｜${lbls[1]}：${b}<br>合計：${a + b} 則`;
+        tooltip.innerHTML = `<strong>${k}</strong><br>香港傳媒：${a}｜海外傳媒：${b}<br>合計：${a + b} 則`;
         tooltip.style.left = `${Math.min(window.innerWidth - 200, e.clientX + 12)}px`;
         tooltip.style.top = `${Math.max(12, e.clientY - 58)}px`;
         tooltip.hidden = false;
@@ -439,7 +348,7 @@
     } else {
       const counts = {};
       filtered.forEach((x) => {
-        const k = state.activeTab === 'media' ? (x.outlet || '未知傳媒') : (x.office_label || '其他分會');
+        const k = x.outlet || '未知傳媒';
         counts[k] = (counts[k] || 0) + 1;
       });
       rows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 7).map(([name, cnt]) => ({
@@ -469,11 +378,10 @@
 
   function renderFeed(filtered) {
     const list = document.getElementById('feed-list');
-    const isMedia = state.activeTab === 'media';
-    document.getElementById('feed-count').textContent = `顯示 ${Math.min(state.visibleCount, filtered.length)} / 共 ${filtered.length} 則${isMedia ? '符合條件報導' : '分會動態'}`;
+    document.getElementById('feed-count').textContent = `顯示 ${Math.min(state.visibleCount, filtered.length)} / 共 ${filtered.length} 則符合條件報導`;
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="empty-state"><strong>目前條件下暫無項目</strong><br>可嘗試切換「全部收錄（近 2 年）」或清除部分篩選條件。</div>`;
+      list.innerHTML = `<div class="empty-state"><strong>目前條件下暫無符合報導</strong><br>可嘗試切換「全部收錄（近 2 年）」或清除部分篩選條件。</div>`;
       document.getElementById('load-more-wrap').hidden = true;
       return;
     }
@@ -491,18 +399,11 @@
       const triggersHtml = (item.risk_triggers || []).slice(0, 4).map((t) => `<span class="trigger-mini ${triggerCls}">${escHtml(t)}</span>`).join('');
       const kwHtml = (item.matched_keywords || []).map((k) => `<span class="kw-mini">${escHtml(k)}</span>`).join('');
 
-      const leadBadges = isMedia
-        ? `<span class="badge ${item.group === 'hk' ? 'badge-hk' : 'badge-overseas'}">${escHtml(item.group_label || '傳媒')}</span>`
-        : `<span class="badge badge-${escHtml(item.channel || 'website')}">${escHtml(item.channel_label || '分會官網')}</span>
-           <span class="badge badge-office">${escHtml(item.office_label || 'World Vision')}</span>`;
-
-      const authorText = isMedia ? (item.outlet || 'Media') : (item.office_label || 'World Vision');
-
       return `
         <article class="post-card risk-${escHtml(item.risk_level || 'neutral')}">
           <div class="post-top">
             <div class="post-badges">
-              ${leadBadges}
+              <span class="badge ${item.group === 'hk' ? 'badge-hk' : 'badge-overseas'}">${escHtml(item.group_label || '傳媒')}</span>
               <span class="badge ${riskCls}">${escHtml(riskLbl)}</span>
               <span class="badge badge-topic">${escHtml(topicLbl)}</span>
               ${regionBadges}
@@ -516,7 +417,7 @@
           ${item.summary ? `<p class="post-summary">${escHtml(item.summary)}</p>` : ''}
           <div class="post-footer">
             <div class="post-author-row">
-              <span class="author-name">${escHtml(authorText)}</span>
+              <span class="author-name">${escHtml(item.outlet || 'Media')}</span>
               ${item.domain ? `<span>· ${escHtml(item.domain)}</span>` : ''}
               <div class="post-tags-row">${kwHtml}${triggersHtml}</div>
             </div>
@@ -539,8 +440,7 @@
   }
 
   function buildDigestText(mode) {
-    const coll = currentCollection();
-    const isMedia = state.activeTab === 'media';
+    const coll = allArticles();
     let items = [];
     if (mode === 'filtered') items = getFilteredItems();
     else if (mode === 'risk') items = coll.filter((x) => x.risk_level === 'high' || x.risk_level === 'watch');
@@ -550,16 +450,20 @@
     const prio = { high: 1, watch: 2, positive: 3, neutral: 4 };
     items = [...items].sort((a, b) => (prio[a.risk_level] || 9) - (prio[b.risk_level] || 9) || String(b.published_at).localeCompare(String(a.published_at)));
 
-    const titleHead = isMedia ? '【World Vision China 港媒及海外傳媒監察簡報】' : '【World Vision 全球各國分會・中國內地工作動態簡報】';
-    const lines = [titleHead, `整理時間：${formatHkt(new Date().toISOString())}`, `收錄數量：共 ${items.length} 則`, '========================================', ''];
+    const lines = [
+      '【World Vision China 香港及海外傳媒監察簡報】',
+      `整理時間：${formatHkt(new Date().toISOString())}`,
+      `收錄報導：共 ${items.length} 則`,
+      '========================================',
+      '',
+    ];
     if (!items.length) {
-      lines.push('（此範圍內暫無項目）');
+      lines.push('（此範圍內暫無報導）');
     } else {
       items.slice(0, 40).forEach((x, idx) => {
-        const tag = isMedia ? x.group_label : `${x.office_label} · ${x.channel_label}`;
         const pr = (x.priority_labels || []).join('、');
-        lines.push(`${idx + 1}. [${RISK_META[x.risk_level]?.label || ''}｜${tag}] ${x.title}`);
-        lines.push(`   來源：${isMedia ? x.outlet : x.office_label} ｜ 時間：${formatHkt(x.published_at)}` + (pr ? ` ｜ 省市：${pr}` : ''));
+        lines.push(`${idx + 1}. [${RISK_META[x.risk_level]?.label || ''}｜${x.group_label || '傳媒'}] ${x.title}`);
+        lines.push(`   傳媒：${x.outlet} ｜ 時間：${formatHkt(x.published_at)}` + (pr ? ` ｜ 省市：${pr}` : ''));
         if (x.summary) lines.push(`   摘要：${x.summary.slice(0, 150)}`);
         lines.push(`   連結：${x.url}`);
         lines.push('');
@@ -571,17 +475,14 @@
   function exportCsv() {
     const rows = getFilteredItems();
     if (!rows.length) { showToast('目前無資料可匯出'); return; }
-    const isMedia = state.activeTab === 'media';
-    const headers = isMedia
-      ? ['發佈時間(HKT)', '分類', '傳媒', '風險等級', '議題', '重點省市', '標題', '摘要', '原文連結']
-      : ['發佈時間(HKT)', '渠道', 'World Vision 分會', '風險／情緒', '議題', '重點省市', '標題', '摘要', '原文連結'];
+    const headers = ['發佈時間(HKT)', '分類', '傳媒', '風險等級', '議題', '重點省市', '標題', '摘要', '原文連結'];
     const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const lines = [headers.map(escCsv).join(',')];
     rows.forEach((x) => {
       lines.push([
         formatHkt(x.published_at),
-        isMedia ? x.group_label : x.channel_label,
-        isMedia ? x.outlet : x.office_label,
+        x.group_label,
+        x.outlet,
         x.risk_label_zh,
         state.data.topics?.[x.topic]?.label_zh || x.topic,
         (x.priority_labels || []).join(' / '),
@@ -593,7 +494,7 @@
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `wv-china-${state.activeTab}-${hktDateKey(new Date().toISOString())}.csv`;
+    a.download = `wv-china-media-${hktDateKey(new Date().toISOString())}.csv`;
     a.click();
     URL.revokeObjectURL(a.href);
     showToast(`已匯出 ${rows.length} 筆 CSV`);
@@ -601,11 +502,6 @@
 
   function renderAll() {
     if (!state.data) return;
-    document.querySelectorAll('.primary-tab').forEach((t) => {
-      const active = t.dataset.tab === state.activeTab;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
-    });
     document.getElementById('btn-risk-only').setAttribute('aria-pressed', String(state.riskOnly));
     document.getElementById('btn-starred-only').setAttribute('aria-pressed', String(state.starredOnly));
 
@@ -621,21 +517,6 @@
   }
 
   function bindEvents() {
-    document.querySelectorAll('.primary-tab').forEach((btn) => btn.addEventListener('click', () => {
-      if (state.activeTab === btn.dataset.tab) return;
-      state.activeTab = btn.dataset.tab;
-      state.subFilter = 'all';
-      state.officeId = 'all';
-      state.riskLevel = 'all';
-      state.riskOnly = false;
-      state.region = 'all';
-      state.topic = 'all';
-      state.entity = 'all';
-      state.monthBucket = null;
-      state.visibleCount = PAGE_SIZE;
-      renderAll();
-    }));
-
     document.getElementById('subfilter-segmented').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-sub]');
       if (!btn) return;
@@ -648,14 +529,6 @@
       const btn = e.target.closest('[data-region]');
       if (!btn) return;
       state.region = state.region === btn.dataset.region ? 'all' : btn.dataset.region;
-      state.visibleCount = PAGE_SIZE;
-      renderAll();
-    });
-
-    document.getElementById('office-chips').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-office]');
-      if (!btn) return;
-      state.officeId = state.officeId === btn.dataset.office ? 'all' : btn.dataset.office;
       state.visibleCount = PAGE_SIZE;
       renderAll();
     });

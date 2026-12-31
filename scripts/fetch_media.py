@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Zero-API-key monitor for:
-  1. Hong Kong & Overseas Media coverage of World Vision's work in Mainland China
-  2. World Vision Offices worldwide (Singapore, Hong Kong, China, International/East Asia,
-     Malaysia, Canada, Australia, UK, US) mentioning China work on Instagram, LinkedIn,
-     Facebook, and Official Office Websites.
+"""Zero-API-key monitor for Hong Kong & Overseas Media coverage of World Vision's
+work in Mainland China (including direct HKEJ full-text search & manual clippings).
 
 Pure Python 3.12 standard library — zero pip dependencies, zero API keys required.
 Outputs:
-  - docs/data/news.json   (media articles + WV office posts + health)
+  - docs/data/news.json   (media articles + source health)
   - docs/data/alerts.xml  (RSS 2.0 feed for Outlook / RSS readers)
 """
 
@@ -32,7 +29,6 @@ from xml.sax.saxutils import escape as xml_escape
 
 from classifier import (
     enrich_media_article,
-    enrich_office_post,
     extract_host,
     has_stale_title_year,
     is_excluded_media_domain,
@@ -417,11 +413,10 @@ def is_stale_url(url: str, min_year: int) -> bool:
     return False
 
 
-def write_alerts_rss(articles: list[dict[str, Any]], office_posts: list[dict[str, Any]], dashboard_url: str, now: dt.datetime) -> None:
+def write_alerts_rss(articles: list[dict[str, Any]], dashboard_url: str, now: dt.datetime) -> None:
     alert_items = [a for a in articles if a.get("risk_level") in ("high", "watch")]
     if not alert_items:
-        alert_items = (articles[:15] + office_posts[:15])
-        alert_items.sort(key=lambda x: str(x.get("published_at", "")), reverse=True)
+        alert_items = articles[:25]
 
     link_base = dashboard_url.rstrip("/") or DEFAULT_DASHBOARD_URL.rstrip("/")
     build_date = email.utils.format_datetime(now)
@@ -430,11 +425,11 @@ def write_alerts_rss(articles: list[dict[str, Any]], office_posts: list[dict[str
     for a in alert_items[:50]:
         pub_dt = parse_date(a.get("published_at")) or now
         pub_rfc = email.utils.format_datetime(pub_dt)
-        tag = a.get("group_label") or f"{a.get('office_label', 'WV')} · {a.get('channel_label', '')}"
+        tag = a.get("group_label") or "傳媒"
         title = f"[{a.get('risk_label_zh', '')} · {tag}] {a.get('title', '')}"
         pr = " / ".join(a.get("priority_labels") or [])
         desc_parts = [
-            f"來源：{a.get('outlet') or a.get('office_label', '')}（{tag}）",
+            f"來源：{a.get('outlet', '')}（{tag}）",
             f"重點省市：{pr}" if pr else "",
             a.get("summary", ""),
         ]
@@ -453,9 +448,9 @@ def write_alerts_rss(articles: list[dict[str, Any]], office_posts: list[dict[str
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<rss version="2.0">\n'
         "  <channel>\n"
-        "    <title>World Vision China 港媒、海外傳媒及全球分會監察</title>\n"
+        "    <title>World Vision China 香港及海外傳媒監察</title>\n"
         f"    <link>{xml_escape(link_base)}/</link>\n"
-        "    <description>自動追蹤香港與海外傳媒及 World Vision 各國分會關於中國內地工作之最新報導與社媒動態。</description>\n"
+        "    <description>自動追蹤香港與海外傳媒關於世界宣明會中國內地工作之最新報導與風險動態。</description>\n"
         "    <language>zh-Hant</language>\n"
         f"    <lastBuildDate>{build_date}</lastBuildDate>\n"
         + ("\n".join(rows) + "\n" if rows else "")
@@ -479,7 +474,6 @@ def main() -> int:
     cutoff = now - dt.timedelta(days=max_age_days)
 
     existing_media: dict[str, dict[str, Any]] = {}
-    existing_office: dict[str, dict[str, Any]] = {}
     if OUTPUT_PATH.exists():
         try:
             old = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
@@ -487,10 +481,6 @@ def main() -> int:
                 nt = normalize_title(str(a.get("title") or ""))
                 if nt:
                     existing_media[nt] = a
-            for p in old.get("office_posts", []):
-                nt = normalize_title(str(p.get("title") or ""))
-                if nt:
-                    existing_office[nt] = p
         except Exception:
             pass
 
@@ -685,141 +675,24 @@ def main() -> int:
     final_media = sorted(merged_media.values(), key=lambda x: str(x.get("published_at", "")), reverse=True)
     final_media = final_media[: int(cfg.get("max_articles", 800))]
 
-    # ------------------------------------------------------------------
-    # TAB 2: World Vision Offices (Instagram / LinkedIn / Facebook / Web)
-    # ------------------------------------------------------------------
-    office_health: list[dict[str, Any]] = []
-    merged_office: dict[str, dict[str, Any]] = {}
-    for nt, prev in existing_office.items():
-        if has_stale_title_year(prev.get("title", ""), min_year) or is_stale_url(prev.get("url", ""), min_year):
-            continue
-        rechecked = enrich_office_post(prev, cfg)
-        pub_dt = parse_date(rechecked.get("published_at")) or now
-        if rechecked["china_work_relevant"] and pub_dt >= cutoff and pub_dt.year >= min_year:
-            merged_office[nt] = rechecked
-
-    checked_office_misses: set[str] = set()
-    office_new = 0
-    for src in cfg.get("office_sources", []):
-        h = {
-            "id": src["id"],
-            "name": src["name"],
-            "channel": src.get("channel", "website"),
-            "language": src.get("language", "EN"),
-            "note": src.get("note", "Google News RSS"),
-            "status": "skipped",
-            "fetched": 0,
-            "matched": 0,
-            "message": "",
-        }
-        if not src.get("enabled", True):
-            office_health.append(h)
-            continue
-
-        time.sleep(1.1)
-        try:
-            raw_items = parse_rss_items(fetch_xml(build_gnews_url(src, lookback), timeout=18), src, now)
-            h["status"] = "ok"
-            h["fetched"] = len(raw_items)
-        except Exception as exc:
-            h["status"] = "error"
-            h["message"] = str(exc)[:140]
-            office_health.append(h)
-            continue
-
-        raw_items.sort(key=lambda x: str(x.get("published_at", "")), reverse=True)
-        matched_here = 0
-        src_dec = 0
-        src_body = 0
-
-        for item in raw_items:
-            if has_stale_title_year(item["title"], min_year):
-                continue
-            pub_dt = parse_date(item.get("published_at")) or now
-            if pub_dt < cutoff or pub_dt.year < min_year:
-                continue
-
-            nt = normalize_title(item["title"])
-            if not nt or nt in checked_office_misses:
-                continue
-            if nt in merged_office:
-                matched_here += 1
-                continue
-
-            direct_url = item["url"]
-            if GNEWS_HOST_RE.match(direct_url) and src_dec < per_source_decode:
-                decoded = decode_gnews_url(direct_url, timeout=10)
-                if decoded != direct_url:
-                    direct_url = decoded
-                    src_dec += 1
-                    time.sleep(0.12)
-            item["url"] = direct_url
-
-            if is_stale_url(direct_url, min_year):
-                checked_office_misses.add(nt)
-                continue
-
-            # For social posts (IG/LI/FB), og:description often contains full post caption
-            body_lead = ""
-            if not GNEWS_HOST_RE.match(direct_url) and src_body < per_source_body:
-                meta_desc, lead, true_pub = fetch_page_details(direct_url, timeout=6)
-                src_body += 1
-                if true_pub and (true_pub < cutoff or true_pub.year < min_year):
-                    checked_office_misses.add(nt)
-                    continue
-                if true_pub and true_pub < pub_dt:
-                    item["published_at"] = true_pub.isoformat().replace("+00:00", "Z")
-                if meta_desc and len(meta_desc) > len(item.get("summary", "")):
-                    item["summary"] = meta_desc
-                body_lead = f"{meta_desc} {lead}"
-
-            item["id"] = make_item_id("office", item["title"], direct_url)
-            enriched = enrich_office_post(item, cfg, body_lead=body_lead)
-            if not enriched["china_work_relevant"]:
-                checked_office_misses.add(nt)
-                continue
-
-            host = extract_host(direct_url)
-            if host and host != "news.google.com":
-                enriched["domain"] = host
-
-            merged_office[nt] = enriched
-            matched_here += 1
-            office_new += 1
-
-        h["matched"] = matched_here
-        office_health.append(h)
-        print(f"  [office] {src['id']:21s} ok fetched={h['fetched']:3d} matched={matched_here}", flush=True)
-
-    final_office = sorted(merged_office.values(), key=lambda x: str(x.get("published_at", "")), reverse=True)
-    final_office = final_office[: int(cfg.get("max_office_posts", 800))]
-
     output = {
         "brand_name": cfg.get("brand_name", "World Vision China（世界宣明會・中國內地工作）"),
         "updated_at": now.isoformat().replace("+00:00", "Z"),
         "updated_at_hkt": now.astimezone(HKT).strftime("%Y-%m-%d %H:%M HKT"),
         "lookback_window": lookback,
         "priority_regions": [{"id": r["id"], "label": r["label"]} for r in cfg.get("priority_regions", [])],
-        "wv_offices": [{"id": o["id"], "label": o["label"]} for o in cfg.get("wv_offices", [])],
         "risk_levels": {k: {"label_zh": v["label_zh"], "priority": v["priority"]} for k, v in cfg.get("risk_levels", {}).items()},
         "topics": {k: {"label_zh": v["label_zh"]} for k, v in cfg.get("topics", {}).items()},
         "source_health": media_health,
-        "office_source_health": office_health,
         "total_articles": len(final_media),
-        "total_office_posts": len(final_office),
         "articles": final_media,
-        "office_posts": final_office,
     }
 
     OUTPUT_PATH.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_alerts_rss(final_media, final_office, dashboard_url, now)
+    write_alerts_rss(final_media, dashboard_url, now)
 
     ok_m = sum(1 for s in media_health if s["status"] == "ok")
-    ok_o = sum(1 for s in office_health if s["status"] == "ok")
-    print(
-        f"[fetch_media] done | media_ok={ok_m}/{len(media_health)} total_media={len(final_media)} (+{media_new}) "
-        f"| office_ok={ok_o}/{len(office_health)} total_office={len(final_office)} (+{office_new})"
-    )
+    print(f"[fetch_media] done | media_ok={ok_m}/{len(media_health)} total_media={len(final_media)} (+{media_new})")
     return 0
 
 

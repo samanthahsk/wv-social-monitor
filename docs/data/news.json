@@ -1,7 +1,7 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T11:36:43.745193Z",
-  "updated_at_hkt": "2026-12-31 19:36 HKT",
+  "updated_at": "2026-12-31T12:30:26.765590Z",
+  "updated_at_hkt": "2026-12-31 20:30 HKT",
   "lookback_window": "30d",
   "priority_regions": [
     {
@@ -31,40 +31,6 @@
     {
       "id": "guangdong",
       "label": "廣東"
-    }
-  ],
-  "wv_offices": [
-    {
-      "id": "wv_sg",
-      "label": "World Vision Singapore"
-    },
-    {
-      "id": "wv_hk",
-      "label": "World Vision Hong Kong"
-    },
-    {
-      "id": "wv_intl",
-      "label": "World Vision International / East Asia"
-    },
-    {
-      "id": "wv_my",
-      "label": "World Vision Malaysia"
-    },
-    {
-      "id": "wv_au",
-      "label": "World Vision Australia"
-    },
-    {
-      "id": "wv_ca",
-      "label": "World Vision Canada"
-    },
-    {
-      "id": "wv_uk",
-      "label": "World Vision UK"
-    },
-    {
-      "id": "wv_us",
-      "label": "World Vision US"
     }
   ],
   "risk_levels": {
@@ -127,7 +93,7 @@
       "note": "Google News HK 繁體",
       "status": "ok",
       "fetched": 1,
-      "matched": 1,
+      "matched": 0,
       "message": ""
     },
     {
@@ -139,7 +105,7 @@
       "note": "Google News HK 項目省市",
       "status": "ok",
       "fetched": 1,
-      "matched": 1,
+      "matched": 0,
       "message": ""
     },
     {
@@ -299,142 +265,7 @@
       "message": ""
     }
   ],
-  "office_source_health": [
-    {
-      "id": "office_ig_sg",
-      "name": "Instagram · World Vision Singapore",
-      "channel": "instagram",
-      "language": "EN",
-      "note": "IG 公開帖文索引",
-      "status": "ok",
-      "fetched": 9,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_ig_hk",
-      "name": "Instagram · World Vision Hong Kong",
-      "channel": "instagram",
-      "language": "ZH",
-      "note": "IG 公開帖文索引",
-      "status": "ok",
-      "fetched": 3,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_ig_global",
-      "name": "Instagram · World Vision 各國分會（MY/CA/AU/UK/US/Intl）",
-      "channel": "instagram",
-      "language": "EN",
-      "note": "IG 各國分會公開帖文",
-      "status": "ok",
-      "fetched": 38,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_li_sg",
-      "name": "LinkedIn · World Vision Singapore",
-      "channel": "linkedin",
-      "language": "EN",
-      "note": "LinkedIn 公開帖文",
-      "status": "ok",
-      "fetched": 0,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_li_hk_ea",
-      "name": "LinkedIn · World Vision HK / East Asia",
-      "channel": "linkedin",
-      "language": "EN",
-      "note": "LinkedIn 分會帖文",
-      "status": "ok",
-      "fetched": 2,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_li_global",
-      "name": "LinkedIn · World Vision International / Global Offices",
-      "channel": "linkedin",
-      "language": "EN",
-      "note": "LinkedIn 全球分會",
-      "status": "ok",
-      "fetched": 2,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_fb_sg_hk_my",
-      "name": "Facebook · World Vision Singapore / HK / Malaysia",
-      "channel": "facebook",
-      "language": "EN",
-      "note": "Facebook 公開帖文",
-      "status": "ok",
-      "fetched": 2,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_fb_global",
-      "name": "Facebook · World Vision International / AU / CA / UK / US",
-      "channel": "facebook",
-      "language": "EN",
-      "note": "Facebook 歐美澳分會",
-      "status": "ok",
-      "fetched": 76,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_web_hk",
-      "name": "官網 · World Vision Hong Kong（中國內地工作）",
-      "channel": "website",
-      "language": "ZH",
-      "note": "香港宣明會官網",
-      "status": "ok",
-      "fetched": 2,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_web_sg_my",
-      "name": "官網 · World Vision Singapore & Malaysia",
-      "channel": "website",
-      "language": "EN",
-      "note": "星馬分會官網",
-      "status": "ok",
-      "fetched": 0,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_web_wvi",
-      "name": "官網 · World Vision International（wvi.org）",
-      "channel": "website",
-      "language": "EN",
-      "note": "國際總部官網",
-      "status": "ok",
-      "fetched": 19,
-      "matched": 0,
-      "message": ""
-    },
-    {
-      "id": "office_web_western",
-      "name": "官網 · World Vision CA / AU / UK / US",
-      "channel": "website",
-      "language": "EN",
-      "note": "歐美澳分會官網",
-      "status": "ok",
-      "fetched": 0,
-      "matched": 0,
-      "message": ""
-    }
-  ],
   "total_articles": 5,
-  "total_office_posts": 4,
   "articles": [
     {
       "title": "港府賑災基金馳援遼寧災後重建",
@@ -525,7 +356,7 @@
       "office_hint": "",
       "language": "ZH",
       "published_at": "2026-11-20T04:00:00Z",
-      "fetched_at": "2026-12-31T11:36:43.745193Z",
+      "fetched_at": "2026-12-31T12:30:26.765590Z",
       "id": "5aeb5fa6a16359a4",
       "group": "hk",
       "group_label": "香港傳媒",
@@ -626,146 +457,6 @@
         "partnership"
       ],
       "domain": "stheadline.com"
-    }
-  ],
-  "office_posts": [
-    {
-      "title": "「宣明中國之友」捐款回條",
-      "url": "https://www.worldvision.org.hk/images/data/02_Our_Work/03_CP/2026/CP_ReplyForm_Chi_2026Aug.pdf",
-      "summary": "",
-      "outlet": "香港世界宣明會",
-      "outlet_url": "https://www.worldvision.org.hk",
-      "source_id": "office_web_hk",
-      "source_name": "官網 · World Vision Hong Kong（中國內地工作）",
-      "source_group": "overseas",
-      "channel": "website",
-      "office_hint": "wv_hk",
-      "language": "ZH",
-      "published_at": "2026-08-12T14:01:42Z",
-      "fetched_at": "2026-12-31T05:27:55.997176Z",
-      "id": "706194463041bdc9",
-      "channel_label": "分會官網",
-      "office_id": "wv_hk",
-      "office_label": "World Vision Hong Kong",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "neutral",
-      "risk_label_zh": "中性資訊",
-      "sentiment": "neutral",
-      "risk_triggers": [],
-      "topic": "fundraising",
-      "topics": [
-        "fundraising"
-      ],
-      "domain": "worldvision.org.hk"
-    },
-    {
-      "title": "Do you know who founded World Vision International and how it all began? The story starts in 1947, when Bob Pierce was traveling in China. During his visit, he encountered an abandoned girl whose family could no longer care for her. Deeply moved by her s",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBzQ3BIQnNxWktUdWpsOEhUWnJNT0JCZGdCWl9VRDlEblBZSGExLXQwZjlnQ2NOU1Zjc3VGY1AwSWxBQkdJalozRGNtaWx3STRJZ3c?oc=5",
-      "summary": "",
-      "outlet": "Instagram",
-      "outlet_url": "https://www.instagram.com",
-      "source_id": "office_ig_sg",
-      "source_name": "Instagram · World Vision Singapore",
-      "source_group": "overseas",
-      "channel": "instagram",
-      "office_hint": "wv_sg",
-      "language": "EN",
-      "published_at": "2026-04-20T07:00:00Z",
-      "fetched_at": "2026-12-31T05:27:55.997176Z",
-      "id": "5e5cb6393a8a9982",
-      "channel_label": "Instagram",
-      "office_id": "wv_intl",
-      "office_label": "World Vision International / East Asia",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "neutral",
-      "risk_label_zh": "中性資訊",
-      "sentiment": "neutral",
-      "risk_triggers": [],
-      "topic": "general",
-      "topics": [
-        "general"
-      ]
-    },
-    {
-      "title": "中國扶貧工作",
-      "url": "https://www.worldvision.org.hk/learn/hongkong/our-work/work-in-china",
-      "summary": "",
-      "outlet": "香港世界宣明會",
-      "outlet_url": "https://www.worldvision.org.hk",
-      "source_id": "office_web_hk",
-      "source_name": "官網 · World Vision Hong Kong（中國內地工作）",
-      "source_group": "overseas",
-      "channel": "website",
-      "office_hint": "wv_hk",
-      "language": "ZH",
-      "published_at": "2025-11-13T01:55:59Z",
-      "fetched_at": "2026-12-31T05:27:55.997176Z",
-      "id": "4f08a5e344592ce6",
-      "channel_label": "分會官網",
-      "office_id": "wv_hk",
-      "office_label": "World Vision Hong Kong",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "neutral",
-      "risk_label_zh": "中性資訊",
-      "sentiment": "neutral",
-      "risk_triggers": [],
-      "topic": "child_welfare",
-      "topics": [
-        "child_welfare"
-      ],
-      "domain": "worldvision.org.hk"
-    },
-    {
-      "title": "𝗜𝘁 𝗕𝗲𝗴𝗮𝗻 𝗪𝗶𝘁𝗵 𝗢𝗻𝗲 𝗖𝗵𝗶𝗹𝗱. 𝗢𝗻𝗲 𝗔𝗰𝘁. 𝗢𝗻𝗲 𝗩𝗶𝘀𝗶𝗼𝗻. The story of World Vision began with a moment of compassion. In the 1940s, our founder Bob Pierce met a little girl in China who had been abandoned. Deeply moved, he gave her the last $5 in his pocket — a small act that sparked a movement. By 1950, World Vision was born with a clear purpose: 𝘁𝗼 𝗯𝗿𝗶𝗻𝗴 𝗹𝗮𝘀𝘁𝗶𝗻𝗴 𝗵𝗼𝗽𝗲 𝘁𝗼 𝘁𝗵𝗲 𝘄𝗼𝗿𝗹𝗱’𝘀 𝗺𝗼𝘀𝘁 𝘃𝘂𝗹𝗻𝗲𝗿𝗮𝗯𝗹𝗲 𝗰𝗵𝗶𝗹𝗱𝗿𝗲𝗻. Today, that single act of kindness continues to ripple across generations — reaching millions of children through child sponsorship, emergency response, and community-led development. 𝗕𝗲𝗰𝗮𝘂𝘀𝗲 𝗲𝘃𝗲𝗿𝘆 𝗰𝗵𝗶𝗹𝗱 𝗱𝗲𝘀𝗲𝗿𝘃𝗲𝘀 𝘁𝗼 𝗯𝗲 𝘀𝗲𝗲𝗻, 𝘀𝘂𝗽𝗽𝗼𝗿𝘁𝗲𝗱, 𝗮𝗻𝗱 𝗴𝗶𝘃𝗲𝗻 𝗮 𝗳𝘂𝘁𝘂𝗿𝗲 𝗳𝗶𝗹𝗹𝗲𝗱 𝘄𝗶𝘁𝗵 𝗵𝗼𝗽𝗲. #WorldVision #OurStory #HopeForEveryChild #ChildFocused #GlobalImpact #LegacyOfLove",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNM0VoTi1VRFZjNjY1NXRLak9EY1IxSVo3Ym1jUDNaRHRLUDF3cFpRNjVMV05jMXBYV2dZQS1DdkNNT3JNOHI4QnQ4N29seDEtQm5PcG04Zm1ISjZKbU5qRFh1dktvZDlYYllnel9fVFFLME91UEdHdVN4ZG9nWEFEblZRMDJrbDNxNjg3QVo2bXcyQjlCMXcybURxWHNkTjdxU2NQZjh2NXlTUlBzMWcxR0NDaHNpUGFGYmxzcXlfblJUWmdaeHBiV2pMOXRPOW1nMGlJanNfeDY?oc=5",
-      "summary": "",
-      "outlet": "Facebook",
-      "outlet_url": "https://www.facebook.com",
-      "source_id": "office_fb_global",
-      "source_name": "Facebook · World Vision International / AU / CA / UK / US",
-      "source_group": "overseas",
-      "channel": "facebook",
-      "office_hint": "",
-      "language": "EN",
-      "published_at": "2025-07-04T07:00:00Z",
-      "fetched_at": "2026-12-31T11:12:30.111942Z",
-      "id": "7ae24d9e2763b077",
-      "channel_label": "Facebook",
-      "office_id": "wv_other",
-      "office_label": "World Vision 其他分會",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "positive",
-      "risk_label_zh": "正面／公益動態",
-      "sentiment": "positive",
-      "risk_triggers": [
-        "children"
-      ],
-      "topic": "child_welfare",
-      "topics": [
-        "child_welfare",
-        "disaster_relief",
-        "fundraising"
-      ]
     }
   ]
 }

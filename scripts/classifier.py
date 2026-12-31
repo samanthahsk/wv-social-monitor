@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Strict Mainland-China-work relevance classifier, stale-archive detector,
-HK/Overseas media classifier, World Vision Office & Social Channel detector,
-and risk/sentiment/topic tagger.
+HK/Overseas media classifier, and risk/sentiment/topic tagger.
 """
 
 from __future__ import annotations
@@ -218,42 +217,6 @@ def detect_priority_regions(text: str, config: dict[str, Any]) -> tuple[list[str
     return ids, labels
 
 
-def detect_wv_office(
-    url: str,
-    title: str,
-    summary: str,
-    source_hint: str,
-    config: dict[str, Any],
-) -> tuple[str, str]:
-    """Identify which World Vision Office published a social post or website page."""
-    hay = f"{url} {title} {summary}".lower()
-    for off in config.get("wv_offices", []):
-        if any(p.lower() in hay for p in off.get("patterns", [])):
-            return off["id"], off["label"]
-    if source_hint:
-        for off in config.get("wv_offices", []):
-            if off["id"] == source_hint:
-                return off["id"], off["label"]
-    return "wv_other", "World Vision 其他分會"
-
-
-def detect_social_channel(url: str, fallback_channel: str) -> tuple[str, str]:
-    host = extract_host(url)
-    if "instagram.com" in host:
-        return "instagram", "Instagram"
-    if "linkedin.com" in host:
-        return "linkedin", "LinkedIn"
-    if "facebook.com" in host or "fb.com" in host:
-        return "facebook", "Facebook"
-    if fallback_channel == "instagram":
-        return "instagram", "Instagram"
-    if fallback_channel == "linkedin":
-        return "linkedin", "LinkedIn"
-    if fallback_channel == "facebook":
-        return "facebook", "Facebook"
-    return "website", "分會官網"
-
-
 def classify_risk_and_sentiment(text: str, config: dict[str, Any]) -> dict[str, Any]:
     risk_cfg = config.get("risk_levels", {})
     text_lower = text.lower()
@@ -319,57 +282,6 @@ def enrich_media_article(article: dict[str, Any], config: dict[str, Any], body_l
     out["group"] = group
     out["group_label"] = "香港傳媒" if group == "hk" else "海外傳媒"
     out["matched_keywords"] = brand_hits
-    out["china_work_relevant"] = ok
-    out["priority_regions"] = pr_ids
-    out["priority_labels"] = pr_labels
-    out["risk_level"] = risk["risk_level"]
-    out["risk_label_zh"] = risk["risk_label_zh"]
-    out["sentiment"] = risk["sentiment"]
-    out["risk_triggers"] = risk["risk_triggers"]
-    out["topic"] = primary_topic
-    out["topics"] = topics
-    return out
-
-
-def enrich_office_post(post: dict[str, Any], config: dict[str, Any], body_lead: str = "") -> dict[str, Any]:
-    title = str(post.get("title") or "")
-    summary = str(post.get("summary") or "")
-    url = str(post.get("url") or "")
-    url_lower = url.lower()
-    is_excluded_self = any(
-        p.lower() in url_lower for p in config.get("exclude_office_patterns", [])
-    )
-    channel_id, channel_label = detect_social_channel(url, str(post.get("channel") or "website"))
-    office_id, office_label = detect_wv_office(url, title, summary, str(post.get("office_hint") or ""), config)
-
-    # Verify the post actually belongs to a World Vision office (excluding World Vision China itself)
-    hay = f"{url} {title} {summary} {body_lead}".lower()
-    is_wv_office_source = (
-        any(d in extract_host(url) for d in ("worldvision.", "wvi.org"))
-        or any(
-            p.lower() in hay
-            for off in config.get("wv_offices", [])
-            for p in off.get("patterns", [])
-        )
-        or bool(match_brand_terms(f"{title} {summary}", config))
-    )
-
-    ok, brand_hits = is_china_work_relevant(
-        title, summary, body_lead, config, require_brand=False
-    )
-    ok = ok and is_wv_office_source and not is_excluded_self
-
-    combined = f"{title} {summary} {body_lead}"
-    pr_ids, pr_labels = detect_priority_regions(combined, config)
-    risk = classify_risk_and_sentiment(combined, config)
-    primary_topic, topics = classify_topics(combined, risk["risk_level"], config)
-
-    out = dict(post)
-    out["channel"] = channel_id
-    out["channel_label"] = channel_label
-    out["office_id"] = office_id
-    out["office_label"] = office_label
-    out["matched_keywords"] = brand_hits or ["World Vision"]
     out["china_work_relevant"] = ok
     out["priority_regions"] = pr_ids
     out["priority_labels"] = pr_labels

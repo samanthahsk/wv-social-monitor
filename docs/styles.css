@@ -63,7 +63,7 @@ html, body {
 
 /* Masthead */
 .masthead-rule { height: 3px; background: linear-gradient(90deg, var(--accent) 0%, var(--ink) 45%); margin-bottom: 18px; }
-.masthead-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 18px; }
+.masthead-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-strong); }
 .masthead-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; margin-bottom: 6px; }
 .masthead h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.22; }
 .masthead-sub { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-secondary); }
@@ -72,54 +72,6 @@ html, body {
 .meta-label { color: var(--ink-muted); }
 .meta-value { font-weight: 600; color: var(--ink); }
 .action-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-
-/* Primary Dual-Tab Bar */
-.primary-tabs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 2px solid var(--border-strong);
-  padding-top: 4px;
-  flex-wrap: wrap;
-}
-
-.primary-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  margin-bottom: -2px;
-  border: 1px solid transparent;
-  border-bottom: 2px solid transparent;
-  border-radius: 6px 6px 0 0;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.primary-tab:hover { color: var(--ink); background: rgba(255, 255, 255, 0.55); }
-.primary-tab.active {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--border-strong);
-  border-bottom-color: var(--surface);
-  box-shadow: 0 -2px 0 var(--accent) inset;
-}
-
-.tab-count {
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--surface-muted);
-  color: var(--ink-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.primary-tab.active .tab-count { background: var(--accent); color: #ffffff; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }

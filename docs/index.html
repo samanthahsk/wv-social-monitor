@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Vision China 監察儀表板｜香港及海外傳媒 × 全球分會社媒動態</title>
-  <meta name="description" content="全免費、零 API Key 監察香港及海外傳媒對 World Vision China（世界宣明會中國內地工作）的報導，並追蹤 World Vision 全球各分會（Singapore、Hong Kong、International 等）於 Instagram、LinkedIn、Facebook 及官網發布的中國內地工作動態。" />
+  <title>World Vision China 傳媒監察儀表板｜香港及海外傳媒</title>
+  <meta name="description" content="全免費、零 API Key 監察香港及海外傳媒對 World Vision China（世界宣明會中國內地工作）的最新報導、重點項目省市與風險預警。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
@@ -22,9 +22,9 @@
       <div class="masthead-rule"></div>
       <div class="masthead-inner">
         <div class="masthead-title-block">
-          <div class="masthead-kicker">WORLD VISION CHINA MONITOR · 港媒與海外傳媒 × 全球分會動態</div>
-          <h1 id="page-title">World Vision China 內地工作監察儀表板</h1>
-          <p class="masthead-sub">聚焦世界宣明會於中國內地之實際項目與救災工作：分頁追蹤「香港及海外傳媒」與「World Vision 各國分會（IG / LinkedIn / FB / 官網）」</p>
+          <div class="masthead-kicker">WORLD VISION CHINA MEDIA MONITOR · 香港及海外傳媒</div>
+          <h1 id="page-title">World Vision China 傳媒監察儀表板</h1>
+          <p class="masthead-sub">專注監察香港及海外傳媒對世界宣明會於中國內地工作與救災項目之最新報導、重點省市及輿情風險</p>
         </div>
         <div class="masthead-actions">
           <div class="meta-sync">
@@ -41,30 +41,18 @@
           </div>
         </div>
       </div>
-
-      <!-- Primary Dual-Tab Navigation -->
-      <nav class="primary-tabs" role="tablist" aria-label="主要監察分頁">
-        <button type="button" class="primary-tab active" data-tab="media" role="tab" aria-selected="true">
-          <span>📰 香港及海外傳媒</span>
-          <span class="tab-count" id="tab-count-media">0</span>
-        </button>
-        <button type="button" class="primary-tab" data-tab="offices" role="tab" aria-selected="false">
-          <span>🌐 World Vision 各國分會（IG / LinkedIn / FB / 官網）</span>
-          <span class="tab-count" id="tab-count-offices">0</span>
-        </button>
-      </nav>
     </header>
 
     <main>
       <!-- KPI Strip -->
       <section class="kpi-strip" aria-label="監察統計概覽">
         <div class="kpi-cell">
-          <span class="kpi-label" id="kpi-lbl-1">符合條件報導</span>
+          <span class="kpi-label">符合條件報導</span>
           <strong class="kpi-value" id="kpi-total">—</strong>
           <span class="kpi-note" id="kpi-split">—</span>
         </div>
-        <div class="kpi-cell kpi-cell-alert" id="kpi-risk-card" role="button" tabindex="0" title="點擊快速篩選高風險與需關注項目">
-          <span class="kpi-label" id="kpi-lbl-2">高風險／需關注預警</span>
+        <div class="kpi-cell kpi-cell-alert" id="kpi-risk-card" role="button" tabindex="0" title="點擊快速篩選高風險與需關注報導">
+          <span class="kpi-label">高風險／需關注預警</span>
           <strong class="kpi-value kpi-danger" id="kpi-risk">—</strong>
           <span class="kpi-note" id="kpi-risk-note">高風險 — · 關注 —</span>
         </div>
@@ -74,16 +62,16 @@
           <span class="kpi-note" id="kpi-7d-note">過去 7 日：— 則</span>
         </div>
         <div class="kpi-cell">
-          <span class="kpi-label" id="kpi-lbl-4">涵蓋傳媒機構</span>
+          <span class="kpi-label">涵蓋傳媒機構</span>
           <strong class="kpi-value" id="kpi-entities">—</strong>
           <span class="kpi-note" id="kpi-top-entity">—</span>
         </div>
       </section>
 
-      <!-- Priority Focus Strip (7 WV China Programme Provinces + Risk / Office shortcuts) -->
+      <!-- Priority Focus Strip (7 WV China Programme Provinces + Risk shortcut) -->
       <section class="keyword-strip" aria-label="重點項目省市與快速篩選">
         <div class="keyword-head">
-          <span class="keyword-title" id="focus-strip-title">內地 7 大重點省市</span>
+          <span class="keyword-title">內地 7 大重點省市</span>
           <button type="button" class="risk-toggle-btn" id="btn-risk-only" aria-pressed="false">
             🚨 只睇風險＋關注 <span class="count-badge" id="risk-total-count">0</span>
           </button>
@@ -92,28 +80,20 @@
         <div class="keyword-chips" id="region-chips"></div>
       </section>
 
-      <!-- World Vision Offices Chip Row (Only visible on WV Offices tab) -->
-      <section class="keyword-strip office-strip" id="office-chips-bar" hidden aria-label="分會快速篩選">
-        <div class="keyword-head">
-          <span class="keyword-title">World Vision 分會</span>
-        </div>
-        <div class="keyword-chips" id="office-chips"></div>
-      </section>
-
       <!-- Analytics Band -->
       <section class="analytics-band" aria-label="趨勢與分佈分析">
         <div class="panel panel-timeline">
           <div class="panel-header">
             <div>
-              <h2 id="timeline-title">報導趨勢（香港傳媒 vs 海外傳媒）</h2>
-              <div class="legend-inline" id="timeline-legend">
+              <h2>過去 12 個月報導趨勢（香港傳媒 vs 海外傳媒）</h2>
+              <div class="legend-inline">
                 <span class="legend-item"><i class="swatch swatch-hk"></i>香港傳媒</span>
                 <span class="legend-item"><i class="swatch swatch-overseas"></i>海外傳媒</span>
               </div>
             </div>
             <span class="panel-hint">點擊長條可篩選該月份</span>
           </div>
-          <div class="timeline-wrap" id="timeline-chart" role="img" aria-label="過去 12 個月趨勢圖"></div>
+          <div class="timeline-wrap" id="timeline-chart" role="img" aria-label="過去 12 個月報導趨勢圖"></div>
         </div>
 
         <div class="panel panel-breakdown">
@@ -121,7 +101,7 @@
             <div class="tab-mini" role="tablist" aria-label="分佈檢視切換">
               <button type="button" class="tab-mini-btn active" data-mode="risk" role="tab" aria-selected="true">風險／情緒</button>
               <button type="button" class="tab-mini-btn" data-mode="topic" role="tab" aria-selected="false">議題</button>
-              <button type="button" class="tab-mini-btn" data-mode="entity" id="tab-bd-entity" role="tab" aria-selected="false">傳媒</button>
+              <button type="button" class="tab-mini-btn" data-mode="entity" role="tab" aria-selected="false">傳媒</button>
             </div>
             <span class="panel-hint">點擊項目篩選</span>
           </div>
@@ -132,7 +112,11 @@
       <!-- Filter Toolbar -->
       <section class="toolbar" aria-label="篩選與搜尋">
         <div class="toolbar-row-top">
-          <div class="segmented" id="subfilter-segmented" role="tablist" aria-label="來源或渠道分類"></div>
+          <div class="segmented" id="subfilter-segmented" role="tablist" aria-label="傳媒地區分類">
+            <button type="button" class="seg-btn active" data-sub="all" role="tab" aria-selected="true">全部傳媒</button>
+            <button type="button" class="seg-btn" data-sub="hk" role="tab" aria-selected="false">香港傳媒</button>
+            <button type="button" class="seg-btn" data-sub="overseas" role="tab" aria-selected="false">海外傳媒</button>
+          </div>
 
           <div class="toolbar-controls">
             <div class="search-wrap">
@@ -140,7 +124,7 @@
                 <circle cx="9" cy="9" r="5.75" />
                 <path d="M13.5 13.5L17 17" stroke-linecap="round" />
               </svg>
-              <input type="search" id="search-input" class="search-input" placeholder="搜尋標題、內容、傳媒／分會、省市或關鍵字…" autocomplete="off" />
+              <input type="search" id="search-input" class="search-input" placeholder="搜尋標題、內容、傳媒、省市或關鍵字…" autocomplete="off" />
             </div>
 
             <select id="time-filter" class="select-input" aria-label="時間範圍">
@@ -165,10 +149,10 @@
       </section>
 
       <!-- Feed Section -->
-      <section class="feed-section" aria-label="清單">
+      <section class="feed-section" aria-label="報導清單">
         <div class="feed-meta-bar">
           <span id="feed-count">載入中…</span>
-          <span class="feed-note" id="feed-note">嚴格過濾只保留與中國內地工作直接相關之近期內容</span>
+          <span class="feed-note">嚴格過濾只保留香港及海外傳媒與中國內地工作直接相關之近期報導</span>
         </div>
 
         <div class="feed-list" id="feed-list"></div>
@@ -181,9 +165,9 @@
 
     <footer class="site-footer">
       <div class="footer-left">
-        <span>World Vision China Monitor · GitHub Pages + GitHub Actions</span>
+        <span>World Vision China Media Monitor · GitHub Pages + GitHub Actions</span>
         <span class="footer-sep">·</span>
-        <span>全免費公開索引監察香港／海外傳媒與 World Vision 全球分會社媒及官網動態</span>
+        <span>全免費公開索引監察香港及海外傳媒報導</span>
       </div>
       <div class="footer-right">
         <span id="footer-updated">—</span>
@@ -196,13 +180,12 @@
     <div class="modal-card modal-wide">
       <div class="modal-head">
         <div>
-          <h2 id="modal-sources-title">監察來源健康狀態（傳媒 × 全球分會）</h2>
+          <h2 id="modal-sources-title">香港及海外傳媒監察來源狀態</h2>
           <p class="modal-sub" id="modal-sources-sub">上次掃描：—</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-sources" aria-label="關閉">✕</button>
       </div>
       <div class="modal-body">
-        <h3 class="modal-sec-title">📰 香港及海外傳媒來源</h3>
         <div class="table-scroll">
           <table class="data-table">
             <thead>
@@ -219,23 +202,6 @@
             <tbody id="sources-tbody"></tbody>
           </table>
         </div>
-        <h3 class="modal-sec-title" style="margin-top:18px;">🌐 World Vision 各國分會（IG / LinkedIn / FB / 官網）</h3>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>分會與渠道</th>
-                <th>渠道</th>
-                <th>語言</th>
-                <th>狀態</th>
-                <th class="num">抓回</th>
-                <th class="num">命中</th>
-                <th>備註</th>
-              </tr>
-            </thead>
-            <tbody id="office-sources-tbody"></tbody>
-          </table>
-        </div>
       </div>
     </div>
   </div>
@@ -245,15 +211,15 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2 id="modal-digest-title">產生監察日報（可貼入 Outlook／Teams）</h2>
-          <p class="modal-sub">按目前分頁或全站項目生成整齊簡報格式</p>
+          <h2 id="modal-digest-title">產生傳媒監察日報（可貼入 Outlook／Teams）</h2>
+          <p class="modal-sub">按目前篩選範圍或全站報導生成整齊簡報格式</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-digest" aria-label="關閉">✕</button>
       </div>
       <div class="modal-body">
         <div class="digest-controls">
           <div class="segmented segmented-sm" role="tablist">
-            <button type="button" class="seg-btn active" data-digest="filtered">目前分頁篩選</button>
+            <button type="button" class="seg-btn active" data-digest="filtered">目前篩選</button>
             <button type="button" class="seg-btn" data-digest="risk">高風險＋關注</button>
             <button type="button" class="seg-btn" data-digest="30d">過去 30 日</button>
             <button type="button" class="seg-btn" data-digest="starred">已標記 ★</button>
