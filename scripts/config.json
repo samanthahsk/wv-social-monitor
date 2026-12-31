@@ -1,7 +1,9 @@
 {
-  "brand_name": "World Vision China（世界宣明會・中國）",
-  "max_articles": 1000,
+  "brand_name": "World Vision China（世界宣明會・中國內地工作）",
+  "max_articles": 800,
+  "max_office_posts": 800,
   "max_age_days": 730,
+  "min_publish_year": 2024,
   "default_lookback": "365d",
   "brand_terms": [
     { "id": "wv_en", "term": "World Vision", "label": "World Vision", "case_sensitive": true },
@@ -18,17 +20,22 @@
     "world vision forum",
     "中國附醫",
     "中國醫藥大學",
-    "台灣世界展望會"
+    "台灣世界展望會",
+    "讀書冇用",
+    "細個嗰陣"
   ],
   "exclude_outlets": [
     "world vision",
     "world vision international",
     "world vision international (wvi)",
     "world vision hong kong",
+    "world vision singapore",
     "world vision canada",
     "world vision australia",
     "world vision uk",
     "world vision us",
+    "world vision malaysia",
+    "香港世界宣明會",
     "china daily",
     "chinadailyhk",
     "china daily asia",
@@ -39,7 +46,7 @@
     "ecns",
     "shine"
   ],
-  "exclude_domains": [
+  "exclude_domains_media": [
     "worldvision.org",
     "worldvision.org.hk",
     "worldvision.org.tw",
@@ -49,7 +56,11 @@
     "worldvision.org.sg",
     "worldvision.org.nz",
     "worldvision.org.my",
+    "worldvision.com.my",
     "wvi.org",
+    "instagram.com",
+    "linkedin.com",
+    "facebook.com",
     "xinhuanet.com",
     "news.cn",
     "people.com.cn",
@@ -121,33 +132,70 @@
     "有線新聞", "yahoo新聞", "yahoo 新聞", "晴報", "大公", "文匯", "頭條日報",
     "香港商報", "香港經濟日報", "healthyd"
   ],
-  "china_terms": [
-    "china", "chinese", "mainland", "mainland china", "prc", "world vision china",
-    "beijing", "shanghai", "guangdong", "guangzhou", "shenzhen", "jiangxi", "nanchang", "ganzhou",
+  "non_china_focus_terms": [
+    "東非", "非洲", "加沙", "敘利亞", "海地", "烏克蘭", "烏干達", "尼日利亞",
+    "埃塞俄比亞", "蘇丹", "索馬里", "緬甸", "柬埔寨", "委內瑞拉", "菲律賓",
+    "印尼", "孟加拉", "肯雅", "東帝汶", "蒙古國", "蒙古", "洪都拉斯", "黎巴嫩", "阿富汗",
+    "east africa", "gaza", "syria", "haiti", "ukraine", "uganda", "nigeria",
+    "ethiopia", "sudan", "south sudan", "somalia", "myanmar", "cambodia", "venezuela",
+    "philippines", "indonesia", "bangladesh", "kenya", "timor-leste", "honduras",
+    "lebanon", "afghanistan", "nepal", "mongolia", "mongolian", "zambia", "vietnam", "thailand",
+    "india", "pakistan", "yemen", "congo", "malawi", "tanzania", "rwanda", "bolivia",
+    "europe", "latin america"
+  ],
+  "china_work_terms": [
+    "world vision china", "china partners", "mainland china", "chinese mainland", "in china",
+    "across china", "rural china", "southern china", "western china", "northern china", "china's",
+    "china", "beijing", "shanghai", "guangdong", "guangzhou", "shenzhen", "jiangxi", "nanchang", "ganzhou",
     "yunnan", "kunming", "dali", "zhaotong", "guizhou", "guiyang", "bijie", "zunyi",
-    "shaanxi", "xi'an", "xian", "tianjin", "sichuan", "chengdu", "gansu", "lanzhou",
-    "qinghai", "tibet", "xizang", "xinjiang", "guangxi", "nanning", "hunan", "hubei", "wuhan",
-    "henan", "zhengzhou", "hebei", "fujian", "zhejiang", "jiangsu", "shandong", "chongqing",
-    "ningxia", "inner mongolia", "liaoning", "jilin", "heilongjiang", "anhui", "shanxi", "hainan",
-    "中國", "中国", "內地", "内地", "大陸", "大陆", "中國內地", "中国内地", "中國大陸", "中国大陆",
-    "華南", "华南", "華北", "华北", "西南", "西北", "東北", "东北",
-    "北京", "上海", "江西", "南昌", "贛州", "赣州", "廣東", "广东", "廣州", "广州", "深圳",
+    "shaanxi", "xi'an", "xian", "tianjin", "jilin", "changchun",
+    "sichuan", "chengdu", "gansu", "lanzhou", "qinghai", "tibet", "xizang", "xinjiang",
+    "guangxi", "nanning", "hunan", "hubei", "wuhan", "henan", "zhengzhou", "hebei",
+    "fujian", "zhejiang", "jiangsu", "shandong", "chongqing", "ningxia", "inner mongolia",
+    "liaoning", "heilongjiang", "anhui", "shanxi", "hainan",
+    "中國內地", "中国内地", "中國大陸", "中国大陆", "內地項目", "內地工作", "深耕內地",
+    "中國項目", "中國農村", "中國鄉村", "內地災區", "內地兒童", "內地留守兒童", "留守兒童",
+    "中國", "中国", "內地", "内地", "大陸", "大陆",
+    "江西", "南昌", "贛州", "赣州", "廣東", "广东", "廣州", "广州", "深圳",
     "雲南", "云南", "昆明", "昭通", "貴州", "贵州", "貴陽", "贵阳", "畢節", "毕节",
-    "陝西", "陕西", "西安", "天津", "四川", "成都", "甘肅", "甘肃", "青海", "西藏", "新疆",
+    "陝西", "陕西", "西安", "商州", "天津", "吉林", "長春", "长春",
+    "北京", "上海", "四川", "成都", "甘肅", "甘肃", "青海", "西藏", "新疆",
     "廣西", "广西", "湖南", "湖北", "武漢", "武汉", "河南", "河北", "福建", "浙江", "江蘇", "江苏",
     "山東", "山东", "重慶", "重庆", "寧夏", "宁夏", "內蒙古", "内蒙古", "遼寧", "辽宁",
-    "吉林", "黑龍江", "黑龙江", "安徽", "山西", "海南"
+    "黑龍江", "黑龙江", "安徽", "山西", "海南"
+  ],
+  "work_context_terms": [
+    "項目", "项目", "計劃", "计划", "工作", "服務", "服务", "賑災", "赈灾", "救災", "救灾",
+    "救援", "援助", "重建", "馳援", "驰援", "助養", "助养", "兒童", "儿童", "留守兒童", "流動兒童",
+    "鄉村", "乡村", "農村", "农村", "社區", "社区", "學校", "学校", "教育", "扶貧", "扶贫",
+    "潔淨食水", "食水", "衛生", "醫療", "災區", "灾区", "辦事處", "办事处", "代表處", "代表处",
+    "深耕", "探訪", "探访", "義賣", "义卖", "籌款", "筹款", "捐款", "善款", "合作", "夥伴",
+    "project", "programme", "program", "work", "relief", "aid", "response", "recovery", "rebuild",
+    "sponsor", "sponsorship", "child", "children", "left-behind", "migrant", "rural", "community",
+    "communities", "school", "education", "water", "sanitation", "health", "disaster", "flood",
+    "earthquake", "office", "partners", "partnership", "field", "visit", "support", "vulnerable",
+    "disability", "inclusion", "protection", "poverty", "development", "humanitarian", "campaign"
   ],
   "priority_regions": [
+    {
+      "id": "shaanxi",
+      "label": "陝西",
+      "keywords": ["shaanxi", "xi'an", "xian", "baoji", "hanzhong", "yan'an", "ankang", "shangzhou", "陝西", "陕西", "西安", "寶雞", "漢中", "延安", "安康", "商州"]
+    },
+    {
+      "id": "tianjin",
+      "label": "天津",
+      "keywords": ["tianjin", "binhai", "wuqing", "天津", "濱海", "武清"]
+    },
+    {
+      "id": "jilin",
+      "label": "吉林",
+      "keywords": ["jilin", "changchun", "yanbian", "吉林", "長春", "长春", "延邊", "延边"]
+    },
     {
       "id": "jiangxi",
       "label": "江西",
       "keywords": ["jiangxi", "nanchang", "ganzhou", "jiujiang", "shangrao", "江西", "南昌", "贛州", "赣州", "九江", "上饒", "上饶"]
-    },
-    {
-      "id": "guangdong",
-      "label": "廣東",
-      "keywords": ["guangdong", "guangzhou", "shenzhen", "zhuhai", "shantou", "foshan", "shaoguan", "meizhou", "huizhou", "dongguan", "zhanjiang", "qingyuan", "廣東", "广东", "廣州", "广州", "深圳", "珠海", "汕頭", "佛山", "韶關", "梅州", "惠州", "東莞", "湛江", "清遠"]
     },
     {
       "id": "yunnan",
@@ -160,14 +208,56 @@
       "keywords": ["guizhou", "guiyang", "zunyi", "bijie", "liupanshui", "anshun", "qiandongnan", "貴州", "贵州", "貴陽", "贵阳", "遵義", "畢節", "毕节", "安順", "黔東南"]
     },
     {
-      "id": "shaanxi",
-      "label": "陝西",
-      "keywords": ["shaanxi", "xi'an", "xian", "baoji", "hanzhong", "yan'an", "ankang", "陝西", "陕西", "西安", "寶雞", "漢中", "延安", "安康"]
+      "id": "guangdong",
+      "label": "廣東",
+      "keywords": ["guangdong", "guangzhou", "shenzhen", "zhuhai", "shantou", "foshan", "shaoguan", "meizhou", "huizhou", "dongguan", "zhanjiang", "qingyuan", "廣東", "广东", "廣州", "广州", "深圳", "珠海", "汕頭", "佛山", "韶關", "梅州", "惠州", "東莞", "湛江", "清遠"]
+    }
+  ],
+  "wv_offices": [
+    {
+      "id": "wv_sg",
+      "label": "World Vision Singapore",
+      "patterns": ["worldvisionsg", "world-vision-singapore", "worldvision.org.sg", "world vision singapore", "world vision international singapore"]
     },
     {
-      "id": "tianjin",
-      "label": "天津",
-      "keywords": ["tianjin", "binhai", "wuqing", "天津", "濱海", "武清"]
+      "id": "wv_hk",
+      "label": "World Vision Hong Kong",
+      "patterns": ["worldvisionhk", "world-vision-hong-kong", "worldvision.org.hk", "world vision hong kong", "香港世界宣明會"]
+    },
+    {
+      "id": "wv_cn",
+      "label": "World Vision China",
+      "patterns": ["world-vision-china", "worldvisionchina", "world vision china", "世界宣明會中國", "世界宣明会中国"]
+    },
+    {
+      "id": "wv_intl",
+      "label": "World Vision International / East Asia",
+      "patterns": ["wvi.org", "world-vision-international", "world-vision-east-asia", "worldvisionintl", "world vision international", "world vision east asia"]
+    },
+    {
+      "id": "wv_my",
+      "label": "World Vision Malaysia",
+      "patterns": ["worldvisionmy", "world-vision-malaysia", "worldvision.com.my", "world vision malaysia", "馬來西亞世界宣明會"]
+    },
+    {
+      "id": "wv_au",
+      "label": "World Vision Australia",
+      "patterns": ["worldvisionaus", "world-vision-australia", "worldvision.com.au", "world vision australia"]
+    },
+    {
+      "id": "wv_ca",
+      "label": "World Vision Canada",
+      "patterns": ["worldvisioncan", "world-vision-canada", "worldvision.ca", "world vision canada"]
+    },
+    {
+      "id": "wv_uk",
+      "label": "World Vision UK",
+      "patterns": ["worldvisionuk", "world-vision-uk", "worldvision.org.uk", "world vision uk"]
+    },
+    {
+      "id": "wv_us",
+      "label": "World Vision US",
+      "patterns": ["worldvisionusa", "world-vision-usa", "worldvision.org/", "world vision us", "world vision usa"]
     }
   ],
   "sources": [
@@ -209,7 +299,7 @@
       "hl": "zh-HK",
       "gl": "HK",
       "ceid": "HK:zh-Hant",
-      "query": "\"宣明會\" (江西 OR 廣東 OR 雲南 OR 貴州 OR 陝西 OR 天津 OR 甘肅 OR 四川 OR 西藏 OR 遼寧)",
+      "query": "\"宣明會\" (陝西 OR 天津 OR 吉林 OR 江西 OR 雲南 OR 貴州 OR 廣東 OR 甘肅 OR 四川 OR 遼寧)",
       "enabled": true,
       "note": "Google News HK 項目省市"
     },
@@ -251,23 +341,9 @@
       "hl": "zh-HK",
       "gl": "HK",
       "ceid": "HK:zh-Hant",
-      "query": "site:mingpao.com \"宣明會\" 中國",
+      "query": "site:mingpao.com \"宣明會\" 內地",
       "enabled": true,
       "note": "明報專屬檢索"
-    },
-    {
-      "id": "hk_en_general",
-      "name": "香港英文傳媒（HK 綜合檢索）",
-      "short": "香港英文",
-      "group": "hk",
-      "type": "gnews_custom",
-      "language": "EN",
-      "hl": "en-HK",
-      "gl": "HK",
-      "ceid": "HK:en",
-      "query": "\"World Vision\" China",
-      "enabled": true,
-      "note": "Google News HK 英文"
     },
     {
       "id": "overseas_en_exact",
@@ -285,8 +361,8 @@
     },
     {
       "id": "overseas_en_us",
-      "name": "美國及國際英文傳媒（US 檢索）",
-      "short": "美國/國際",
+      "name": "國際英文傳媒（US 檢索）",
+      "short": "國際英文",
       "group": "overseas",
       "type": "gnews_custom",
       "language": "EN",
@@ -298,34 +374,6 @@
       "note": "Google News US"
     },
     {
-      "id": "overseas_en_uk",
-      "name": "英國及歐洲英文傳媒（UK 檢索）",
-      "short": "英歐傳媒",
-      "group": "overseas",
-      "type": "gnews_custom",
-      "language": "EN",
-      "hl": "en-GB",
-      "gl": "GB",
-      "ceid": "GB:en",
-      "query": "\"World Vision\" China",
-      "enabled": true,
-      "note": "Google News UK"
-    },
-    {
-      "id": "overseas_en_sg",
-      "name": "亞太／新加坡英文傳媒（SG 檢索）",
-      "short": "亞太傳媒",
-      "group": "overseas",
-      "type": "gnews_custom",
-      "language": "EN",
-      "hl": "en-SG",
-      "gl": "SG",
-      "ceid": "SG:en",
-      "query": "\"World Vision\" China",
-      "enabled": true,
-      "note": "Google News SG"
-    },
-    {
       "id": "overseas_en_provinces",
       "name": "海外英文傳媒（中國省市及救災專項）",
       "short": "海外・省市",
@@ -335,7 +383,7 @@
       "hl": "en-US",
       "gl": "US",
       "ceid": "US:en",
-      "query": "\"World Vision\" (Yunnan OR Guizhou OR Jiangxi OR Shaanxi OR Guangdong OR Tianjin OR Sichuan OR Gansu OR Tibet OR Beijing)",
+      "query": "\"World Vision\" (Shaanxi OR Tianjin OR Jilin OR Jiangxi OR Yunnan OR Guizhou OR Guangdong OR Sichuan OR Gansu)",
       "enabled": true,
       "note": "Google News 英文省市專項"
     },
@@ -349,7 +397,7 @@
       "hl": "zh-TW",
       "gl": "TW",
       "ceid": "TW:zh-Hant",
-      "query": "(\"世界宣明會\" OR \"世界宣明会\") (中國 OR 內地 OR 江西 OR 廣東 OR 雲南 OR 貴州 OR 陝西 OR 天津 OR 四川 OR 甘肅)",
+      "query": "(\"世界宣明會\" OR \"世界宣明会\") (中國內地 OR 內地 OR 陝西 OR 雲南 OR 貴州 OR 江西 OR 廣東 OR 四川 OR 甘肅)",
       "enabled": true,
       "note": "Google News 海外華文"
     },
@@ -366,6 +414,164 @@
       "query": "site:reliefweb.int \"World Vision\" China",
       "enabled": true,
       "note": "UN OCHA 國際人道報告"
+    }
+  ],
+  "office_sources": [
+    {
+      "id": "office_ig_sg",
+      "name": "Instagram · World Vision Singapore",
+      "channel": "instagram",
+      "office_hint": "wv_sg",
+      "language": "EN",
+      "hl": "en-SG",
+      "gl": "SG",
+      "ceid": "SG:en",
+      "query": "site:instagram.com \"worldvisionsg\" (China OR Shaanxi OR Yunnan OR Guizhou OR Jiangxi OR Guangdong OR Tianjin OR Jilin)",
+      "enabled": true,
+      "note": "IG 公開帖文索引"
+    },
+    {
+      "id": "office_ig_hk",
+      "name": "Instagram · World Vision Hong Kong",
+      "channel": "instagram",
+      "office_hint": "wv_hk",
+      "language": "ZH",
+      "hl": "zh-HK",
+      "gl": "HK",
+      "ceid": "HK:zh-Hant",
+      "query": "site:instagram.com \"worldvisionhk\" (China OR 中國 OR 內地 OR 陝西 OR 雲南 OR 貴州 OR 江西 OR 廣東 OR 天津 OR 吉林)",
+      "enabled": true,
+      "note": "IG 公開帖文索引"
+    },
+    {
+      "id": "office_ig_global",
+      "name": "Instagram · World Vision 各國分會（MY/CA/AU/UK/US/Intl）",
+      "channel": "instagram",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "query": "site:instagram.com (\"worldvisionmy\" OR \"worldvisioncan\" OR \"worldvisionaus\" OR \"worldvisionuk\" OR \"worldvisionusa\" OR \"worldvision\") \"China\"",
+      "enabled": true,
+      "note": "IG 各國分會公開帖文"
+    },
+    {
+      "id": "office_li_sg",
+      "name": "LinkedIn · World Vision Singapore",
+      "channel": "linkedin",
+      "office_hint": "wv_sg",
+      "language": "EN",
+      "hl": "en-SG",
+      "gl": "SG",
+      "ceid": "SG:en",
+      "query": "site:linkedin.com/posts \"world-vision-singapore\" China",
+      "enabled": true,
+      "note": "LinkedIn 公開帖文"
+    },
+    {
+      "id": "office_li_hk_cn",
+      "name": "LinkedIn · World Vision HK / China / East Asia",
+      "channel": "linkedin",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-HK",
+      "gl": "HK",
+      "ceid": "HK:en",
+      "query": "site:linkedin.com/posts (\"world-vision-hong-kong\" OR \"world-vision-china\" OR \"world-vision-east-asia\")",
+      "enabled": true,
+      "note": "LinkedIn 分會帖文"
+    },
+    {
+      "id": "office_li_global",
+      "name": "LinkedIn · World Vision International / Global Offices",
+      "channel": "linkedin",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "query": "site:linkedin.com/posts (\"world-vision-international\" OR \"world-vision-malaysia\" OR \"world-vision-canada\" OR \"world-vision-australia\") China",
+      "enabled": true,
+      "note": "LinkedIn 全球分會"
+    },
+    {
+      "id": "office_fb_sg_hk_my",
+      "name": "Facebook · World Vision Singapore / HK / Malaysia",
+      "channel": "facebook",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-SG",
+      "gl": "SG",
+      "ceid": "SG:en",
+      "query": "site:facebook.com (\"World Vision Singapore\" OR \"World Vision Hong Kong\" OR \"香港世界宣明會\" OR \"World Vision Malaysia\") (China OR 中國 OR 內地)",
+      "enabled": true,
+      "note": "Facebook 公開帖文"
+    },
+    {
+      "id": "office_fb_global",
+      "name": "Facebook · World Vision Global / China",
+      "channel": "facebook",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "query": "site:facebook.com \"World Vision China\"",
+      "enabled": true,
+      "note": "Facebook 全球分會"
+    },
+    {
+      "id": "office_web_hk",
+      "name": "官網 · World Vision Hong Kong（中國內地工作）",
+      "channel": "website",
+      "office_hint": "wv_hk",
+      "language": "ZH",
+      "hl": "zh-HK",
+      "gl": "HK",
+      "ceid": "HK:zh-Hant",
+      "query": "site:worldvision.org.hk (中國 OR 內地 OR China OR 陝西 OR 雲南 OR 貴州 OR 江西 OR 廣東 OR 天津 OR 吉林)",
+      "enabled": true,
+      "note": "香港宣明會官網"
+    },
+    {
+      "id": "office_web_sg_my",
+      "name": "官網 · World Vision Singapore & Malaysia",
+      "channel": "website",
+      "office_hint": "wv_sg",
+      "language": "EN",
+      "hl": "en-SG",
+      "gl": "SG",
+      "ceid": "SG:en",
+      "query": "(site:worldvision.org.sg OR site:worldvision.com.my) China",
+      "enabled": true,
+      "note": "星馬分會官網"
+    },
+    {
+      "id": "office_web_wvi",
+      "name": "官網 · World Vision International（wvi.org）",
+      "channel": "website",
+      "office_hint": "wv_intl",
+      "language": "EN",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "query": "site:wvi.org \"China\"",
+      "enabled": true,
+      "note": "國際總部官網"
+    },
+    {
+      "id": "office_web_western",
+      "name": "官網 · World Vision CA / AU / UK / US",
+      "channel": "website",
+      "office_hint": "",
+      "language": "EN",
+      "hl": "en-US",
+      "gl": "US",
+      "ceid": "US:en",
+      "query": "(site:worldvision.ca OR site:worldvision.com.au OR site:worldvision.org.uk OR site:worldvision.org) \"World Vision China\"",
+      "enabled": true,
+      "note": "歐美澳分會官網"
     }
   ],
   "risk_levels": {
@@ -393,7 +599,7 @@
       ]
     },
     "positive": {
-      "label_zh": "正面／公益報導",
+      "label_zh": "正面／公益動態",
       "priority": 3,
       "keywords": [
         "感謝", "感谢", "支持", "好評", "溫暖", "愛心", "義工", "志願者",
@@ -435,8 +641,8 @@
     "child_welfare": {
       "label_zh": "兒童／鄉村發展",
       "keywords": [
-        "兒童", "留守兒童", "助學", "教育", "學校", "鄉村", "農村", "社區", "潔淨食水", "水資源", "營養", "醫療", "扶貧", "脫貧",
-        "child", "children", "education", "water", "health", "community", "school", "rural", "poverty", "left-behind"
+        "兒童", "留守兒童", "流動兒童", "助學", "教育", "學校", "鄉村", "農村", "社區", "潔淨食水", "水資源", "營養", "醫療", "扶貧", "脫貧",
+        "child", "children", "left-behind", "migrant", "education", "water", "health", "community", "school", "rural", "poverty"
       ]
     },
     "partnership": {
@@ -447,7 +653,7 @@
       ]
     },
     "general": {
-      "label_zh": "一般報導",
+      "label_zh": "一般動態",
       "keywords": []
     }
   },

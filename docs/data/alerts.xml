@@ -1,112 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>World Vision China 港媒及海外傳媒監察預警</title>
+    <title>World Vision China 港媒、海外傳媒及全球分會監察</title>
     <link>https://samanthahsk.github.io/wv-social-monitor/</link>
-    <description>自動追蹤香港傳媒及海外主要傳媒對 World Vision China（世界宣明會中國內地工作）的報導與風險動態。</description>
+    <description>自動追蹤香港與海外傳媒及 World Vision 各國分會關於中國內地工作之最新報導與社媒動態。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 31 Dec 2026 05:14:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 05:32:46 +0000</lastBuildDate>
     <item>
-      <title>[正面／公益報導 · 香港傳媒] 愛網與荃灣綠楊坊商場合辦四川地震賑災行動 （5月16日消息）</title>
-      <link>https://christiantimes.org.hk/Common/Reader/News/ShowNews.jsp?Nid=47034&amp;Pid=-1&amp;Version=0&amp;Cid=220&amp;Charset=big5_hkscs</link>
-      <guid isPermaLink="false">89cc89e2ff07db96</guid>
-      <pubDate>Tue, 15 Dec 2026 14:03:38 +0000</pubDate>
-      <description>傳媒：《時代論壇》Christian Times（香港傳媒）
-風險／情緒詞：賑災
-https://subscribe.christiantimes.org.hk 疾風中企硬，戍樓匯眾聲。訂閱《時代論壇》，盡覽印刷網上版。</description>
-    </item>
-    <item>
-      <title>[正面／公益報導 · 香港傳媒] （有片）香港特區政府賑災基金馳援遼寧災後重建- 各地動態</title>
+      <title>[正面／公益動態 · 香港傳媒] （有片）香港特區政府賑災基金馳援遼寧災後重建- 各地動態</title>
       <link>https://www.tkww.hk/a/202611/20/AP6affd9e9e4b0bcb39b19aac2.html</link>
-      <guid isPermaLink="false">c66ea55963e6a975</guid>
-      <pubDate>Fri, 20 Nov 2026 08:00:00 +0000</pubDate>
-      <description>傳媒：大公文匯網（香港傳媒）
-風險／情緒詞：愛心、賑災
+      <guid isPermaLink="false">8b976edc917bc493</guid>
+      <pubDate>Fri, 20 Nov 2026 05:26:00 +0000</pubDate>
+      <description>來源：大公文匯網（香港傳媒）
 一批滿載着香港同胞濃濃情誼的災後愛心物資11月19日抵達在今夏遭遇嚴重洪澇災害的遼寧省鐵嶺市鐵嶺縣。香港慈善公益機構世界宣明會在香港特區政府賑災基金資助下，為此次受災7092戶家庭發放價值239.9萬元人民幣的愛心物資，涵蓋逾141.8噸大米、70.9噸麵粉、3.6萬升食用油以及7092床棉被。</description>
     </item>
     <item>
-      <title>[中性資訊 · 香港傳媒] 東非過千萬人陷糧荒宣明會加緊推進救援工作 （7月11日消息）</title>
-      <link>https://christiantimes.org.hk/Common/Reader/News/ShowNews.jsp?Nid=67345&amp;Pid=-1&amp;Version=0&amp;Cid=220&amp;Charset=big5_hkscs</link>
-      <guid isPermaLink="false">824eec6076894755</guid>
-      <pubDate>Wed, 21 Oct 2026 16:31:21 +0000</pubDate>
-      <description>傳媒：《時代論壇》Christian Times（香港傳媒）
-https://subscribe.christiantimes.org.hk 疾風中企硬，戍樓匯眾聲。訂閱《時代論壇》，盡覽印刷網上版。</description>
+      <title>[中性資訊 · World Vision Hong Kong · 分會官網] 「宣明中國之友」捐款回條</title>
+      <link>https://www.worldvision.org.hk/images/data/02_Our_Work/03_CP/2026/CP_ReplyForm_Chi_2026Aug.pdf</link>
+      <guid isPermaLink="false">706194463041bdc9</guid>
+      <pubDate>Wed, 12 Aug 2026 14:01:42 +0000</pubDate>
+      <description>來源：香港世界宣明會（World Vision Hong Kong · 分會官網）</description>
     </item>
     <item>
-      <title>[正面／公益報導 · 海外傳媒] “聖誕送暖童歡樂2015” 活動圓滿結束</title>
-      <link>http://www.macaucee.com.mo:50101/content.asp?id=42565</link>
-      <guid isPermaLink="false">597e08410a968c8d</guid>
-      <pubDate>Sat, 01 Aug 2026 09:49:12 +0000</pubDate>
-      <description>傳媒：澳門會展經濟報（海外傳媒）
-風險／情緒詞：感謝、支持、溫暖、愛心</description>
-    </item>
-    <item>
-      <title>[正面／公益報導 · 海外傳媒] “聖誕送暖童歡樂2014” 活動圓滿結束</title>
-      <link>http://www.macaucee.com.mo:50101/content.asp?id=34691</link>
-      <guid isPermaLink="false">6fa55773c5fbd1eb</guid>
-      <pubDate>Thu, 23 Jul 2026 07:37:32 +0000</pubDate>
-      <description>傳媒：澳門會展經濟報（海外傳媒）
-風險／情緒詞：感謝、支持、溫暖、愛心</description>
-    </item>
-    <item>
-      <title>[中性資訊 · 香港傳媒] 黎諾懿、李佳齊撐世界宣明會 「讀書冇用」論成網民焦點 黎諾懿：係一場好美麗嘅誤會</title>
-      <link>https://eastweek.stheadline.com/focus/18305/%E9%BB%8E%E8%AB%BE%E6%87%BF%E3%80%81%E6%9D%8E%E4%BD%B3%E9%BD%8A%E6%92%90%E4%B8%96%E7%95%8C%E5%AE%A3%E6%98%8E%E6%9C%83-%E3%80%8C%E8%AE%80%E6%9B%B8%E5%86%87%E7%94%A8%E3%80%8D%E8%AB%96%E6%88%90%E7%B6%B2%E6%B0%91%E7%84%A6%E9%BB%9E-%E9%BB%8E%E8%AB%BE%E6%87%BF%E4%BF%82%E4%B8%80%E5%A0%B4%E5%A5%BD%E7%BE%8E%E9%BA%97%E5%98%85%E8%AA%A4%E6%9C%83</link>
-      <guid isPermaLink="false">075a76e7b37003b0</guid>
-      <pubDate>Wed, 01 Apr 2026 07:00:00 +0000</pubDate>
-      <description>傳媒：東周刊（香港傳媒）
-重點省市：雲南
-黎諾懿過往多次與宣明會合作，他大讚機構為很多貧瘠地區的人出力，亦希望將來有機會與仔仔一同與宣明會到不同地方探訪，親身了解世界飢餓問題。而首次與宣明會合作的李佳，機緣巧合下於去年與兩位仔仔成為了親子助養者。她去年在網上見到宣明會的助養計劃，立刻打電話去，然後就成為了助養者：「我一直都有留意飢餓問題，因為細個嗰陣，媽媽帶我去雲南一個比較貧瘠嘅地區參觀，當時有好多小朋友伸隻手出嚟跟住我哋架車跑，我就將自</description>
+      <title>[中性資訊 · World Vision International / East Asia · Instagram] Do you know who founded World Vision International and how it all began? The story starts in 1947, when Bob Pierce was traveling in China. During his visit, he encountered an abandoned girl whose family could no longer care for her. Deeply moved by her s</title>
+      <link>https://news.google.com/rss/articles/CBMiUkFVX3lxTFBzQ3BIQnNxWktUdWpsOEhUWnJNT0JCZGdCWl9VRDlEblBZSGExLXQwZjlnQ2NOU1Zjc3VGY1AwSWxBQkdJalozRGNtaWx3STRJZ3c?oc=5</link>
+      <guid isPermaLink="false">5e5cb6393a8a9982</guid>
+      <pubDate>Mon, 20 Apr 2026 07:00:00 +0000</pubDate>
+      <description>來源：Instagram（World Vision International / East Asia · Instagram）</description>
     </item>
     <item>
       <title>[中性資訊 · 香港傳媒] 每日雜誌‧人物誌｜深耕內地廿載護童成長 方卓祺守望生命傳火種</title>
       <link>https://www.stheadline.com/society/3539869/%E6%AF%8F%E6%97%A5%E9%9B%9C%E8%AA%8C%E4%BA%BA%E7%89%A9%E8%AA%8C%E6%B7%B1%E8%80%95%E5%85%A7%E5%9C%B0%E5%BB%BF%E8%BC%89%E8%AD%B7%E7%AB%A5%E6%88%90%E9%95%B7-%E6%96%B9%E5%8D%93%E7%A5%BA%E5%AE%88%E6%9C%9B%E7%94%9F%E5%91%BD%E5%82%B3%E7%81%AB%E7%A8%AE</link>
-      <guid isPermaLink="false">dcfafd73eb2930cc</guid>
-      <pubDate>Thu, 29 Jan 2026 08:00:00 +0000</pubDate>
-      <description>傳媒：星島頭條（香港傳媒）
+      <guid isPermaLink="false">3279279335fe3919</guid>
+      <pubDate>Thu, 29 Jan 2026 01:40:00 +0000</pubDate>
+      <description>來源：星島頭條（香港傳媒）
 重點省市：陝西
 20多年前一段異國旅程，意外成為方卓祺（Jacky）與世界宣明會結緣、從此扎根內地服務的契機。從管理項目，到出任宣明會中國總幹事，他的足跡遍及甘肅、新疆及陝西等多個地區。在內地深耕20載，他不僅見證並參與無數兒童與家庭的生命轉變，亦深刻理解不同地區的需求。展望未來，他希望將中國在公益創新與社區發展的成功經驗，帶到「一帶一路」沿線國家，促進國際合作與交流。他亦致力推廣全面教育與數碼素養，讓更多兒童在</description>
     </item>
     <item>
       <title>[中性資訊 · 香港傳媒] 方卓祺讓留守兒童安全成長</title>
       <link>https://www.stheadline.com/daily-hongkong/3539832/%E6%96%B9%E5%8D%93%E7%A5%BA%E8%AE%93%E7%95%99%E5%AE%88%E5%85%92%E7%AB%A5%E5%AE%89%E5%85%A8%E6%88%90%E9%95%B7</link>
-      <guid isPermaLink="false">5516573f85aab641</guid>
-      <pubDate>Thu, 29 Jan 2026 08:00:00 +0000</pubDate>
-      <description>傳媒：星島頭條（香港傳媒）
+      <guid isPermaLink="false">662d11919b238fb8</guid>
+      <pubDate>Wed, 28 Jan 2026 19:00:00 +0000</pubDate>
+      <description>來源：星島頭條（香港傳媒）
 重點省市：陝西
 20多年前一段異國旅程，意外成為方卓祺（Jacky）與世界宣明會結緣、從此扎根內地服務的契機。從管理項目，到出任宣明會中國總幹事，他的足跡遍及甘肅、新疆及陝西等多個地區。在內地深耕20載，他不僅見證並參與無數兒童與家庭的生命轉變，亦深刻理解不同地區的需求。展望未來，他希望將中國在公益創新與社區發展的成功經驗，帶到「一帶一路」沿線國家，促進國際合作與交流。他亦致力推廣全面性教育與數碼素養，讓更多</description>
     </item>
     <item>
-      <title>[正面／公益報導 · 香港傳媒] 呼籲支持「舊書回收義賣大行動」 幫助重建陝西商州大荊中學校園</title>
-      <link>https://christianweekly.net/2009/ta19189.html</link>
-      <guid isPermaLink="false">e4830f497a80feb1</guid>
-      <pubDate>Mon, 29 Dec 2025 23:47:16 +0000</pubDate>
-      <description>傳媒：基督教週報（香港傳媒）
-重點省市：陝西
-風險／情緒詞：支持、愛心、義工、捐贈</description>
-    </item>
-    <item>
-      <title>[正面／公益報導 · 香港傳媒] 四川賑災書籍禮品義賣行動</title>
-      <link>https://christianweekly.net/2008/ta16770.html</link>
-      <guid isPermaLink="false">8d0be340c2fb6b7a</guid>
-      <pubDate>Fri, 26 Dec 2025 17:32:43 +0000</pubDate>
-      <description>傳媒：基督教週報（香港傳媒）
-風險／情緒詞：賑災</description>
-    </item>
-    <item>
-      <title>[正面／公益報導 · 香港傳媒] 宣明會以教育改變孩子 讓基督的愛充滿全世界</title>
-      <link>https://christianweekly.net/2010/ta20225.html</link>
-      <guid isPermaLink="false">a1d380c219acc5e1</guid>
-      <pubDate>Wed, 26 Nov 2025 06:08:27 +0000</pubDate>
-      <description>傳媒：基督教週報（香港傳媒）
-風險／情緒詞：助養兒童、賑災</description>
-    </item>
-    <item>
-      <title>[正面／公益報導 · 香港傳媒] 永不遺忘飢餓世界</title>
-      <link>https://christianweekly.net/2006/ta12410.html</link>
-      <guid isPermaLink="false">03b891dd966d2852</guid>
-      <pubDate>Thu, 13 Nov 2025 21:29:26 +0000</pubDate>
-      <description>傳媒：基督教週報（香港傳媒）
-風險／情緒詞：愛心、助養兒童、饑饉三十</description>
+      <title>[中性資訊 · World Vision Hong Kong · 分會官網] 中國扶貧工作</title>
+      <link>https://www.worldvision.org.hk/learn/hongkong/our-work/work-in-china</link>
+      <guid isPermaLink="false">4f08a5e344592ce6</guid>
+      <pubDate>Thu, 13 Nov 2025 01:55:59 +0000</pubDate>
+      <description>來源：香港世界宣明會（World Vision Hong Kong · 分會官網）</description>
     </item>
   </channel>
 </rss>
