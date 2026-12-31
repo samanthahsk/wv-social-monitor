@@ -1,7 +1,7 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T13:27:55.483836Z",
-  "updated_at_hkt": "2026-12-31 21:27 HKT",
+  "updated_at": "2026-12-31T15:13:59.158197Z",
+  "updated_at_hkt": "2026-12-31 23:13 HKT",
   "lookback_window": "30d",
   "priority_regions": [
     {
@@ -248,7 +248,7 @@
       "language": "EN",
       "note": "UN OCHA 國際人道報告",
       "status": "ok",
-      "fetched": 0,
+      "fetched": 1,
       "matched": 0,
       "message": ""
     },
@@ -356,7 +356,7 @@
       "office_hint": "",
       "language": "ZH",
       "published_at": "2026-11-20T04:00:00Z",
-      "fetched_at": "2026-12-31T13:27:55.483836Z",
+      "fetched_at": "2026-12-31T15:13:59.158197Z",
       "id": "5aeb5fa6a16359a4",
       "group": "hk",
       "group_label": "香港傳媒",
