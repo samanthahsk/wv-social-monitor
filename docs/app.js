@@ -275,7 +275,7 @@
       const offices = state.data.wv_offices || [];
       const oCounts = {};
       coll.forEach((x) => { oCounts[x.office_id] = (oCounts[x.office_id] || 0) + 1; });
-      const activeOffices = offices.filter((o) => (oCounts[o.id] || 0) > 0 || ['wv_sg', 'wv_hk', 'wv_cn', 'wv_intl', 'wv_my'].includes(o.id));
+      const activeOffices = offices.filter((o) => (oCounts[o.id] || 0) > 0 || ['wv_sg', 'wv_hk', 'wv_intl', 'wv_my'].includes(o.id));
       document.getElementById('office-chips').innerHTML = activeOffices.map((o) => `
         <button type="button" class="kw-chip ${state.officeId === o.id ? 'active' : ''}" data-office="${escHtml(o.id)}">
           <span>${escHtml(o.label)}</span>

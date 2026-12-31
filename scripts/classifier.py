@@ -334,11 +334,14 @@ def enrich_office_post(post: dict[str, Any], config: dict[str, Any], body_lead: 
     title = str(post.get("title") or "")
     summary = str(post.get("summary") or "")
     url = str(post.get("url") or "")
+    url_lower = url.lower()
+    is_excluded_self = any(
+        p.lower() in url_lower for p in config.get("exclude_office_patterns", [])
+    )
     channel_id, channel_label = detect_social_channel(url, str(post.get("channel") or "website"))
     office_id, office_label = detect_wv_office(url, title, summary, str(post.get("office_hint") or ""), config)
 
-    # Verify the post actually belongs to a World Vision office (either official WV domain,
-    # or social URL/title/summary explicitly referencing a WV office handle/name)
+    # Verify the post actually belongs to a World Vision office (excluding World Vision China itself)
     hay = f"{url} {title} {summary} {body_lead}".lower()
     is_wv_office_source = (
         any(d in extract_host(url) for d in ("worldvision.", "wvi.org"))
@@ -350,11 +353,10 @@ def enrich_office_post(post: dict[str, Any], config: dict[str, Any], body_lead: 
         or bool(match_brand_terms(f"{title} {summary}", config))
     )
 
-    # For official WV websites, brand is guaranteed; for social platforms, require WV office match
     ok, brand_hits = is_china_work_relevant(
         title, summary, body_lead, config, require_brand=False
     )
-    ok = ok and is_wv_office_source
+    ok = ok and is_wv_office_source and not is_excluded_self
 
     combined = f"{title} {summary} {body_lead}"
     pr_ids, pr_labels = detect_priority_regions(combined, config)

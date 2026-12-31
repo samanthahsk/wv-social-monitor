@@ -213,6 +213,11 @@
       "keywords": ["guangdong", "guangzhou", "shenzhen", "zhuhai", "shantou", "foshan", "shaoguan", "meizhou", "huizhou", "dongguan", "zhanjiang", "qingyuan", "廣東", "广东", "廣州", "广州", "深圳", "珠海", "汕頭", "佛山", "韶關", "梅州", "惠州", "東莞", "湛江", "清遠"]
     }
   ],
+  "exclude_office_patterns": [
+    "world-vision-china",
+    "worldvisionchina",
+    "worldvision.org.cn"
+  ],
   "wv_offices": [
     {
       "id": "wv_sg",
@@ -223,11 +228,6 @@
       "id": "wv_hk",
       "label": "World Vision Hong Kong",
       "patterns": ["worldvisionhk", "world-vision-hong-kong", "worldvision.org.hk", "world vision hong kong", "香港世界宣明會"]
-    },
-    {
-      "id": "wv_cn",
-      "label": "World Vision China",
-      "patterns": ["world-vision-china", "worldvisionchina", "world vision china", "世界宣明會中國", "世界宣明会中国"]
     },
     {
       "id": "wv_intl",
@@ -470,15 +470,15 @@
       "note": "LinkedIn 公開帖文"
     },
     {
-      "id": "office_li_hk_cn",
-      "name": "LinkedIn · World Vision HK / China / East Asia",
+      "id": "office_li_hk_ea",
+      "name": "LinkedIn · World Vision HK / East Asia",
       "channel": "linkedin",
       "office_hint": "",
       "language": "EN",
       "hl": "en-HK",
       "gl": "HK",
       "ceid": "HK:en",
-      "query": "site:linkedin.com/posts (\"world-vision-hong-kong\" OR \"world-vision-china\" OR \"world-vision-east-asia\")",
+      "query": "site:linkedin.com/posts (\"world-vision-hong-kong\" OR \"world-vision-east-asia\") China",
       "enabled": true,
       "note": "LinkedIn 分會帖文"
     },
@@ -510,16 +510,16 @@
     },
     {
       "id": "office_fb_global",
-      "name": "Facebook · World Vision Global / China",
+      "name": "Facebook · World Vision International / AU / CA / UK / US",
       "channel": "facebook",
       "office_hint": "",
       "language": "EN",
       "hl": "en-US",
       "gl": "US",
       "ceid": "US:en",
-      "query": "site:facebook.com \"World Vision China\"",
+      "query": "site:facebook.com (\"World Vision International\" OR \"World Vision Australia\" OR \"World Vision Canada\" OR \"World Vision UK\" OR \"World Vision USA\") China",
       "enabled": true,
-      "note": "Facebook 全球分會"
+      "note": "Facebook 歐美澳分會"
     },
     {
       "id": "office_web_hk",
