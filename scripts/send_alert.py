@@ -1,14 +1,9 @@
 #!/usr/bin/env python3
-"""Instant alert sender for newly detected high-risk / watch social media mentions
-of World Vision on WeChat Official Accounts and Weibo.
+"""Instant alert sender for newly detected high-risk / watch Hong Kong & Overseas
+media articles on World Vision China.
 
-Delivery options:
-  1. Zero-password GitHub Issue (default when GITHUB_TOKEN + GITHUB_REPOSITORY are set):
-     Creates a GitHub Issue tagging the repository owner so GitHub emails you immediately.
-  2. Optional SMTP email (only when SMTP_HOST/USER/PASS + ALERT_TO are configured).
-
-Tracks alerted post IDs in scripts/alert_state.json to avoid duplicate notifications.
-Demo preview posts (is_demo=True) are never alerted.
+Zero-password GitHub Issue delivery (default via GITHUB_TOKEN) + optional SMTP email.
+Tracks alerted article IDs in scripts/alert_state.json to prevent duplicates.
 """
 
 from __future__ import annotations
@@ -27,7 +22,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "scripts" / "config.json"
-DATA_PATH = ROOT / "docs" / "data" / "posts.json"
+DATA_PATH = ROOT / "docs" / "data" / "news.json"
 STATE_PATH = ROOT / "scripts" / "alert_state.json"
 
 UTC = dt.timezone.utc
@@ -65,18 +60,9 @@ def parse_iso(raw: str | None) -> dt.datetime | None:
         return None
 
 
-def create_github_issue(
-    repo: str,
-    token: str,
-    title: str,
-    body_md: str,
-    labels: list[str],
-) -> str:
+def create_github_issue(repo: str, token: str, title: str, body_md: str, labels: list[str]) -> str:
     url = f"https://api.github.com/repos/{repo}/issues"
-    payload = json.dumps(
-        {"title": title, "body": body_md, "labels": labels},
-        ensure_ascii=False,
-    ).encode("utf-8")
+    payload = json.dumps({"title": title, "body": body_md, "labels": labels}, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         url,
         data=payload,
@@ -85,13 +71,12 @@ def create_github_issue(
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "Content-Type": "application/json",
-            "User-Agent": "WorldVisionSocialMonitor/1.0",
+            "User-Agent": "WorldVisionChinaMediaMonitor/1.0",
         },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        return str(res.get("html_url", ""))
+        return str(json.loads(resp.read().decode("utf-8")).get("html_url", ""))
 
 
 def build_issue_markdown(
@@ -99,36 +84,37 @@ def build_issue_markdown(
     dashboard_url: str,
     mention: str,
 ) -> str:
-    high_cnt = sum(1 for _, p in pending if p.get("risk_level") == "high")
-    watch_cnt = sum(1 for _, p in pending if p.get("risk_level") == "watch")
+    high_cnt = sum(1 for _, a in pending if a.get("risk_level") == "high")
+    watch_cnt = sum(1 for _, a in pending if a.get("risk_level") == "watch")
     lines = [
-        f"系統於定時社媒監測中偵測到 **{len(pending)}** 則新增提及世界宣明會之重點帖文"
+        f"系統於自動監察中偵測到 **{len(pending)}** 則香港／海外傳媒關於 **World Vision China** 之新增重點報導"
         f"（高風險預警：**{high_cnt}**｜需關注爭議：**{watch_cnt}**）：",
         "",
     ]
-    for i, (pub, post) in enumerate(pending, 1):
+    for i, (pub, art) in enumerate(pending, 1):
         pub_hkt = pub.astimezone(HKT).strftime("%Y-%m-%d %H:%M HKT")
-        badge = "🚨 高風險預警" if post.get("risk_level") == "high" else (
-            "⚠️ 需關注爭議" if post.get("risk_level") == "watch" else "ℹ️ 新提及"
+        badge = "🚨 高風險預警" if art.get("risk_level") == "high" else (
+            "⚠️ 需關注爭議" if art.get("risk_level") == "watch" else "📰 新增報導"
         )
-        kws = " / ".join(post.get("matched_keywords") or [])
-        triggers = "、".join(post.get("risk_triggers") or [])
-        lines.append(f"### {i}. [{badge}] {post.get('title', '')}")
-        lines.append(
-            f"- **平台**：{post.get('platform_label', '')}　｜　**帳號／公眾號**：{post.get('author', '')}　｜　**時間**：{pub_hkt}"
-        )
-        if kws:
-            lines.append(f"- **命中關鍵詞**：{kws}" + (f"　｜　**風險觸發詞**：`{triggers}`" if triggers else ""))
-        if post.get("summary"):
-            lines.append(f"- **內容摘要**：{post['summary']}")
-        if post.get("url"):
-            lines.append(f"- **原文連結**：{post['url']}")
+        pr = " / ".join(art.get("priority_labels") or [])
+        trigs = "、".join(art.get("risk_triggers") or [])
+        lines.append(f"### {i}. [{badge}] {art.get('title', '')}")
+        meta = f"- **傳媒**：{art.get('outlet', '')}（{art.get('group_label', '')}）　｜　**發佈時間**：{pub_hkt}"
+        if pr:
+            meta += f"　｜　**重點省市**：{pr}"
+        lines.append(meta)
+        if trigs:
+            lines.append(f"- **風險觸發詞**：`{trigs}`")
+        if art.get("summary"):
+            lines.append(f"- **摘要**：{art['summary']}")
+        if art.get("url"):
+            lines.append(f"- **原文連結**：{art['url']}")
         lines.append("")
 
     if dashboard_url:
         lines.append("---")
         lines.append(
-            f"🔗 [打開完整輿情監測 Dashboard]({dashboard_url})　｜　📡 [訂閱預警 RSS (`alerts.xml`)]({dashboard_url.rstrip('/')}/data/alerts.xml)"
+            f"🔗 [打開完整傳媒監察 Dashboard]({dashboard_url})　｜　📡 [訂閱預警 RSS (`alerts.xml`)]({dashboard_url.rstrip('/')}/data/alerts.xml)"
         )
     if mention:
         lines.append("")
@@ -147,37 +133,31 @@ def send_smtp_email(
     alert_to: str,
 ) -> None:
     cards: list[str] = []
-    for pub, post in pending:
+    for pub, art in pending:
         pub_hkt = pub.astimezone(HKT).strftime("%Y-%m-%d %H:%M HKT")
-        is_high = post.get("risk_level") == "high"
+        is_high = art.get("risk_level") == "high"
         border_col = "#b91c1c" if is_high else "#b45309"
-        badge_txt = "高風險預警" if is_high else post.get("risk_label_zh", "關注")
-        triggers = "、".join(post.get("risk_triggers") or [])
+        badge_txt = "高風險預警" if is_high else art.get("risk_label_zh", "關注")
         cards.append(
             f"<div style='padding:14px 16px;border:1px solid #e1ddd2;border-left:4px solid {border_col};border-radius:4px;margin-bottom:12px;background:#fff;'>"
             f"<div style='font-size:12px;margin-bottom:6px;'>"
             f"<span style='display:inline-block;background:{border_col};color:#fff;font-weight:700;padding:2px 7px;border-radius:3px;margin-right:6px;'>{html.escape(badge_txt)}</span>"
-            f"<span style='display:inline-block;background:#efece4;color:#161618;font-weight:600;padding:2px 7px;border-radius:3px;margin-right:6px;'>{html.escape(post.get('platform_label', ''))}</span>"
-            f"<span style='color:#78756e;'>{html.escape(post.get('author', ''))} · {pub_hkt}</span>"
+            f"<span style='display:inline-block;background:#efece4;color:#161618;font-weight:600;padding:2px 7px;border-radius:3px;margin-right:6px;'>{html.escape(art.get('group_label', ''))}</span>"
+            f"<span style='color:#78756e;'>{html.escape(art.get('outlet', ''))} · {pub_hkt}</span>"
             f"</div>"
             f"<div style='font-size:15px;font-weight:700;line-height:1.4;'>"
-            f"<a href='{html.escape(post.get('url', ''))}' style='color:#161618;text-decoration:none;'>{html.escape(post.get('title', ''))}</a>"
+            f"<a href='{html.escape(art.get('url', ''))}' style='color:#161618;text-decoration:none;'>{html.escape(art.get('title', ''))}</a>"
             f"</div>"
-            f"<p style='margin:6px 0 0;font-size:13px;color:#52514d;line-height:1.5;'>{html.escape(post.get('summary', ''))}</p>"
-            + (
-                f"<div style='margin-top:6px;font-size:12px;color:{border_col};'>觸發詞：{html.escape(triggers)}</div>"
-                if triggers
-                else ""
-            )
-            + "</div>"
+            f"<p style='margin:6px 0 0;font-size:13px;color:#52514d;line-height:1.5;'>{html.escape(art.get('summary', ''))}</p>"
+            "</div>"
         )
 
     html_body = (
         "<html><body style='font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:#f6f4ee;padding:20px;'>"
         "<div style='max-width:680px;margin:0 auto;'>"
-        "<h2 style='margin:0 0 12px;color:#161618;'>世界宣明會社媒輿情即時預警</h2>"
+        "<h2 style='margin:0 0 12px;color:#161618;'>World Vision China 傳媒監察即時預警</h2>"
         + "".join(cards)
-        + f"<p style='font-size:13px;'><a href='{html.escape(dashboard_url)}'>前往完整 Dashboard 查看全部提及 →</a></p>"
+        + f"<p style='font-size:13px;'><a href='{html.escape(dashboard_url)}'>前往完整 Dashboard 查看全部報導 →</a></p>"
         + "</div></body></html>"
     )
 
@@ -196,18 +176,14 @@ def send_smtp_email(
 def main() -> int:
     dry_run = "--dry-run" in sys.argv
     if not DATA_PATH.exists():
-        print("[send_alert] posts.json not found; skipping.")
+        print("[send_alert] news.json not found; skipping.")
         return 0
 
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    if data.get("setup_required"):
-        print("[send_alert] Demo/setup_required mode active; skipping alerts.")
-        return 0
-
     alert_cfg = cfg.get("alerts", {})
     allowed_levels = set(alert_cfg.get("risk_levels_to_alert", ["high", "watch"]))
-    alert_all = bool(alert_cfg.get("alert_on_all_new_mentions", False))
+    alert_all = bool(alert_cfg.get("alert_on_all_new_articles", False))
     max_age_hours = int(alert_cfg.get("max_alert_age_hours", 72))
 
     now = dt.datetime.now(UTC)
@@ -215,33 +191,29 @@ def main() -> int:
     seen = set(load_state())
 
     pending: list[tuple[dt.datetime, dict[str, Any]]] = []
-    for post in data.get("posts", []):
-        if post.get("is_demo"):
+    for art in data.get("articles", []):
+        aid = str(art.get("id") or "")
+        if not aid or aid in seen:
             continue
-        pid = str(post.get("id") or "")
-        if not pid or pid in seen:
+        if not alert_all and art.get("risk_level") not in allowed_levels:
             continue
-        if not alert_all and post.get("risk_level") not in allowed_levels:
-            continue
-        pub = parse_iso(post.get("published_at")) or now
+        pub = parse_iso(art.get("published_at")) or now
         if pub < cutoff:
             continue
-        pending.append((pub, post))
+        pending.append((pub, art))
 
     if not pending:
-        print("[send_alert] No new high-risk / watch mentions to alert.")
+        print("[send_alert] No new high-risk / watch articles to alert.")
         return 0
 
-    # Sort high risk first, then newest
     pending.sort(key=lambda item: (0 if item[1].get("risk_level") == "high" else 1, -item[0].timestamp()))
-
-    high_cnt = sum(1 for _, p in pending if p.get("risk_level") == "high")
-    prefix = "🚨 高風險輿情預警" if high_cnt > 0 else "⚠️ 社媒關注提及"
-    subject = f"{prefix}｜世界宣明會新增 {len(pending)} 則微信／微博貼文"
+    high_cnt = sum(1 for _, a in pending if a.get("risk_level") == "high")
+    prefix = "🚨 高風險報導預警" if high_cnt > 0 else "⚠️ 傳媒關注報導"
+    subject = f"{prefix}｜World Vision China 新增 {len(pending)} 則港媒／海外報導"
     dashboard_url = os.environ.get("DASHBOARD_URL", "https://samanthahsk.github.io/wv-social-monitor/")
     mention = os.environ.get("ISSUE_MENTION", "")
-
     body_md = build_issue_markdown(pending, dashboard_url, mention)
+
     if dry_run:
         print(f"[send_alert --dry-run] {subject}\n\n{body_md}")
         return 0
@@ -252,17 +224,16 @@ def main() -> int:
     if gh_token and gh_repo:
         labels = ["risk-alert"] if high_cnt > 0 else ["watch-alert"]
         try:
-            issue_url = create_github_issue(gh_repo, gh_token, subject, body_md, labels)
-            print(f"[send_alert] Created GitHub Issue: {issue_url}")
+            url = create_github_issue(gh_repo, gh_token, subject, body_md, labels)
+            print(f"[send_alert] Created GitHub Issue: {url}")
             delivered = True
-        except Exception as exc:
-            # Retry without labels in case labels don't exist yet on a brand-new repo
+        except Exception:
             try:
-                issue_url = create_github_issue(gh_repo, gh_token, subject, body_md, [])
-                print(f"[send_alert] Created GitHub Issue (no labels): {issue_url}")
+                url = create_github_issue(gh_repo, gh_token, subject, body_md, [])
+                print(f"[send_alert] Created GitHub Issue (no labels): {url}")
                 delivered = True
             except Exception as exc2:
-                print(f"[send_alert] GitHub Issue failed: {exc} / {exc2}", file=sys.stderr)
+                print(f"[send_alert] GitHub Issue failed: {exc2}", file=sys.stderr)
 
     smtp_host = os.environ.get("SMTP_HOST", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
@@ -271,14 +242,8 @@ def main() -> int:
     if smtp_host and smtp_user and smtp_pass and alert_to:
         try:
             send_smtp_email(
-                pending,
-                subject,
-                dashboard_url,
-                smtp_host,
-                int(os.environ.get("SMTP_PORT", "587")),
-                smtp_user,
-                smtp_pass,
-                alert_to,
+                pending, subject, dashboard_url, smtp_host,
+                int(os.environ.get("SMTP_PORT", "587")), smtp_user, smtp_pass, alert_to,
             )
             print(f"[send_alert] Sent SMTP alert email to {alert_to}")
             delivered = True
@@ -286,8 +251,7 @@ def main() -> int:
             print(f"[send_alert] SMTP send failed: {exc}", file=sys.stderr)
 
     if delivered:
-        new_ids = list(seen) + [str(p["id"]) for _, p in pending]
-        save_state(new_ids)
+        save_state(list(seen) + [str(a["id"]) for _, a in pending])
     return 0
 
 

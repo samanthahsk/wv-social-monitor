@@ -1,31 +1,32 @@
 (() => {
   'use strict';
 
-  const DATA_URL = './data/posts.json';
-  const STAR_KEY = 'wv_social_monitor_starred_v1';
+  const DATA_URL = './data/news.json';
+  const STAR_KEY = 'wv_china_media_starred_v1';
   const PAGE_SIZE = 30;
 
   const RISK_ORDER = ['high', 'watch', 'positive', 'neutral'];
   const RISK_META = {
     high: { label: '🚨 高風險預警', short: '高風險預警' },
     watch: { label: '⚠️ 需關注爭議', short: '需關注爭議' },
-    positive: { label: '✨ 正面動態', short: '正面／公益動態' },
+    positive: { label: '✨ 正面報導', short: '正面／公益報導' },
     neutral: { label: '中性資訊', short: '中性資訊' },
   };
 
   const state = {
     data: null,
-    posts: [],
-    platform: 'all',      // all | wechat | weibo
-    riskLevel: 'all',     // all | high | watch | positive | neutral
-    riskOnly: false,      // high + watch shortcut
+    articles: [],
+    group: 'all',          // all | hk | overseas
+    riskLevel: 'all',      // all | high | watch | positive | neutral
+    riskOnly: false,
+    region: 'all',
     topic: 'all',
-    keyword: 'all',
-    timeRange: '30d',     // 24h | 7d | 30d | 90d | 180d | all
-    dateBucket: null,     // YYYY-MM-DD when clicking timeline bar
+    outlet: 'all',
+    timeRange: '365d',     // 7d | 30d | 90d | 180d | 365d | all
+    monthBucket: null,     // YYYY-MM when clicking timeline bar
     search: '',
     starredOnly: false,
-    breakdownMode: 'risk', // risk | topic | keyword
+    breakdownMode: 'risk', // risk | topic | outlet
     digestMode: 'filtered',
     visibleCount: PAGE_SIZE,
     starred: loadStarred(),
@@ -44,7 +45,7 @@
     try {
       localStorage.setItem(STAR_KEY, JSON.stringify([...state.starred]));
     } catch {
-      // ignore storage quota errors
+      // ignore
     }
   }
 
@@ -61,7 +62,7 @@
     if (!iso) return '—';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
-    const fmt = new Intl.DateTimeFormat('zh-HK', {
+    return new Intl.DateTimeFormat('zh-HK', {
       timeZone: 'Asia/Hong_Kong',
       year: 'numeric',
       month: '2-digit',
@@ -69,38 +70,40 @@
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,
-    });
-    return fmt.format(d) + ' HKT';
+    }).format(d) + ' HKT';
+  }
+
+  function hktMonthKey(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Hong_Kong',
+      year: 'numeric',
+      month: '2-digit',
+    }).format(d); // YYYY-MM
   }
 
   function hktDateKey(iso) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '';
-    const parts = new Intl.DateTimeFormat('en-CA', {
+    return new Intl.DateTimeFormat('en-CA', {
       timeZone: 'Asia/Hong_Kong',
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
     }).format(d);
-    return parts; // YYYY-MM-DD
   }
 
   function timeCutoffMs(range) {
     const now = Date.now();
     const map = {
-      '24h': 24 * 3600 * 1000,
-      '7d': 7 * 86400 * 1000,
-      '30d': 30 * 86400 * 1000,
-      '90d': 90 * 86400 * 1000,
-      '180d': 180 * 86400 * 1000,
+      '7d': 7 * 86400000,
+      '30d': 30 * 86400000,
+      '90d': 90 * 86400000,
+      '180d': 180 * 86400000,
+      '365d': 365 * 86400000,
     };
     return map[range] ? now - map[range] : 0;
-  }
-
-  function formatNumber(n) {
-    const num = Number(n) || 0;
-    if (num >= 10000) return (num / 10000).toFixed(1).replace(/\.0$/, '') + '萬';
-    return num.toLocaleString('zh-HK');
   }
 
   function showToast(msg) {
@@ -111,41 +114,35 @@
     showToast._t = setTimeout(() => { el.hidden = true; }, 2600);
   }
 
-  function getFilteredPosts(opts = {}) {
-    const ignoreDateBucket = Boolean(opts.ignoreDateBucket);
-    const ignoreTime = Boolean(opts.ignoreTime);
-    const cutoff = ignoreTime ? 0 : timeCutoffMs(state.timeRange);
+  function getFilteredArticles(opts = {}) {
+    const ignoreBucket = Boolean(opts.ignoreBucket);
+    const cutoff = timeCutoffMs(state.timeRange);
     const q = state.search.trim().toLowerCase();
 
-    return state.posts.filter((p) => {
-      if (state.platform !== 'all' && p.platform !== state.platform) return false;
-      if (state.riskOnly && p.risk_level !== 'high' && p.risk_level !== 'watch') return false;
-      if (state.riskLevel !== 'all' && p.risk_level !== state.riskLevel) return false;
-      if (state.topic !== 'all') {
-        const topics = Array.isArray(p.topics) ? p.topics : [p.topic];
-        if (!topics.includes(state.topic)) return false;
-      }
-      if (state.keyword !== 'all') {
-        const kws = Array.isArray(p.matched_keywords) ? p.matched_keywords : [];
-        if (!kws.includes(state.keyword)) return false;
-      }
-      if (state.starredOnly && !state.starred.has(p.id)) return false;
+    return state.articles.filter((a) => {
+      if (state.group !== 'all' && a.group !== state.group) return false;
+      if (state.riskOnly && a.risk_level !== 'high' && a.risk_level !== 'watch') return false;
+      if (state.riskLevel !== 'all' && a.risk_level !== state.riskLevel) return false;
+      if (state.region !== 'all' && !(a.priority_regions || []).includes(state.region)) return false;
+      if (state.topic !== 'all' && !(a.topics || [a.topic]).includes(state.topic)) return false;
+      if (state.outlet !== 'all' && a.outlet !== state.outlet) return false;
+      if (state.starredOnly && !state.starred.has(a.id)) return false;
       if (cutoff > 0) {
-        const ts = new Date(p.published_at).getTime();
+        const ts = new Date(a.published_at).getTime();
         if (!Number.isNaN(ts) && ts < cutoff) return false;
       }
-      if (!ignoreDateBucket && state.dateBucket) {
-        if (hktDateKey(p.published_at) !== state.dateBucket) return false;
+      if (!ignoreBucket && state.monthBucket) {
+        if (hktMonthKey(a.published_at) !== state.monthBucket) return false;
       }
       if (q) {
         const hay = [
-          p.title,
-          p.summary,
-          p.content,
-          p.author,
-          p.platform_label,
-          ...(p.matched_keywords || []),
-          ...(p.risk_triggers || []),
+          a.title,
+          a.summary,
+          a.outlet,
+          a.domain,
+          ...(a.matched_keywords || []),
+          ...(a.priority_labels || []),
+          ...(a.risk_triggers || []),
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
@@ -158,115 +155,98 @@
     document.getElementById('last-updated').textContent = d.updated_at_hkt || formatHkt(d.updated_at);
     document.getElementById('footer-updated').textContent = `最後同步：${d.updated_at_hkt || formatHkt(d.updated_at)}`;
 
-    const banner = document.getElementById('setup-banner');
-    banner.hidden = !d.setup_required;
-
-    const health = Array.isArray(d.provider_health) ? d.provider_health : [];
+    const health = Array.isArray(d.source_health) ? d.source_health : [];
     const okCount = health.filter((h) => h.status === 'ok').length;
     const errCount = health.filter((h) => h.status === 'error').length;
     const dot = document.getElementById('health-dot');
     const summary = document.getElementById('sources-summary');
 
     dot.classList.remove('warn', 'err');
-    if (d.setup_required) {
-      dot.classList.add('warn');
-      summary.textContent = '待設定 Key';
-    } else if (errCount > 0 && okCount === 0) {
+    if (errCount > 0 && okCount === 0) {
       dot.classList.add('err');
       summary.textContent = `${errCount} 異常`;
     } else if (errCount > 0) {
       dot.classList.add('warn');
-      summary.textContent = `${okCount} 正常 / ${errCount} 異常`;
+      summary.textContent = `${okCount}/${health.length} 正常`;
     } else {
-      summary.textContent = `${okCount} 正常`;
+      summary.textContent = `${okCount}/${health.length} 正常`;
     }
 
     document.getElementById('modal-sources-sub').textContent =
-      `上次掃描：${d.updated_at_hkt || formatHkt(d.updated_at)} · 已啟用引擎：${
-        (d.active_providers && d.active_providers.length) ? d.active_providers.join(' + ').toUpperCase() : '尚未設定（示例模式）'
-      }`;
-
-    const statusLabelMap = {
-      ok: ['正常', 'status-ok'],
-      warn: ['部分異常', 'status-warn'],
-      error: ['失敗', 'status-error'],
-      unconfigured: ['待設定 Token', 'status-unconfigured'],
-      standby: ['可選備用', 'status-standby'],
-      skipped: ['已停用', 'status-skipped'],
-    };
+      `上次掃描：${d.updated_at_hkt || formatHkt(d.updated_at)} · 共 ${health.length} 個免費 RSS 來源`;
 
     const tbody = document.getElementById('sources-tbody');
     tbody.innerHTML = health.map((h) => {
-      const [txt, cls] = statusLabelMap[h.status] || [h.status, 'status-standby'];
-      const plat = h.platform === 'wechat' ? '微信微文' : '微博推文';
+      const grp = h.group === 'hk' ? '香港傳媒' : '海外傳媒';
+      const stCls = h.status === 'ok' ? 'status-ok' : h.status === 'error' ? 'status-error' : 'status-skipped';
+      const stTxt = h.status === 'ok' ? '正常' : h.status === 'error' ? '異常' : '停用';
       return `
         <tr>
           <td><strong>${escHtml(h.name)}</strong></td>
-          <td>${escHtml(plat)}</td>
-          <td><code>${escHtml((h.provider || '').toUpperCase())}</code></td>
-          <td><span class="status-pill ${cls}">${escHtml(txt)}</span></td>
+          <td>${escHtml(grp)}</td>
+          <td>${escHtml(h.language || '')}</td>
+          <td><span class="status-pill ${stCls}">${stTxt}</span></td>
           <td class="num">${Number(h.fetched || 0)}</td>
           <td class="num">${Number(h.matched || 0)}</td>
-          <td>${escHtml(h.message || '')}</td>
+          <td>${escHtml(h.message || h.note || '')}</td>
         </tr>
       `;
     }).join('');
   }
 
   function renderKpis(filtered) {
-    const wechatCnt = filtered.filter((p) => p.platform === 'wechat').length;
-    const weiboCnt = filtered.filter((p) => p.platform === 'weibo').length;
-    const highCnt = filtered.filter((p) => p.risk_level === 'high').length;
-    const watchCnt = filtered.filter((p) => p.risk_level === 'watch').length;
-    const cutoff24 = Date.now() - 24 * 3600 * 1000;
-    const last24 = filtered.filter((p) => new Date(p.published_at).getTime() >= cutoff24).length;
-    const authors = new Set(filtered.map((p) => `${p.platform}:${p.author}`));
+    const hkCnt = filtered.filter((a) => a.group === 'hk').length;
+    const osCnt = filtered.filter((a) => a.group === 'overseas').length;
+    const hiCnt = filtered.filter((a) => a.risk_level === 'high').length;
+    const waCnt = filtered.filter((a) => a.risk_level === 'watch').length;
+    const now = Date.now();
+    const last30 = filtered.filter((a) => new Date(a.published_at).getTime() >= now - 30 * 86400000).length;
+    const last7 = filtered.filter((a) => new Date(a.published_at).getTime() >= now - 7 * 86400000).length;
 
-    const kwCounts = {};
-    filtered.forEach((p) => (p.matched_keywords || []).forEach((k) => {
-      kwCounts[k] = (kwCounts[k] || 0) + 1;
-    }));
-    const topKw = Object.entries(kwCounts).sort((a, b) => b[1] - a[1])[0];
+    const outletCounts = {};
+    filtered.forEach((a) => {
+      const o = a.outlet || '未知傳媒';
+      outletCounts[o] = (outletCounts[o] || 0) + 1;
+    });
+    const topOutlet = Object.entries(outletCounts).sort((a, b) => b[1] - a[1])[0];
 
     document.getElementById('kpi-total').textContent = filtered.length.toLocaleString('zh-HK');
-    document.getElementById('kpi-platform-split').textContent = `微信 ${wechatCnt} · 微博 ${weiboCnt}`;
-    document.getElementById('kpi-risk').textContent = (highCnt + watchCnt).toLocaleString('zh-HK');
-    document.getElementById('kpi-risk-note').textContent = `高風險 ${highCnt} · 需關注 ${watchCnt}`;
-    document.getElementById('kpi-24h').textContent = last24.toLocaleString('zh-HK');
-    document.getElementById('kpi-authors').textContent = authors.size.toLocaleString('zh-HK');
-    document.getElementById('kpi-top-kw').textContent = topKw ? `最常命中：${topKw[0]} (${topKw[1]})` : '最常命中：—';
+    document.getElementById('kpi-group-split').textContent = `香港傳媒 ${hkCnt} · 海外傳媒 ${osCnt}`;
+    document.getElementById('kpi-risk').textContent = (hiCnt + waCnt).toLocaleString('zh-HK');
+    document.getElementById('kpi-risk-note').textContent = `高風險 ${hiCnt} · 需關注 ${waCnt}`;
+    document.getElementById('kpi-30d').textContent = last30.toLocaleString('zh-HK');
+    document.getElementById('kpi-7d-note').textContent = `過去 7 日：${last7} 則`;
+    document.getElementById('kpi-outlets').textContent = Object.keys(outletCounts).length.toLocaleString('zh-HK');
+    document.getElementById('kpi-top-outlet').textContent = topOutlet ? `最常報導：${topOutlet[0]} (${topOutlet[1]})` : '最常報導：—';
 
-    // Update global risk toggle & starred counts
-    const allRisk = state.posts.filter((p) => p.risk_level === 'high' || p.risk_level === 'watch').length;
+    const allRisk = state.articles.filter((a) => a.risk_level === 'high' || a.risk_level === 'watch').length;
     document.getElementById('risk-total-count').textContent = allRisk;
     document.getElementById('starred-count').textContent = state.starred.size;
   }
 
-  function renderKeywordChips() {
-    const terms = (state.data.keywords || []).map((k) => k.term);
+  function renderRegionChips() {
+    const regions = state.data.priority_regions || [];
     const counts = {};
-    state.posts.forEach((p) => (p.matched_keywords || []).forEach((k) => {
-      counts[k] = (counts[k] || 0) + 1;
+    state.articles.forEach((a) => (a.priority_regions || []).forEach((r) => {
+      counts[r] = (counts[r] || 0) + 1;
     }));
-
-    const wrap = document.getElementById('keyword-chips');
-    wrap.innerHTML = terms.map((term) => {
-      const active = state.keyword === term ? 'active' : '';
+    const wrap = document.getElementById('region-chips');
+    wrap.innerHTML = regions.map((r) => {
+      const active = state.region === r.id ? 'active' : '';
       return `
-        <button type="button" class="kw-chip ${active}" data-kw="${escHtml(term)}">
-          <span>${escHtml(term)}</span>
-          <span class="chip-num">${counts[term] || 0}</span>
+        <button type="button" class="kw-chip ${active}" data-region="${escHtml(r.id)}">
+          <span>${escHtml(r.label)}</span>
+          <span class="chip-num">${counts[r.id] || 0}</span>
         </button>
       `;
     }).join('');
   }
 
   function renderRiskPills() {
-    const basePosts = getFilteredPosts({ ignoreDateBucket: false });
     const wrap = document.getElementById('risk-pills');
-    const counts = { all: state.posts.length, high: 0, watch: 0, positive: 0, neutral: 0 };
-    state.posts.forEach((p) => {
-      if (counts[p.risk_level] !== undefined) counts[p.risk_level] += 1;
+    const counts = { all: state.articles.length, high: 0, watch: 0, positive: 0, neutral: 0 };
+    state.articles.forEach((a) => {
+      if (counts[a.risk_level] !== undefined) counts[a.risk_level] += 1;
     });
 
     const items = [
@@ -283,16 +263,19 @@
       `;
     }).join('');
 
-    // Active filter tags
     const tags = [];
     if (state.riskOnly) tags.push({ label: '只睇風險＋關注', clear: () => { state.riskOnly = false; } });
     if (state.riskLevel !== 'all') tags.push({ label: RISK_META[state.riskLevel]?.short || state.riskLevel, clear: () => { state.riskLevel = 'all'; } });
-    if (state.keyword !== 'all') tags.push({ label: `關鍵詞：${state.keyword}`, clear: () => { state.keyword = 'all'; } });
-    if (state.topic !== 'all') {
-      const tLabel = state.data.topics?.[state.topic]?.label_zh || state.topic;
-      tags.push({ label: `議題：${tLabel}`, clear: () => { state.topic = 'all'; } });
+    if (state.region !== 'all') {
+      const regObj = (state.data.priority_regions || []).find((r) => r.id === state.region);
+      tags.push({ label: `重點省市：${regObj ? regObj.label : state.region}`, clear: () => { state.region = 'all'; } });
     }
-    if (state.dateBucket) tags.push({ label: `日期：${state.dateBucket}`, clear: () => { state.dateBucket = null; } });
+    if (state.topic !== 'all') {
+      const tLbl = state.data.topics?.[state.topic]?.label_zh || state.topic;
+      tags.push({ label: `議題：${tLbl}`, clear: () => { state.topic = 'all'; } });
+    }
+    if (state.outlet !== 'all') tags.push({ label: `傳媒：${state.outlet}`, clear: () => { state.outlet = 'all'; } });
+    if (state.monthBucket) tags.push({ label: `月份：${state.monthBucket}`, clear: () => { state.monthBucket = null; } });
     if (state.starredOnly) tags.push({ label: '★ 已標記', clear: () => { state.starredOnly = false; } });
     if (state.search.trim()) tags.push({ label: `搜尋：${state.search.trim()}`, clear: () => { state.search = ''; document.getElementById('search-input').value = ''; } });
 
@@ -309,18 +292,20 @@
       btn.addEventListener('click', () => {
         tags[Number(btn.dataset.clearIdx)].clear();
         state.visibleCount = PAGE_SIZE;
+        syncToolbarDom();
         renderAll();
       });
     });
-    const clearAllBtn = document.getElementById('btn-clear-all');
-    if (clearAllBtn) {
-      clearAllBtn.addEventListener('click', () => {
-        state.platform = 'all';
+    const clearAll = document.getElementById('btn-clear-all');
+    if (clearAll) {
+      clearAll.addEventListener('click', () => {
+        state.group = 'all';
         state.riskLevel = 'all';
         state.riskOnly = false;
+        state.region = 'all';
         state.topic = 'all';
-        state.keyword = 'all';
-        state.dateBucket = null;
+        state.outlet = 'all';
+        state.monthBucket = null;
         state.starredOnly = false;
         state.search = '';
         document.getElementById('search-input').value = '';
@@ -332,43 +317,42 @@
   }
 
   function renderTimeline() {
-    const posts = getFilteredPosts({ ignoreDateBucket: true });
-    const daysToShow = state.timeRange === '24h' ? 7 : state.timeRange === '7d' ? 7 : 14;
-    const buckets = [];
+    const items = getFilteredArticles({ ignoreBucket: true });
+    // Build 12 monthly buckets ending in current month
     const now = new Date();
-    for (let i = daysToShow - 1; i >= 0; i -= 1) {
-      const d = new Date(now.getTime() - i * 86400 * 1000);
-      const key = hktDateKey(d.toISOString());
-      buckets.push({ key, label: key.slice(5), wechat: 0, weibo: 0 });
+    const buckets = [];
+    for (let i = 11; i >= 0; i -= 1) {
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+      const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      buckets.push({ key, label: `${String(d.getUTCMonth() + 1).padStart(2, '0')}月`, hk: 0, overseas: 0 });
     }
     const map = Object.fromEntries(buckets.map((b) => [b.key, b]));
-    posts.forEach((p) => {
-      const k = hktDateKey(p.published_at);
+    items.forEach((a) => {
+      const k = hktMonthKey(a.published_at);
       if (map[k]) {
-        if (p.platform === 'wechat') map[k].wechat += 1;
-        else map[k].weibo += 1;
+        if (a.group === 'hk') map[k].hk += 1;
+        else map[k].overseas += 1;
       }
     });
 
-    const maxVal = Math.max(1, ...buckets.map((b) => b.wechat + b.weibo));
+    const maxVal = Math.max(1, ...buckets.map((b) => b.hk + b.overseas));
     const wrap = document.getElementById('timeline-chart');
     const tooltip = document.getElementById('chart-tooltip');
 
-    wrap.innerHTML = buckets.map((b, i) => {
-      const total = b.wechat + b.weibo;
-      const wcH = Math.round((b.wechat / maxVal) * 124);
-      const wbH = Math.round((b.weibo / maxVal) * 124);
-      const selected = state.dateBucket === b.key ? 'selected' : '';
-      const showLbl = daysToShow <= 7 || i % 2 === 0 || i === buckets.length - 1;
+    wrap.innerHTML = buckets.map((b) => {
+      const total = b.hk + b.overseas;
+      const hkH = Math.round((b.hk / maxVal) * 124);
+      const osH = Math.round((b.overseas / maxVal) * 124);
+      const selected = state.monthBucket === b.key ? 'selected' : '';
       return `
-        <div class="bar-col ${selected}" data-bucket="${b.key}" data-wc="${b.wechat}" data-wb="${b.weibo}">
+        <div class="bar-col ${selected}" data-bucket="${b.key}" data-hk="${b.hk}" data-os="${b.overseas}">
           <div class="bar-stack">
             ${total === 0 ? '<div class="bar-seg-zero"></div>' : `
-              ${b.wechat > 0 ? `<div class="bar-seg-wechat" style="height:${Math.max(4, wcH)}px"></div>` : ''}
-              ${b.weibo > 0 ? `<div class="bar-seg-weibo" style="height:${Math.max(4, wbH)}px"></div>` : ''}
+              ${b.hk > 0 ? `<div class="bar-seg-hk" style="height:${Math.max(4, hkH)}px"></div>` : ''}
+              ${b.overseas > 0 ? `<div class="bar-seg-overseas" style="height:${Math.max(4, osH)}px"></div>` : ''}
             `}
           </div>
-          ${showLbl ? `<span class="bar-label">${b.label}</span>` : ''}
+          <span class="bar-label">${b.label}</span>
         </div>
       `;
     }).join('');
@@ -376,15 +360,15 @@
     wrap.querySelectorAll('.bar-col').forEach((col) => {
       col.addEventListener('click', () => {
         const k = col.dataset.bucket;
-        state.dateBucket = state.dateBucket === k ? null : k;
+        state.monthBucket = state.monthBucket === k ? null : k;
         state.visibleCount = PAGE_SIZE;
         renderAll();
       });
       col.addEventListener('mousemove', (e) => {
         const k = col.dataset.bucket;
-        const wc = Number(col.dataset.wc);
-        const wb = Number(col.dataset.wb);
-        tooltip.innerHTML = `<strong>${k}</strong><br>微信微文：${wc}｜微博推文：${wb}<br>合計：${wc + wb} 則`;
+        const hk = Number(col.dataset.hk);
+        const os = Number(col.dataset.os);
+        tooltip.innerHTML = `<strong>${k}</strong><br>香港傳媒：${hk}｜海外傳媒：${os}<br>合計：${hk + os} 則`;
         tooltip.style.left = `${Math.min(window.innerWidth - 190, e.clientX + 12)}px`;
         tooltip.style.top = `${Math.max(12, e.clientY - 58)}px`;
         tooltip.hidden = false;
@@ -399,40 +383,37 @@
 
     if (state.breakdownMode === 'risk') {
       rows = RISK_ORDER.map((lv) => ({
-        id: lv,
         label: RISK_META[lv].short,
-        count: filtered.filter((p) => p.risk_level === lv).length,
+        count: filtered.filter((a) => a.risk_level === lv).length,
         fillClass: `risk-${lv}`,
         selected: state.riskLevel === lv,
-        onClick: () => {
-          state.riskOnly = false;
-          state.riskLevel = state.riskLevel === lv ? 'all' : lv;
-        },
+        onClick: () => { state.riskOnly = false; state.riskLevel = state.riskLevel === lv ? 'all' : lv; },
       }));
     } else if (state.breakdownMode === 'topic') {
       const topicsMap = state.data.topics || {};
       rows = Object.entries(topicsMap).map(([tid, meta]) => ({
-        id: tid,
         label: meta.label_zh || tid,
-        count: filtered.filter((p) => (p.topics || [p.topic]).includes(tid)).length,
+        count: filtered.filter((a) => (a.topics || [a.topic]).includes(tid)).length,
         fillClass: tid === 'crisis_risk' ? 'risk-high' : '',
         selected: state.topic === tid,
-        onClick: () => {
-          state.topic = state.topic === tid ? 'all' : tid;
-        },
+        onClick: () => { state.topic = state.topic === tid ? 'all' : tid; },
       })).sort((a, b) => b.count - a.count);
     } else {
-      const kwList = (state.data.keywords || []).map((k) => k.term);
-      rows = kwList.map((term) => ({
-        id: term,
-        label: term,
-        count: filtered.filter((p) => (p.matched_keywords || []).includes(term)).length,
-        fillClass: '',
-        selected: state.keyword === term,
-        onClick: () => {
-          state.keyword = state.keyword === term ? 'all' : term;
-        },
-      })).sort((a, b) => b.count - a.count);
+      const counts = {};
+      filtered.forEach((a) => {
+        const o = a.outlet || '未知傳媒';
+        counts[o] = (counts[o] || 0) + 1;
+      });
+      rows = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 7)
+        .map(([name, cnt]) => ({
+          label: name,
+          count: cnt,
+          fillClass: '',
+          selected: state.outlet === name,
+          onClick: () => { state.outlet = state.outlet === name ? 'all' : name; },
+        }));
     }
 
     const max = Math.max(1, ...rows.map((r) => r.count));
@@ -459,10 +440,10 @@
     const countEl = document.getElementById('feed-count');
     const loadMoreWrap = document.getElementById('load-more-wrap');
 
-    countEl.textContent = `顯示 ${Math.min(state.visibleCount, filtered.length)} / 共 ${filtered.length} 則符合條件貼文`;
+    countEl.textContent = `顯示 ${Math.min(state.visibleCount, filtered.length)} / 共 ${filtered.length} 則符合條件報導`;
 
     if (!filtered.length) {
-      list.innerHTML = `<div class="empty-state"><strong>暫無符合條件的微信或微博貼文</strong><br>可嘗試放寬時間範圍、切換平台或清除篩選條件。</div>`;
+      list.innerHTML = `<div class="empty-state"><strong>暫無符合條件的香港或海外傳媒報導</strong><br>可嘗試放寬時間範圍（如「過去 1 年」或「全部時間」），或清除篩選條件。</div>`;
       loadMoreWrap.hidden = true;
       return;
     }
@@ -470,63 +451,55 @@
     const slice = filtered.slice(0, state.visibleCount);
     const topicsMap = state.data.topics || {};
 
-    list.innerHTML = slice.map((p) => {
-      const platCls = p.platform === 'wechat' ? 'badge-wechat' : 'badge-weibo';
-      const riskCls = `badge-${p.risk_level || 'neutral'}`;
-      const riskLbl = RISK_META[p.risk_level]?.label || p.risk_label_zh || '中性資訊';
-      const topicLbl = topicsMap[p.topic]?.label_zh || p.topic || '一般提及';
-      const isStarred = state.starred.has(p.id);
-      const m = p.metrics || {};
+    list.innerHTML = slice.map((a) => {
+      const grpCls = a.group === 'hk' ? 'badge-hk' : 'badge-overseas';
+      const riskCls = `badge-${a.risk_level || 'neutral'}`;
+      const riskLbl = RISK_META[a.risk_level]?.label || a.risk_label_zh || '中性資訊';
+      const topicLbl = topicsMap[a.topic]?.label_zh || a.topic || '一般報導';
+      const isStarred = state.starred.has(a.id);
 
-      const metricChips = [];
-      if (p.platform === 'wechat' && m.reads > 0) metricChips.push(`閱讀 ${formatNumber(m.reads)}`);
-      if (m.likes > 0) metricChips.push(`讚好 ${formatNumber(m.likes)}`);
-      if (m.comments > 0) metricChips.push(`評論 ${formatNumber(m.comments)}`);
-      if (m.shares > 0) metricChips.push(`${p.platform === 'wechat' ? '轉發／在看' : '轉發'} ${formatNumber(m.shares)}`);
+      const regionBadges = (a.priority_labels || []).map(
+        (r) => `<span class="badge badge-region">📍 ${escHtml(r)}</span>`
+      ).join('');
 
-      const triggerCls = p.risk_level === 'watch' ? 'watch' : p.risk_level === 'positive' ? 'positive' : '';
-      const triggersHtml = (p.risk_triggers || []).slice(0, 4).map(
+      const triggerCls = a.risk_level === 'watch' ? 'watch' : a.risk_level === 'positive' ? 'positive' : '';
+      const triggersHtml = (a.risk_triggers || []).slice(0, 4).map(
         (t) => `<span class="trigger-mini ${triggerCls}">${escHtml(t)}</span>`
       ).join('');
 
-      const kwHtml = (p.matched_keywords || []).map(
+      const kwHtml = (a.matched_keywords || []).map(
         (k) => `<span class="kw-mini">${escHtml(k)}</span>`
       ).join('');
 
-      const linkOpen = p.url
-        ? `<a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer">${escHtml(p.title)}</a>`
-        : escHtml(p.title);
-
       return `
-        <article class="post-card risk-${escHtml(p.risk_level || 'neutral')}">
+        <article class="post-card risk-${escHtml(a.risk_level || 'neutral')}">
           <div class="post-top">
             <div class="post-badges">
-              <span class="badge ${platCls}">${escHtml(p.platform_label || (p.platform === 'wechat' ? '微信微文' : '微博推文'))}</span>
+              <span class="badge ${grpCls}">${escHtml(a.group_label || (a.group === 'hk' ? '香港傳媒' : '海外傳媒'))}</span>
               <span class="badge ${riskCls}">${escHtml(riskLbl)}</span>
               <span class="badge badge-topic">${escHtml(topicLbl)}</span>
-              ${p.is_demo ? '<span class="badge badge-demo">示例 DEMO</span>' : ''}
+              ${regionBadges}
             </div>
             <div class="post-right-meta">
-              <span>${escHtml(formatHkt(p.published_at))}</span>
-              <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" data-star-id="${escHtml(p.id)}" aria-label="標記貼文" title="標記此貼文">★</button>
+              <span>${escHtml(formatHkt(a.published_at))}</span>
+              <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" data-star-id="${escHtml(a.id)}" aria-label="標記報導" title="標記此報導">★</button>
             </div>
           </div>
 
-          <h3 class="post-title">${linkOpen}</h3>
-          ${p.summary && p.summary !== p.title ? `<p class="post-summary">${escHtml(p.summary)}</p>` : ''}
+          <h3 class="post-title"><a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(a.title)}</a></h3>
+          ${a.summary ? `<p class="post-summary">${escHtml(a.summary)}</p>` : ''}
 
           <div class="post-footer">
             <div class="post-author-row">
-              <span class="author-name">${escHtml(p.author || '未知帳號')}</span>
-              ${p.author_verified_info ? `<span>· ${escHtml(p.author_verified_info)}</span>` : ''}
+              <span class="author-name">${escHtml(a.outlet || 'Media')}</span>
+              ${a.domain ? `<span>· ${escHtml(a.domain)}</span>` : ''}
               <div class="post-tags-row">
                 ${kwHtml}
                 ${triggersHtml}
               </div>
             </div>
             <div class="post-metrics-row">
-              ${metricChips.map((c) => `<span class="metric-chip">${escHtml(c)}</span>`).join('')}
-              ${p.url ? `<a href="${escHtml(p.url)}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>` : ''}
+              <a href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>
             </div>
           </div>
         </article>
@@ -548,41 +521,40 @@
 
   function buildDigestText(mode) {
     let items = [];
-    if (mode === 'filtered') items = getFilteredPosts();
-    else if (mode === 'risk') items = state.posts.filter((p) => p.risk_level === 'high' || p.risk_level === 'watch');
-    else if (mode === '24h') items = state.posts.filter((p) => new Date(p.published_at).getTime() >= Date.now() - 86400000);
-    else if (mode === '7d') items = state.posts.filter((p) => new Date(p.published_at).getTime() >= Date.now() - 7 * 86400000);
-    else if (mode === 'starred') items = state.posts.filter((p) => state.starred.has(p.id));
+    if (mode === 'filtered') items = getFilteredArticles();
+    else if (mode === 'risk') items = state.articles.filter((a) => a.risk_level === 'high' || a.risk_level === 'watch');
+    else if (mode === '7d') items = state.articles.filter((a) => new Date(a.published_at).getTime() >= Date.now() - 7 * 86400000);
+    else if (mode === '30d') items = state.articles.filter((a) => new Date(a.published_at).getTime() >= Date.now() - 30 * 86400000);
+    else if (mode === 'starred') items = state.articles.filter((a) => state.starred.has(a.id));
 
     const prio = { high: 1, watch: 2, positive: 3, neutral: 4 };
     items = [...items].sort((a, b) => (prio[a.risk_level] || 9) - (prio[b.risk_level] || 9) || String(b.published_at).localeCompare(String(a.published_at)));
 
-    const nowStr = formatHkt(new Date().toISOString());
-    const wc = items.filter((p) => p.platform === 'wechat').length;
-    const wb = items.filter((p) => p.platform === 'weibo').length;
-    const hi = items.filter((p) => p.risk_level === 'high').length;
-    const wa = items.filter((p) => p.risk_level === 'watch').length;
+    const hk = items.filter((a) => a.group === 'hk').length;
+    const os = items.filter((a) => a.group === 'overseas').length;
+    const hi = items.filter((a) => a.risk_level === 'high').length;
+    const wa = items.filter((a) => a.risk_level === 'watch').length;
 
     const lines = [
-      `【世界宣明會社媒輿情簡報｜微信微文 × 微博】`,
-      `整理時間：${nowStr}`,
-      `收錄數量：共 ${items.length} 則（微信 ${wc}｜微博 ${wb}｜高風險預警 ${hi}｜需關注 ${wa}）`,
-      `========================================`,
+      '【World Vision China 港媒及海外傳媒監察簡報】',
+      `整理時間：${formatHkt(new Date().toISOString())}`,
+      `收錄報導：共 ${items.length} 則（香港傳媒 ${hk}｜海外傳媒 ${os}｜高風險預警 ${hi}｜需關注 ${wa}）`,
+      '========================================',
       '',
     ];
 
     if (!items.length) {
-      lines.push('（此範圍內暫無符合條件的社媒提及）');
+      lines.push('（此範圍內暫無符合條件的報導）');
     } else {
-      items.slice(0, 40).forEach((p, idx) => {
-        const riskTxt = RISK_META[p.risk_level]?.label || p.risk_label_zh || '';
-        const kws = (p.matched_keywords || []).join('、');
-        const trigs = (p.risk_triggers || []).join('、');
-        lines.push(`${idx + 1}. [${riskTxt}｜${p.platform_label}] ${p.title}`);
-        lines.push(`   帳號：${p.author} ｜ 時間：${formatHkt(p.published_at)}`);
-        if (kws) lines.push(`   命中詞：${kws}` + (trigs ? ` ｜ 標籤詞：${trigs}` : ''));
-        if (p.summary && p.summary !== p.title) lines.push(`   摘要：${p.summary.slice(0, 140)}`);
-        if (p.url) lines.push(`   連結：${p.url}`);
+      items.slice(0, 40).forEach((a, idx) => {
+        const riskTxt = RISK_META[a.risk_level]?.label || a.risk_label_zh || '';
+        const pr = (a.priority_labels || []).join('、');
+        const trigs = (a.risk_triggers || []).join('、');
+        lines.push(`${idx + 1}. [${riskTxt}｜${a.group_label}] ${a.title}`);
+        lines.push(`   傳媒：${a.outlet} ｜ 時間：${formatHkt(a.published_at)}` + (pr ? ` ｜ 省市：${pr}` : ''));
+        if (trigs) lines.push(`   標籤詞：${trigs}`);
+        if (a.summary) lines.push(`   摘要：${a.summary.slice(0, 150)}`);
+        lines.push(`   連結：${a.url}`);
         lines.push('');
       });
     }
@@ -590,47 +562,42 @@
   }
 
   function exportCsv() {
-    const rows = getFilteredPosts();
+    const rows = getFilteredArticles();
     if (!rows.length) {
       showToast('目前無資料可匯出');
       return;
     }
-    const headers = ['發佈時間(HKT)', '平台', '風險等級', '風險觸發詞', '議題分類', '命中關鍵詞', '帳號／公眾號', '標題', '摘要', '閱讀數', '讚好數', '評論數', '轉發數', '來源引擎', '原文連結'];
+    const headers = ['發佈時間(HKT)', '分類', '傳媒', '風險等級', '觸發詞', '議題', '重點省市', '命中關鍵詞', '標題', '摘要', '原文連結'];
     const escCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const lines = [headers.map(escCsv).join(',')];
-    rows.forEach((p) => {
-      const m = p.metrics || {};
+    rows.forEach((a) => {
       lines.push([
-        formatHkt(p.published_at),
-        p.platform_label,
-        p.risk_label_zh,
-        (p.risk_triggers || []).join(' / '),
-        state.data.topics?.[p.topic]?.label_zh || p.topic,
-        (p.matched_keywords || []).join(' / '),
-        p.author,
-        p.title,
-        p.summary,
-        m.reads || 0,
-        m.likes || 0,
-        m.comments || 0,
-        m.shares || 0,
-        p.provider,
-        p.url,
+        formatHkt(a.published_at),
+        a.group_label,
+        a.outlet,
+        a.risk_label_zh,
+        (a.risk_triggers || []).join(' / '),
+        state.data.topics?.[a.topic]?.label_zh || a.topic,
+        (a.priority_labels || []).join(' / '),
+        (a.matched_keywords || []).join(' / '),
+        a.title,
+        a.summary,
+        a.url,
       ].map(escCsv).join(','));
     });
 
     const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `wv-social-monitor-${hktDateKey(new Date().toISOString())}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-    showToast(`已匯出 ${rows.length} 則貼文 CSV`);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `wv-china-media-${hktDateKey(new Date().toISOString())}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showToast(`已匯出 ${rows.length} 則報導 CSV`);
   }
 
   function syncToolbarDom() {
-    document.querySelectorAll('[data-platform]').forEach((b) => {
-      const active = b.dataset.platform === state.platform;
+    document.querySelectorAll('[data-group]').forEach((b) => {
+      const active = b.dataset.group === state.group;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
@@ -640,10 +607,10 @@
 
   function renderAll() {
     if (!state.data) return;
-    const filtered = getFilteredPosts();
+    const filtered = getFilteredArticles();
     renderHeaderAndHealth();
     renderKpis(filtered);
-    renderKeywordChips();
+    renderRegionChips();
     renderRiskPills();
     renderTimeline();
     renderBreakdown(filtered);
@@ -651,27 +618,24 @@
   }
 
   function bindEvents() {
-    // Platform segmented buttons
-    document.querySelectorAll('[data-platform]').forEach((btn) => {
+    document.querySelectorAll('[data-group]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.platform = btn.dataset.platform;
+        state.group = btn.dataset.group;
         state.visibleCount = PAGE_SIZE;
         syncToolbarDom();
         renderAll();
       });
     });
 
-    // Keyword chips (delegated)
-    document.getElementById('keyword-chips').addEventListener('click', (e) => {
+    document.getElementById('region-chips').addEventListener('click', (e) => {
       const btn = e.target.closest('.kw-chip');
       if (!btn) return;
-      const kw = btn.dataset.kw;
-      state.keyword = state.keyword === kw ? 'all' : kw;
+      const r = btn.dataset.region;
+      state.region = state.region === r ? 'all' : r;
       state.visibleCount = PAGE_SIZE;
       renderAll();
     });
 
-    // Risk pills (delegated)
     document.getElementById('risk-pills').addEventListener('click', (e) => {
       const btn = e.target.closest('.risk-pill');
       if (!btn) return;
@@ -682,7 +646,6 @@
       renderAll();
     });
 
-    // Risk-only toggle + KPI alert card shortcut
     const toggleRiskOnly = () => {
       state.riskOnly = !state.riskOnly;
       if (state.riskOnly) state.riskLevel = 'all';
@@ -693,22 +656,19 @@
     document.getElementById('btn-risk-only').addEventListener('click', toggleRiskOnly);
     document.getElementById('kpi-risk-card').addEventListener('click', toggleRiskOnly);
 
-    // Search
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.search = e.target.value;
       state.visibleCount = PAGE_SIZE;
       renderAll();
     });
 
-    // Time range
     document.getElementById('time-filter').addEventListener('change', (e) => {
       state.timeRange = e.target.value;
-      state.dateBucket = null;
+      state.monthBucket = null;
       state.visibleCount = PAGE_SIZE;
       renderAll();
     });
 
-    // Starred only
     document.getElementById('btn-starred-only').addEventListener('click', () => {
       state.starredOnly = !state.starredOnly;
       state.visibleCount = PAGE_SIZE;
@@ -716,7 +676,6 @@
       renderAll();
     });
 
-    // Breakdown tabs
     document.querySelectorAll('.tab-mini-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.breakdownMode = btn.dataset.mode;
@@ -725,26 +684,21 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        renderBreakdown(getFilteredPosts());
+        renderBreakdown(getFilteredArticles());
       });
     });
 
-    // Load more
     document.getElementById('btn-load-more').addEventListener('click', () => {
       state.visibleCount += PAGE_SIZE;
-      renderFeed(getFilteredPosts());
+      renderFeed(getFilteredArticles());
     });
 
-    // Export CSV
     document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
 
-    // Modals
     const openModal = (id) => { document.getElementById(id).hidden = false; };
     const closeModal = (id) => { document.getElementById(id).hidden = true; };
 
     document.getElementById('btn-sources').addEventListener('click', () => openModal('modal-sources'));
-    document.getElementById('btn-open-setup').addEventListener('click', () => openModal('modal-sources'));
-
     document.getElementById('btn-digest').addEventListener('click', () => {
       document.getElementById('digest-textarea').value = buildDigestText(state.digestMode);
       openModal('modal-digest');
@@ -762,12 +716,12 @@
       const txt = document.getElementById('digest-textarea').value;
       try {
         await navigator.clipboard.writeText(txt);
-        showToast('已複製輿情日報摘要');
+        showToast('已複製傳媒日報摘要');
       } catch {
         const ta = document.getElementById('digest-textarea');
         ta.select();
         document.execCommand('copy');
-        showToast('已複製輿情日報摘要');
+        showToast('已複製傳媒日報摘要');
       }
     });
 
@@ -778,9 +732,7 @@
       bg.addEventListener('click', (e) => { if (e.target === bg) bg.hidden = true; });
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop').forEach((m) => { m.hidden = true; });
-      }
+      if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop').forEach((m) => { m.hidden = true; });
     });
   }
 
@@ -790,12 +742,12 @@
       const resp = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       state.data = await resp.json();
-      state.posts = Array.isArray(state.data.posts) ? state.data.posts : [];
+      state.articles = Array.isArray(state.data.articles) ? state.data.articles : [];
       syncToolbarDom();
       renderAll();
     } catch (err) {
       document.getElementById('feed-list').innerHTML =
-        `<div class="empty-state"><strong>載入監測資料失敗</strong><br>${escHtml(err.message)}</div>`;
+        `<div class="empty-state"><strong>載入監察資料失敗</strong><br>${escHtml(err.message)}</div>`;
     }
   }
 

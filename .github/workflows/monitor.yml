@@ -1,15 +1,15 @@
-name: Scheduled Social Monitor
+name: World Vision China Media Monitor
 
 on:
   schedule:
-    # Run 4 times daily: 08:20, 14:20, 20:20, 02:20 HKT (budget-friendly for Apify Free Tier & TikHub)
-    - cron: '20 0,6,12,18 * * *'
+    # Run every 2 hours at minute 25 UTC (free, zero API keys)
+    - cron: '25 */2 * * *'
   workflow_dispatch:
     inputs:
       lookback_window:
-        description: 'WeChat search lookback window (day / week / half_year / all)'
+        description: 'Google News lookback window (e.g. 7d, 30d, 180d, 365d, all)'
         required: false
-        default: 'week'
+        default: '180d'
 
 permissions:
   contents: write
@@ -18,7 +18,7 @@ permissions:
 jobs:
   fetch-and-update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,15 +28,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch WeChat & Weibo mentions (Apify / TikHub)
+      - name: Fetch Hong Kong & Overseas media coverage on World Vision China
         env:
-          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
-          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
-          LOOKBACK_WINDOW: ${{ inputs.lookback_window || 'week' }}
+          LOOKBACK_WINDOW: ${{ inputs.lookback_window || '30d' }}
           DASHBOARD_URL: https://samanthahsk.github.io/wv-social-monitor/
-        run: python3 scripts/fetch_social.py
+        run: python3 scripts/fetch_media.py
 
-      - name: Send instant alert for new high-risk / watch mentions
+      - name: Send instant alert for new high-risk / watch articles
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -56,7 +54,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/data/ scripts/alert_state.json
-            git commit -m "chore: update social monitor data [skip ci]"
+            git commit -m "chore: update World Vision China media data [skip ci]"
             git push
           else
             echo "No data changes to commit."

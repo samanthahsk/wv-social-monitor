@@ -1,0 +1,716 @@
+{
+  "brand_name": "World Vision China（世界宣明會・中國）",
+  "updated_at": "2026-12-31T05:14:21.898706Z",
+  "updated_at_hkt": "2026-12-31 13:14 HKT",
+  "lookback_window": "all",
+  "brand_terms": [
+    {
+      "id": "wv_en",
+      "term": "World Vision",
+      "label": "World Vision",
+      "case_sensitive": true
+    },
+    {
+      "id": "wv_tc_full",
+      "term": "世界宣明會",
+      "label": "世界宣明會"
+    },
+    {
+      "id": "wv_tc_short",
+      "term": "宣明會",
+      "label": "宣明會"
+    },
+    {
+      "id": "wv_sc_full",
+      "term": "世界宣明会",
+      "label": "世界宣明会"
+    },
+    {
+      "id": "wv_sc_short",
+      "term": "宣明会",
+      "label": "宣明会"
+    }
+  ],
+  "priority_regions": [
+    {
+      "id": "jiangxi",
+      "label": "江西"
+    },
+    {
+      "id": "guangdong",
+      "label": "廣東"
+    },
+    {
+      "id": "yunnan",
+      "label": "雲南"
+    },
+    {
+      "id": "guizhou",
+      "label": "貴州"
+    },
+    {
+      "id": "shaanxi",
+      "label": "陝西"
+    },
+    {
+      "id": "tianjin",
+      "label": "天津"
+    }
+  ],
+  "risk_levels": {
+    "high": {
+      "label_zh": "高風險預警",
+      "priority": 1
+    },
+    "watch": {
+      "label_zh": "需關注爭議",
+      "priority": 2
+    },
+    "positive": {
+      "label_zh": "正面／公益報導",
+      "priority": 3
+    },
+    "neutral": {
+      "label_zh": "中性資訊",
+      "priority": 4
+    }
+  },
+  "topics": {
+    "crisis_risk": {
+      "label_zh": "爭議／合規風險"
+    },
+    "disaster_relief": {
+      "label_zh": "救災／緊急救援"
+    },
+    "fundraising": {
+      "label_zh": "籌款／助養活動"
+    },
+    "child_welfare": {
+      "label_zh": "兒童／鄉村發展"
+    },
+    "partnership": {
+      "label_zh": "企業／機構合作"
+    },
+    "general": {
+      "label_zh": "一般報導"
+    }
+  },
+  "source_health": [
+    {
+      "id": "hk_zh_china",
+      "name": "香港中文傳媒（世界宣明會・中國）",
+      "short": "港媒・中國",
+      "group": "hk",
+      "language": "ZH",
+      "note": "Google News HK 繁體",
+      "status": "ok",
+      "fetched": 48,
+      "matched": 6,
+      "message": ""
+    },
+    {
+      "id": "hk_zh_mainland",
+      "name": "香港中文傳媒（宣明會・內地）",
+      "short": "港媒・內地",
+      "group": "hk",
+      "language": "ZH",
+      "note": "Google News HK 繁體",
+      "status": "ok",
+      "fetched": 47,
+      "matched": 3,
+      "message": ""
+    },
+    {
+      "id": "hk_zh_provinces",
+      "name": "香港中文傳媒（宣明會・重點省市／救災）",
+      "short": "港媒・省市",
+      "group": "hk",
+      "language": "ZH",
+      "note": "Google News HK 項目省市",
+      "status": "ok",
+      "fetched": 44,
+      "matched": 6,
+      "message": ""
+    },
+    {
+      "id": "hk_scmp",
+      "name": "SCMP 南華早報",
+      "short": "SCMP",
+      "group": "hk",
+      "language": "EN",
+      "note": "SCMP 專屬檢索",
+      "status": "error",
+      "fetched": 0,
+      "matched": 0,
+      "message": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "id": "hk_hk01",
+      "name": "香港01 HK01",
+      "short": "HK01",
+      "group": "hk",
+      "language": "ZH",
+      "note": "HK01 專屬檢索",
+      "status": "ok",
+      "fetched": 100,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "hk_mingpao",
+      "name": "明報 Ming Pao",
+      "short": "明報",
+      "group": "hk",
+      "language": "ZH",
+      "note": "明報專屬檢索",
+      "status": "ok",
+      "fetched": 100,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "hk_en_general",
+      "name": "香港英文傳媒（HK 綜合檢索）",
+      "short": "香港英文",
+      "group": "hk",
+      "language": "EN",
+      "note": "Google News HK 英文",
+      "status": "ok",
+      "fetched": 43,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_en_exact",
+      "name": "海外英文傳媒（World Vision China 精準）",
+      "short": "海外精準",
+      "group": "overseas",
+      "language": "EN",
+      "note": "Google News 全球精準詞",
+      "status": "ok",
+      "fetched": 7,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_en_us",
+      "name": "美國及國際英文傳媒（US 檢索）",
+      "short": "美國/國際",
+      "group": "overseas",
+      "language": "EN",
+      "note": "Google News US",
+      "status": "ok",
+      "fetched": 43,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_en_uk",
+      "name": "英國及歐洲英文傳媒（UK 檢索）",
+      "short": "英歐傳媒",
+      "group": "overseas",
+      "language": "EN",
+      "note": "Google News UK",
+      "status": "ok",
+      "fetched": 43,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_en_sg",
+      "name": "亞太／新加坡英文傳媒（SG 檢索）",
+      "short": "亞太傳媒",
+      "group": "overseas",
+      "language": "EN",
+      "note": "Google News SG",
+      "status": "ok",
+      "fetched": 40,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_en_provinces",
+      "name": "海外英文傳媒（中國省市及救災專項）",
+      "short": "海外・省市",
+      "group": "overseas",
+      "language": "EN",
+      "note": "Google News 英文省市專項",
+      "status": "ok",
+      "fetched": 43,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "overseas_zh_global",
+      "name": "海外華文傳媒（BBC中文・DW・VOA・海外繁簡）",
+      "short": "海外華文",
+      "group": "overseas",
+      "language": "ZH",
+      "note": "Google News 海外華文",
+      "status": "ok",
+      "fetched": 49,
+      "matched": 7,
+      "message": ""
+    },
+    {
+      "id": "overseas_reliefweb",
+      "name": "ReliefWeb（國際人道救援資訊平台）",
+      "short": "ReliefWeb",
+      "group": "overseas",
+      "language": "EN",
+      "note": "UN OCHA 國際人道報告",
+      "status": "ok",
+      "fetched": 100,
+      "matched": 0,
+      "message": ""
+    }
+  ],
+  "total_articles": 12,
+  "articles": [
+    {
+      "title": "愛網與荃灣綠楊坊商場合辦四川地震賑災行動 （5月16日消息）",
+      "url": "https://christiantimes.org.hk/Common/Reader/News/ShowNews.jsp?Nid=47034&Pid=-1&Version=0&Cid=220&Charset=big5_hkscs",
+      "summary": "https://subscribe.christiantimes.org.hk 疾風中企硬，戍樓匯眾聲。訂閱《時代論壇》，盡覽印刷網上版。",
+      "outlet": "《時代論壇》Christian Times",
+      "outlet_url": "https://christiantimes.org.hk",
+      "source_id": "hk_zh_provinces",
+      "source_name": "香港中文傳媒（宣明會・重點省市／救災）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2026-12-15T14:03:38Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "89cc89e2ff07db96",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "賑災"
+      ],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief",
+        "fundraising"
+      ],
+      "domain": "christiantimes.org.hk"
+    },
+    {
+      "title": "（有片）香港特區政府賑災基金馳援遼寧災後重建- 各地動態",
+      "url": "https://www.tkww.hk/a/202611/20/AP6affd9e9e4b0bcb39b19aac2.html",
+      "summary": "一批滿載着香港同胞濃濃情誼的災後愛心物資11月19日抵達在今夏遭遇嚴重洪澇災害的遼寧省鐵嶺市鐵嶺縣。香港慈善公益機構世界宣明會在香港特區政府賑災基金資助下，為此次受災7092戶家庭發放價值239.9萬元人民幣的愛心物資，涵蓋逾141.8噸大米、70.9噸麵粉、3.6萬升食用油以及7092床棉被。",
+      "outlet": "大公文匯網",
+      "outlet_url": "https://www.tkww.hk",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2026-11-20T08:00:00Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "c66ea55963e6a975",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "愛心",
+        "賑災"
+      ],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief"
+      ],
+      "domain": "tkww.hk"
+    },
+    {
+      "title": "東非過千萬人陷糧荒宣明會加緊推進救援工作 （7月11日消息）",
+      "url": "https://christiantimes.org.hk/Common/Reader/News/ShowNews.jsp?Nid=67345&Pid=-1&Version=0&Cid=220&Charset=big5_hkscs",
+      "summary": "https://subscribe.christiantimes.org.hk 疾風中企硬，戍樓匯眾聲。訂閱《時代論壇》，盡覽印刷網上版。",
+      "outlet": "《時代論壇》Christian Times",
+      "outlet_url": "https://christiantimes.org.hk",
+      "source_id": "overseas_zh_global",
+      "source_name": "海外華文傳媒（BBC中文・DW・VOA・海外繁簡）",
+      "source_group": "overseas",
+      "language": "ZH",
+      "published_at": "2026-10-21T16:31:21Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "824eec6076894755",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "World Vision",
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "neutral",
+      "risk_label_zh": "中性資訊",
+      "sentiment": "neutral",
+      "risk_triggers": [],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief",
+        "child_welfare",
+        "partnership"
+      ],
+      "domain": "christiantimes.org.hk"
+    },
+    {
+      "title": "“聖誕送暖童歡樂2015” 活動圓滿結束",
+      "url": "http://www.macaucee.com.mo:50101/content.asp?id=42565",
+      "summary": "",
+      "outlet": "澳門會展經濟報",
+      "outlet_url": "http://www.macaucee.com.mo:50101",
+      "source_id": "overseas_zh_global",
+      "source_name": "海外華文傳媒（BBC中文・DW・VOA・海外繁簡）",
+      "source_group": "overseas",
+      "language": "ZH",
+      "published_at": "2026-08-01T09:49:12Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "597e08410a968c8d",
+      "group": "overseas",
+      "group_label": "海外傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "感謝",
+        "支持",
+        "溫暖",
+        "愛心"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "partnership",
+        "fundraising"
+      ],
+      "domain": "macaucee.com.mo:50101"
+    },
+    {
+      "title": "“聖誕送暖童歡樂2014” 活動圓滿結束",
+      "url": "http://www.macaucee.com.mo:50101/content.asp?id=34691",
+      "summary": "",
+      "outlet": "澳門會展經濟報",
+      "outlet_url": "http://www.macaucee.com.mo:50101",
+      "source_id": "overseas_zh_global",
+      "source_name": "海外華文傳媒（BBC中文・DW・VOA・海外繁簡）",
+      "source_group": "overseas",
+      "language": "ZH",
+      "published_at": "2026-07-23T07:37:32Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "6fa55773c5fbd1eb",
+      "group": "overseas",
+      "group_label": "海外傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "感謝",
+        "支持",
+        "溫暖",
+        "愛心"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "fundraising",
+        "partnership"
+      ],
+      "domain": "macaucee.com.mo:50101"
+    },
+    {
+      "title": "黎諾懿、李佳齊撐世界宣明會 「讀書冇用」論成網民焦點 黎諾懿：係一場好美麗嘅誤會",
+      "url": "https://eastweek.stheadline.com/focus/18305/%E9%BB%8E%E8%AB%BE%E6%87%BF%E3%80%81%E6%9D%8E%E4%BD%B3%E9%BD%8A%E6%92%90%E4%B8%96%E7%95%8C%E5%AE%A3%E6%98%8E%E6%9C%83-%E3%80%8C%E8%AE%80%E6%9B%B8%E5%86%87%E7%94%A8%E3%80%8D%E8%AB%96%E6%88%90%E7%B6%B2%E6%B0%91%E7%84%A6%E9%BB%9E-%E9%BB%8E%E8%AB%BE%E6%87%BF%E4%BF%82%E4%B8%80%E5%A0%B4%E5%A5%BD%E7%BE%8E%E9%BA%97%E5%98%85%E8%AA%A4%E6%9C%83",
+      "summary": "黎諾懿過往多次與宣明會合作，他大讚機構為很多貧瘠地區的人出力，亦希望將來有機會與仔仔一同與宣明會到不同地方探訪，親身了解世界飢餓問題。而首次與宣明會合作的李佳，機緣巧合下於去年與兩位仔仔成為了親子助養者。她去年在網上見到宣明會的助養計劃，立刻打電話去，然後就成為了助養者：「我一直都有留意飢餓問題，因為細個嗰陣，媽媽帶我去雲南一個比較貧瘠嘅地區參觀，當時有好多小朋友伸隻手出嚟跟住我哋架車跑，我就將自",
+      "outlet": "東周刊",
+      "outlet_url": "https://eastweek.stheadline.com",
+      "source_id": "hk_zh_provinces",
+      "source_name": "香港中文傳媒（宣明會・重點省市／救災）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2026-04-01T07:00:00Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "075a76e7b37003b0",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [
+        "yunnan"
+      ],
+      "priority_labels": [
+        "雲南"
+      ],
+      "risk_level": "neutral",
+      "risk_label_zh": "中性資訊",
+      "sentiment": "neutral",
+      "risk_triggers": [],
+      "topic": "fundraising",
+      "topics": [
+        "fundraising",
+        "partnership"
+      ],
+      "domain": "eastweek.stheadline.com"
+    },
+    {
+      "title": "每日雜誌‧人物誌｜深耕內地廿載護童成長 方卓祺守望生命傳火種",
+      "url": "https://www.stheadline.com/society/3539869/%E6%AF%8F%E6%97%A5%E9%9B%9C%E8%AA%8C%E4%BA%BA%E7%89%A9%E8%AA%8C%E6%B7%B1%E8%80%95%E5%85%A7%E5%9C%B0%E5%BB%BF%E8%BC%89%E8%AD%B7%E7%AB%A5%E6%88%90%E9%95%B7-%E6%96%B9%E5%8D%93%E7%A5%BA%E5%AE%88%E6%9C%9B%E7%94%9F%E5%91%BD%E5%82%B3%E7%81%AB%E7%A8%AE",
+      "summary": "20多年前一段異國旅程，意外成為方卓祺（Jacky）與世界宣明會結緣、從此扎根內地服務的契機。從管理項目，到出任宣明會中國總幹事，他的足跡遍及甘肅、新疆及陝西等多個地區。在內地深耕20載，他不僅見證並參與無數兒童與家庭的生命轉變，亦深刻理解不同地區的需求。展望未來，他希望將中國在公益創新與社區發展的成功經驗，帶到「一帶一路」沿線國家，促進國際合作與交流。他亦致力推廣全面教育與數碼素養，讓更多兒童在",
+      "outlet": "星島頭條",
+      "outlet_url": "https://www.stheadline.com",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2026-01-29T08:00:00Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "dcfafd73eb2930cc",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [
+        "shaanxi"
+      ],
+      "priority_labels": [
+        "陝西"
+      ],
+      "risk_level": "neutral",
+      "risk_label_zh": "中性資訊",
+      "sentiment": "neutral",
+      "risk_triggers": [],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "partnership"
+      ],
+      "domain": "stheadline.com"
+    },
+    {
+      "title": "方卓祺讓留守兒童安全成長",
+      "url": "https://www.stheadline.com/daily-hongkong/3539832/%E6%96%B9%E5%8D%93%E7%A5%BA%E8%AE%93%E7%95%99%E5%AE%88%E5%85%92%E7%AB%A5%E5%AE%89%E5%85%A8%E6%88%90%E9%95%B7",
+      "summary": "20多年前一段異國旅程，意外成為方卓祺（Jacky）與世界宣明會結緣、從此扎根內地服務的契機。從管理項目，到出任宣明會中國總幹事，他的足跡遍及甘肅、新疆及陝西等多個地區。在內地深耕20載，他不僅見證並參與無數兒童與家庭的生命轉變，亦深刻理解不同地區的需求。展望未來，他希望將中國在公益創新與社區發展的成功經驗，帶到「一帶一路」沿線國家，促進國際合作與交流。他亦致力推廣全面性教育與數碼素養，讓更多",
+      "outlet": "星島頭條",
+      "outlet_url": "https://www.stheadline.com",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2026-01-29T08:00:00Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "5516573f85aab641",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [
+        "shaanxi"
+      ],
+      "priority_labels": [
+        "陝西"
+      ],
+      "risk_level": "neutral",
+      "risk_label_zh": "中性資訊",
+      "sentiment": "neutral",
+      "risk_triggers": [],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "partnership"
+      ],
+      "domain": "stheadline.com"
+    },
+    {
+      "title": "呼籲支持「舊書回收義賣大行動」 幫助重建陝西商州大荊中學校園",
+      "url": "https://christianweekly.net/2009/ta19189.html",
+      "summary": "",
+      "outlet": "基督教週報",
+      "outlet_url": "https://christianweekly.net",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2025-12-29T23:47:16Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "e4830f497a80feb1",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [
+        "shaanxi"
+      ],
+      "priority_labels": [
+        "陝西"
+      ],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "支持",
+        "愛心",
+        "義工",
+        "捐贈"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "fundraising"
+      ],
+      "domain": "christianweekly.net"
+    },
+    {
+      "title": "四川賑災書籍禮品義賣行動",
+      "url": "https://christianweekly.net/2008/ta16770.html",
+      "summary": "",
+      "outlet": "基督教週報",
+      "outlet_url": "https://christianweekly.net",
+      "source_id": "hk_zh_provinces",
+      "source_name": "香港中文傳媒（宣明會・重點省市／救災）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2025-12-26T17:32:43Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "8d0be340c2fb6b7a",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "賑災"
+      ],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief",
+        "child_welfare",
+        "fundraising"
+      ],
+      "domain": "christianweekly.net"
+    },
+    {
+      "title": "宣明會以教育改變孩子 讓基督的愛充滿全世界",
+      "url": "https://christianweekly.net/2010/ta20225.html",
+      "summary": "",
+      "outlet": "基督教週報",
+      "outlet_url": "https://christianweekly.net",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2025-11-26T06:08:27Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "a1d380c219acc5e1",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "助養兒童",
+        "賑災"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "disaster_relief",
+        "fundraising"
+      ],
+      "domain": "christianweekly.net"
+    },
+    {
+      "title": "永不遺忘飢餓世界",
+      "url": "https://christianweekly.net/2006/ta12410.html",
+      "summary": "",
+      "outlet": "基督教週報",
+      "outlet_url": "https://christianweekly.net",
+      "source_id": "hk_zh_china",
+      "source_name": "香港中文傳媒（世界宣明會・中國）",
+      "source_group": "hk",
+      "language": "ZH",
+      "published_at": "2025-11-13T21:29:26Z",
+      "fetched_at": "2026-12-31T05:14:21.898706Z",
+      "id": "03b891dd966d2852",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_related": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益報導",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "愛心",
+        "助養兒童",
+        "饑饉三十"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "fundraising"
+      ],
+      "domain": "christianweekly.net"
+    }
+  ]
+}
