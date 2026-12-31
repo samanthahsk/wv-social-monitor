@@ -1,8 +1,8 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T11:12:30.111942Z",
-  "updated_at_hkt": "2026-12-31 19:12 HKT",
-  "lookback_window": "all",
+  "updated_at": "2026-12-31T11:36:43.745193Z",
+  "updated_at_hkt": "2026-12-31 19:36 HKT",
+  "lookback_window": "30d",
   "priority_regions": [
     {
       "id": "shaanxi",
@@ -138,8 +138,8 @@
       "language": "ZH",
       "note": "Google News HK 項目省市",
       "status": "ok",
-      "fetched": 48,
-      "matched": 3,
+      "fetched": 1,
+      "matched": 1,
       "message": ""
     },
     {
@@ -150,7 +150,7 @@
       "language": "EN",
       "note": "SCMP 專屬檢索",
       "status": "ok",
-      "fetched": 70,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -174,8 +174,8 @@
       "language": "ZH",
       "note": "Google News HK 賑災專項",
       "status": "ok",
-      "fetched": 10,
-      "matched": 1,
+      "fetched": 0,
+      "matched": 0,
       "message": ""
     },
     {
@@ -186,8 +186,8 @@
       "language": "ZH",
       "note": "Google News HK 宣明會中國代表",
       "status": "ok",
-      "fetched": 3,
-      "matched": 3,
+      "fetched": 0,
+      "matched": 0,
       "message": ""
     },
     {
@@ -210,7 +210,7 @@
       "language": "ZH",
       "note": "經濟日報免費網上版檢索（印刷／訂戶付費版除外）",
       "status": "ok",
-      "fetched": 29,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -234,7 +234,7 @@
       "language": "EN",
       "note": "Google News 全球精準詞",
       "status": "ok",
-      "fetched": 7,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -246,7 +246,7 @@
       "language": "EN",
       "note": "Google News US",
       "status": "ok",
-      "fetched": 44,
+      "fetched": 16,
       "matched": 0,
       "message": ""
     },
@@ -258,7 +258,7 @@
       "language": "EN",
       "note": "Google News 英文省市專項",
       "status": "ok",
-      "fetched": 45,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -270,8 +270,8 @@
       "language": "ZH",
       "note": "Google News 海外華文",
       "status": "ok",
-      "fetched": 35,
-      "matched": 3,
+      "fetched": 0,
+      "matched": 0,
       "message": ""
     },
     {
@@ -284,6 +284,18 @@
       "status": "ok",
       "fetched": 0,
       "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "manual_clippings",
+      "name": "手動補錄剪報（付費牆／報章補遺）",
+      "short": "手動補錄",
+      "group": "hk",
+      "language": "ZH",
+      "note": "scripts/manual_clippings.json",
+      "status": "ok",
+      "fetched": 1,
+      "matched": 1,
       "message": ""
     }
   ],
@@ -306,7 +318,7 @@
       "language": "ZH",
       "note": "IG 公開帖文索引",
       "status": "ok",
-      "fetched": 21,
+      "fetched": 3,
       "matched": 0,
       "message": ""
     },
@@ -317,7 +329,7 @@
       "language": "EN",
       "note": "IG 各國分會公開帖文",
       "status": "ok",
-      "fetched": 37,
+      "fetched": 38,
       "matched": 0,
       "message": ""
     },
@@ -339,7 +351,7 @@
       "language": "EN",
       "note": "LinkedIn 分會帖文",
       "status": "ok",
-      "fetched": 23,
+      "fetched": 2,
       "matched": 0,
       "message": ""
     },
@@ -361,7 +373,7 @@
       "language": "EN",
       "note": "Facebook 公開帖文",
       "status": "ok",
-      "fetched": 68,
+      "fetched": 2,
       "matched": 0,
       "message": ""
     },
@@ -372,8 +384,8 @@
       "language": "EN",
       "note": "Facebook 歐美澳分會",
       "status": "ok",
-      "fetched": 100,
-      "matched": 1,
+      "fetched": 76,
+      "matched": 0,
       "message": ""
     },
     {
@@ -383,8 +395,8 @@
       "language": "ZH",
       "note": "香港宣明會官網",
       "status": "ok",
-      "fetched": 100,
-      "matched": 1,
+      "fetched": 2,
+      "matched": 0,
       "message": ""
     },
     {
@@ -394,7 +406,7 @@
       "language": "EN",
       "note": "星馬分會官網",
       "status": "ok",
-      "fetched": 38,
+      "fetched": 0,
       "matched": 0,
       "message": ""
     },
@@ -405,8 +417,8 @@
       "language": "EN",
       "note": "國際總部官網",
       "status": "ok",
-      "fetched": 100,
-      "matched": 2,
+      "fetched": 19,
+      "matched": 0,
       "message": ""
     },
     {
@@ -421,8 +433,8 @@
       "message": ""
     }
   ],
-  "total_articles": 4,
-  "total_office_posts": 6,
+  "total_articles": 5,
+  "total_office_posts": 4,
   "articles": [
     {
       "title": "港府賑災基金馳援遼寧災後重建",
@@ -452,7 +464,6 @@
       "risk_label_zh": "正面／公益動態",
       "sentiment": "positive",
       "risk_triggers": [
-        "溫暖",
         "愛心",
         "捐贈",
         "賑災"
@@ -460,8 +471,7 @@
       "topic": "disaster_relief",
       "topics": [
         "disaster_relief",
-        "fundraising",
-        "partnership"
+        "fundraising"
       ],
       "domain": "www2.hkej.com"
     },
@@ -501,6 +511,43 @@
         "disaster_relief"
       ],
       "domain": "tkww.hk"
+    },
+    {
+      "title": "港府賑災基金｜港府賑災基金 支援遼寧災後重建",
+      "url": "https://news.hket.com/article/4228830/%E6%B8%AF%E5%BA%9C%E8%B3%91%E7%81%BD%E5%9F%BA%E9%87%91%EF%BD%9C%E6%B8%AF%E5%BA%9C%E8%B3%91%E7%81%BD%E5%9F%BA%E9%87%91%E3%80%80%E6%94%AF%E6%8F%B4%E9%81%BC%E5%AF%A7%E7%81%BD%E5%BE%8C%E9%87%8D%E5%BB%BA",
+      "summary": "香港經濟日報報導香港特區政府賑災基金資助世界宣明會馳援遼寧災後重建工作。（該頁面受網站反爬蟲限制且未被 Google News 收錄，已透過手動補錄加入監察清單；點擊標題可直達原文）",
+      "outlet": "香港經濟日報 HKET",
+      "outlet_url": "",
+      "source_id": "manual_clippings",
+      "source_name": "手動補錄剪報（付費牆／報章補遺）",
+      "source_group": "hk",
+      "channel": "",
+      "office_hint": "",
+      "language": "ZH",
+      "published_at": "2026-11-20T04:00:00Z",
+      "fetched_at": "2026-12-31T11:36:43.745193Z",
+      "id": "5aeb5fa6a16359a4",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_work_relevant": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "賑災"
+      ],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief"
+      ],
+      "manual_clipping": true,
+      "domain": "news.hket.com"
     },
     {
       "title": "每日雜誌‧人物誌｜深耕內地廿載護童成長 方卓祺守望生命傳火種",
@@ -583,43 +630,6 @@
   ],
   "office_posts": [
     {
-      "title": "Forging an Inclusive and Gender Equitable Climate Action: Amplifying the Leadership of Girls and Women with Disabilities",
-      "url": "https://www.wvi.org/stories/forging-inclusive-and-gender-equitable-climate-action-amplifying-leadership-girls-and-women",
-      "summary": "Persons with disabilities make up the world’s largest minority—80% live in low- and middle-income countries. In Asia Pacific alone, nearly 108 million children with disabilities face mounting climate risks, for instance, more treacherous typhoons, floods and heatwaves.",
-      "outlet": "World Vision International (WVI)",
-      "outlet_url": "https://www.wvi.org",
-      "source_id": "office_web_wvi",
-      "source_name": "官網 · World Vision International（wvi.org）",
-      "source_group": "overseas",
-      "channel": "website",
-      "office_hint": "wv_intl",
-      "language": "EN",
-      "published_at": "2026-09-02T07:00:00Z",
-      "fetched_at": "2026-12-31T11:12:30.111942Z",
-      "id": "771725ac4e8f225a",
-      "channel_label": "分會官網",
-      "office_id": "wv_intl",
-      "office_label": "World Vision International / East Asia",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "positive",
-      "risk_label_zh": "正面／公益動態",
-      "sentiment": "positive",
-      "risk_triggers": [
-        "children",
-        "clean water"
-      ],
-      "topic": "child_welfare",
-      "topics": [
-        "child_welfare"
-      ],
-      "domain": "wvi.org"
-    },
-    {
       "title": "「宣明中國之友」捐款回條",
       "url": "https://www.worldvision.org.hk/images/data/02_Our_Work/03_CP/2026/CP_ReplyForm_Chi_2026Aug.pdf",
       "summary": "",
@@ -652,43 +662,6 @@
         "fundraising"
       ],
       "domain": "worldvision.org.hk"
-    },
-    {
-      "title": "2025 East Asia Regional Child Participation in WV Decision-Making Report",
-      "url": "https://www.wvi.org/publications/report/child-participation/2025-east-asia-regional-child-participation-wv-decision",
-      "summary": "The 2025 Regional East Asia Child Participation Report details the impact of engaging boys and girls in decision-making at local and national levels.",
-      "outlet": "World Vision International (WVI)",
-      "outlet_url": "https://www.wvi.org",
-      "source_id": "office_web_wvi",
-      "source_name": "官網 · World Vision International（wvi.org）",
-      "source_group": "overseas",
-      "channel": "website",
-      "office_hint": "wv_intl",
-      "language": "EN",
-      "published_at": "2026-07-06T07:00:00Z",
-      "fetched_at": "2026-12-31T11:12:30.111942Z",
-      "id": "134744423a1fdf25",
-      "channel_label": "分會官網",
-      "office_id": "wv_intl",
-      "office_label": "World Vision International / East Asia",
-      "matched_keywords": [
-        "World Vision"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "positive",
-      "risk_label_zh": "正面／公益動態",
-      "sentiment": "positive",
-      "risk_triggers": [
-        "impact",
-        "children"
-      ],
-      "topic": "child_welfare",
-      "topics": [
-        "child_welfare"
-      ],
-      "domain": "wvi.org"
     },
     {
       "title": "Do you know who founded World Vision International and how it all began? The story starts in 1947, when Bob Pierce was traveling in China. During his visit, he encountered an abandoned girl whose family could no longer care for her. Deeply moved by her s",

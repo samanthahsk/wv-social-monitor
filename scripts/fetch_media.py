@@ -41,6 +41,7 @@ from classifier import (
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "scripts" / "config.json"
+MANUAL_CLIPPINGS_PATH = ROOT / "scripts" / "manual_clippings.json"
 DATA_DIR = ROOT / "docs" / "data"
 OUTPUT_PATH = DATA_DIR / "news.json"
 ALERTS_RSS_PATH = DATA_DIR / "alerts.xml"
@@ -609,6 +610,77 @@ def main() -> int:
         h["matched"] = matched_here
         media_health.append(h)
         print(f"  [media] {src['id']:22s} ok fetched={h['fetched']:3d} matched={matched_here}", flush=True)
+
+    # Merge manually curated press clippings (e.g. paywalled / WAF-protected HK outlets like HKET)
+    if MANUAL_CLIPPINGS_PATH.exists():
+        try:
+            manual_rows = json.loads(MANUAL_CLIPPINGS_PATH.read_text(encoding="utf-8"))
+            if isinstance(manual_rows, list) and manual_rows:
+                m_matched = 0
+                for row in manual_rows:
+                    title = clean_title(str(row.get("title") or ""))
+                    url = str(row.get("url") or "").strip()
+                    if not title or not url:
+                        continue
+                    nt = normalize_title(title)
+                    pub_dt = parse_date(row.get("published_at")) or now
+                    if pub_dt < cutoff or pub_dt.year < min_year:
+                        continue
+                    item = {
+                        "title": title,
+                        "url": url,
+                        "summary": clean_html(str(row.get("summary") or ""))[:320],
+                        "outlet": str(row.get("outlet") or "香港傳媒"),
+                        "outlet_url": "",
+                        "source_id": "manual_clippings",
+                        "source_name": "手動補錄剪報（付費牆／報章補遺）",
+                        "source_group": str(row.get("group") or "hk"),
+                        "channel": "",
+                        "office_hint": "",
+                        "language": str(row.get("language") or "ZH"),
+                        "published_at": pub_dt.isoformat().replace("+00:00", "Z"),
+                        "fetched_at": now.isoformat().replace("+00:00", "Z"),
+                        "id": make_item_id("media", title, url),
+                    }
+                    enriched = enrich_media_article(item, cfg)
+                    enriched["china_work_relevant"] = True
+                    enriched["manual_clipping"] = True
+                    host = extract_host(url)
+                    if host:
+                        enriched["domain"] = host
+                    if nt not in merged_media:
+                        media_new += 1
+                    merged_media[nt] = enriched
+                    m_matched += 1
+                media_health.append(
+                    {
+                        "id": "manual_clippings",
+                        "name": "手動補錄剪報（付費牆／報章補遺）",
+                        "short": "手動補錄",
+                        "group": "hk",
+                        "language": "ZH",
+                        "note": "scripts/manual_clippings.json",
+                        "status": "ok",
+                        "fetched": len(manual_rows),
+                        "matched": m_matched,
+                        "message": "",
+                    }
+                )
+        except Exception as exc:
+            media_health.append(
+                {
+                    "id": "manual_clippings",
+                    "name": "手動補錄剪報（付費牆／報章補遺）",
+                    "short": "手動補錄",
+                    "group": "hk",
+                    "language": "ZH",
+                    "note": "scripts/manual_clippings.json",
+                    "status": "error",
+                    "fetched": 0,
+                    "matched": 0,
+                    "message": str(exc)[:140],
+                }
+            )
 
     final_media = sorted(merged_media.values(), key=lambda x: str(x.get("published_at", "")), reverse=True)
     final_media = final_media[: int(cfg.get("max_articles", 800))]

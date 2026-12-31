@@ -21,4 +21,5 @@
   ```
 
 ## 自訂設定（唔使改程式）
-直接編輯 `scripts/config.json` 即可加減傳媒來源、World Vision 分會帳號、重點省市或風險詞庫。
+- 編輯 `scripts/config.json` 即可加減傳媒來源、World Vision 分會帳號、重點省市或風險詞庫。
+- 如遇付費牆或報章印刷版報導（例如部分經濟日報 `news.hket.com`／慧科剪報），可加入 `scripts/manual_clippings.json`，每次自動掃描都會保留並合併顯示。

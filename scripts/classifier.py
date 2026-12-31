@@ -188,18 +188,19 @@ def is_china_work_relevant(
     if title_china or summary_china:
         return True, brand_hits
 
-    # If China only appeared in body_lead, require co-occurrence with a work/brand phrase within 140 chars
-    # (prevents stray mentions of China in unrelated articles)
+    # If China only appeared in body_lead (neither title nor summary mentions China),
+    # require China + work context (+ brand for media) within the SAME sentence so passing
+    # side-remarks (e.g. "香港和內地採用「殘奧」") never trigger false positives.
     cleaned_body = _strip_boilerplate_china(body_lead)
-    for ct in body_china[:6]:
-        idx = cleaned_body.lower().find(ct.lower())
-        if idx == -1:
+    for sent in re.split(r"[。！？!?；;\n]+", cleaned_body):
+        if not sent.strip():
             continue
-        window = cleaned_body[max(0, idx - 120) : idx + len(ct) + 120]
-        w_lower = window.lower()
-        near_brand = bool(match_brand_terms(window, config))
-        near_work = any(_contains_term(window, w_lower, w) for w in config.get("work_context_terms", []))
-        if near_brand or (not require_brand and near_work):
+        if not find_china_terms(sent, config):
+            continue
+        s_lower = sent.lower()
+        near_brand = bool(match_brand_terms(sent, config))
+        near_work = any(_contains_term(sent, s_lower, w) for w in config.get("work_context_terms", []))
+        if near_work and (near_brand or not require_brand):
             return True, brand_hits
 
     return False, brand_hits
