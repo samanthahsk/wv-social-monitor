@@ -1,7 +1,7 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T05:27:55.997176Z",
-  "updated_at_hkt": "2026-12-31 13:27 HKT",
+  "updated_at": "2026-12-31T11:12:30.111942Z",
+  "updated_at_hkt": "2026-12-31 19:12 HKT",
   "lookback_window": "all",
   "priority_regions": [
     {
@@ -139,7 +139,7 @@
       "note": "Google News HK 項目省市",
       "status": "ok",
       "fetched": 48,
-      "matched": 5,
+      "matched": 3,
       "message": ""
     },
     {
@@ -150,7 +150,7 @@
       "language": "EN",
       "note": "SCMP 專屬檢索",
       "status": "ok",
-      "fetched": 72,
+      "fetched": 70,
       "matched": 0,
       "message": ""
     },
@@ -163,6 +163,54 @@
       "note": "HK01 專屬檢索",
       "status": "ok",
       "fetched": 100,
+      "matched": 0,
+      "message": ""
+    },
+    {
+      "id": "hk_zh_relief",
+      "name": "香港中文傳媒（世界宣明會・賑災／賑災基金）",
+      "short": "港媒・賑災",
+      "group": "hk",
+      "language": "ZH",
+      "note": "Google News HK 賑災專項",
+      "status": "ok",
+      "fetched": 10,
+      "matched": 1,
+      "message": ""
+    },
+    {
+      "id": "hk_zh_leaders",
+      "name": "香港中文傳媒（宣明會中國・聶德權／方卓祺）",
+      "short": "港媒・管理層",
+      "group": "hk",
+      "language": "ZH",
+      "note": "Google News HK 宣明會中國代表",
+      "status": "ok",
+      "fetched": 3,
+      "matched": 3,
+      "message": ""
+    },
+    {
+      "id": "hk_hkej_direct",
+      "name": "信報網站 HKEJ（官網全文直連檢索）",
+      "short": "信報 HKEJ",
+      "group": "hk",
+      "language": "ZH",
+      "note": "信報官網全文搜尋（補足 Google News 未收錄之報導）",
+      "status": "ok",
+      "fetched": 20,
+      "matched": 1,
+      "message": ""
+    },
+    {
+      "id": "hk_hket",
+      "name": "香港經濟日報 HKET",
+      "short": "經濟日報",
+      "group": "hk",
+      "language": "ZH",
+      "note": "經濟日報免費網上版檢索（印刷／訂戶付費版除外）",
+      "status": "ok",
+      "fetched": 29,
       "matched": 0,
       "message": ""
     },
@@ -186,7 +234,7 @@
       "language": "EN",
       "note": "Google News 全球精準詞",
       "status": "ok",
-      "fetched": 8,
+      "fetched": 7,
       "matched": 0,
       "message": ""
     },
@@ -198,7 +246,7 @@
       "language": "EN",
       "note": "Google News US",
       "status": "ok",
-      "fetched": 43,
+      "fetched": 44,
       "matched": 0,
       "message": ""
     },
@@ -210,7 +258,7 @@
       "language": "EN",
       "note": "Google News 英文省市專項",
       "status": "ok",
-      "fetched": 46,
+      "fetched": 45,
       "matched": 0,
       "message": ""
     },
@@ -222,7 +270,7 @@
       "language": "ZH",
       "note": "Google News 海外華文",
       "status": "ok",
-      "fetched": 34,
+      "fetched": 35,
       "matched": 3,
       "message": ""
     },
@@ -258,7 +306,7 @@
       "language": "ZH",
       "note": "IG 公開帖文索引",
       "status": "ok",
-      "fetched": 20,
+      "fetched": 21,
       "matched": 0,
       "message": ""
     },
@@ -285,13 +333,13 @@
       "message": ""
     },
     {
-      "id": "office_li_hk_cn",
-      "name": "LinkedIn · World Vision HK / China / East Asia",
+      "id": "office_li_hk_ea",
+      "name": "LinkedIn · World Vision HK / East Asia",
       "channel": "linkedin",
       "language": "EN",
       "note": "LinkedIn 分會帖文",
       "status": "ok",
-      "fetched": 40,
+      "fetched": 23,
       "matched": 0,
       "message": ""
     },
@@ -313,19 +361,19 @@
       "language": "EN",
       "note": "Facebook 公開帖文",
       "status": "ok",
-      "fetched": 67,
-      "matched": 1,
+      "fetched": 68,
+      "matched": 0,
       "message": ""
     },
     {
       "id": "office_fb_global",
-      "name": "Facebook · World Vision Global / China",
+      "name": "Facebook · World Vision International / AU / CA / UK / US",
       "channel": "facebook",
       "language": "EN",
-      "note": "Facebook 全球分會",
+      "note": "Facebook 歐美澳分會",
       "status": "ok",
-      "fetched": 5,
-      "matched": 0,
+      "fetched": 100,
+      "matched": 1,
       "message": ""
     },
     {
@@ -336,7 +384,7 @@
       "note": "香港宣明會官網",
       "status": "ok",
       "fetched": 100,
-      "matched": 2,
+      "matched": 1,
       "message": ""
     },
     {
@@ -346,8 +394,8 @@
       "language": "EN",
       "note": "星馬分會官網",
       "status": "ok",
-      "fetched": 36,
-      "matched": 1,
+      "fetched": 38,
+      "matched": 0,
       "message": ""
     },
     {
@@ -358,7 +406,7 @@
       "note": "國際總部官網",
       "status": "ok",
       "fetched": 100,
-      "matched": 4,
+      "matched": 2,
       "message": ""
     },
     {
@@ -373,9 +421,50 @@
       "message": ""
     }
   ],
-  "total_articles": 3,
-  "total_office_posts": 3,
+  "total_articles": 4,
+  "total_office_posts": 6,
   "articles": [
+    {
+      "title": "港府賑災基金馳援遼寧災後重建",
+      "url": "https://www2.hkej.com/editorchoice/article/id/4571206/%E6%B8%AF%E5%BA%9C%E8%B3%91%E7%81%BD%E5%9F%BA%E9%87%91%E9%A6%B3%E6%8F%B4%E9%81%BC%E5%AF%A7%E7%81%BD%E5%BE%8C%E9%87%8D%E5%BB%BA",
+      "summary": "一批由香港捐贈的物資11月19日抵達在今夏遭遇嚴重洪澇災害的遼寧省鐵嶺市鐵嶺縣。香港慈善公益機構世界宣明會在香港特區政府賑災基金資助下，為此次受災7092戶家庭發放價值239.9萬元人民幣的愛心物資，涵蓋逾141.8噸大米、70.9噸麵粉、3.6萬升食用油及7092床棉被。 特區政府公務員事務局原局長、世界宣明會‑中國董事會副主席聶德權在捐贈儀式上致詞稱，極端天氣引發的洪澇災害，沖擾了很多普通家庭",
+      "outlet": "信報",
+      "outlet_url": "https://www.hkej.com",
+      "source_id": "hk_hkej_direct",
+      "source_name": "信報網站 HKEJ（官網全文直連檢索）",
+      "source_group": "hk",
+      "channel": "",
+      "office_hint": "",
+      "language": "ZH",
+      "published_at": "2026-11-21T04:00:00Z",
+      "fetched_at": "2026-12-31T11:12:30.111942Z",
+      "id": "75be5cdcc8f231b6",
+      "group": "hk",
+      "group_label": "香港傳媒",
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會"
+      ],
+      "china_work_relevant": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "溫暖",
+        "愛心",
+        "捐贈",
+        "賑災"
+      ],
+      "topic": "disaster_relief",
+      "topics": [
+        "disaster_relief",
+        "fundraising",
+        "partnership"
+      ],
+      "domain": "www2.hkej.com"
+    },
     {
       "title": "（有片）香港特區政府賑災基金馳援遼寧災後重建- 各地動態",
       "url": "https://www.tkww.hk/a/202611/20/AP6affd9e9e4b0bcb39b19aac2.html",
@@ -494,6 +583,43 @@
   ],
   "office_posts": [
     {
+      "title": "Forging an Inclusive and Gender Equitable Climate Action: Amplifying the Leadership of Girls and Women with Disabilities",
+      "url": "https://www.wvi.org/stories/forging-inclusive-and-gender-equitable-climate-action-amplifying-leadership-girls-and-women",
+      "summary": "Persons with disabilities make up the world’s largest minority—80% live in low- and middle-income countries. In Asia Pacific alone, nearly 108 million children with disabilities face mounting climate risks, for instance, more treacherous typhoons, floods and heatwaves.",
+      "outlet": "World Vision International (WVI)",
+      "outlet_url": "https://www.wvi.org",
+      "source_id": "office_web_wvi",
+      "source_name": "官網 · World Vision International（wvi.org）",
+      "source_group": "overseas",
+      "channel": "website",
+      "office_hint": "wv_intl",
+      "language": "EN",
+      "published_at": "2026-09-02T07:00:00Z",
+      "fetched_at": "2026-12-31T11:12:30.111942Z",
+      "id": "771725ac4e8f225a",
+      "channel_label": "分會官網",
+      "office_id": "wv_intl",
+      "office_label": "World Vision International / East Asia",
+      "matched_keywords": [
+        "World Vision"
+      ],
+      "china_work_relevant": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "children",
+        "clean water"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare"
+      ],
+      "domain": "wvi.org"
+    },
+    {
       "title": "「宣明中國之友」捐款回條",
       "url": "https://www.worldvision.org.hk/images/data/02_Our_Work/03_CP/2026/CP_ReplyForm_Chi_2026Aug.pdf",
       "summary": "",
@@ -526,6 +652,43 @@
         "fundraising"
       ],
       "domain": "worldvision.org.hk"
+    },
+    {
+      "title": "2025 East Asia Regional Child Participation in WV Decision-Making Report",
+      "url": "https://www.wvi.org/publications/report/child-participation/2025-east-asia-regional-child-participation-wv-decision",
+      "summary": "The 2025 Regional East Asia Child Participation Report details the impact of engaging boys and girls in decision-making at local and national levels.",
+      "outlet": "World Vision International (WVI)",
+      "outlet_url": "https://www.wvi.org",
+      "source_id": "office_web_wvi",
+      "source_name": "官網 · World Vision International（wvi.org）",
+      "source_group": "overseas",
+      "channel": "website",
+      "office_hint": "wv_intl",
+      "language": "EN",
+      "published_at": "2026-07-06T07:00:00Z",
+      "fetched_at": "2026-12-31T11:12:30.111942Z",
+      "id": "134744423a1fdf25",
+      "channel_label": "分會官網",
+      "office_id": "wv_intl",
+      "office_label": "World Vision International / East Asia",
+      "matched_keywords": [
+        "World Vision"
+      ],
+      "china_work_relevant": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "impact",
+        "children"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare"
+      ],
+      "domain": "wvi.org"
     },
     {
       "title": "Do you know who founded World Vision International and how it all began? The story starts in 1947, when Bob Pierce was traveling in China. During his visit, he encountered an abandoned girl whose family could no longer care for her. Deeply moved by her s",
@@ -593,6 +756,43 @@
         "child_welfare"
       ],
       "domain": "worldvision.org.hk"
+    },
+    {
+      "title": "𝗜𝘁 𝗕𝗲𝗴𝗮𝗻 𝗪𝗶𝘁𝗵 𝗢𝗻𝗲 𝗖𝗵𝗶𝗹𝗱. 𝗢𝗻𝗲 𝗔𝗰𝘁. 𝗢𝗻𝗲 𝗩𝗶𝘀𝗶𝗼𝗻. The story of World Vision began with a moment of compassion. In the 1940s, our founder Bob Pierce met a little girl in China who had been abandoned. Deeply moved, he gave her the last $5 in his pocket — a small act that sparked a movement. By 1950, World Vision was born with a clear purpose: 𝘁𝗼 𝗯𝗿𝗶𝗻𝗴 𝗹𝗮𝘀𝘁𝗶𝗻𝗴 𝗵𝗼𝗽𝗲 𝘁𝗼 𝘁𝗵𝗲 𝘄𝗼𝗿𝗹𝗱’𝘀 𝗺𝗼𝘀𝘁 𝘃𝘂𝗹𝗻𝗲𝗿𝗮𝗯𝗹𝗲 𝗰𝗵𝗶𝗹𝗱𝗿𝗲𝗻. Today, that single act of kindness continues to ripple across generations — reaching millions of children through child sponsorship, emergency response, and community-led development. 𝗕𝗲𝗰𝗮𝘂𝘀𝗲 𝗲𝘃𝗲𝗿𝘆 𝗰𝗵𝗶𝗹𝗱 𝗱𝗲𝘀𝗲𝗿𝘃𝗲𝘀 𝘁𝗼 𝗯𝗲 𝘀𝗲𝗲𝗻, 𝘀𝘂𝗽𝗽𝗼𝗿𝘁𝗲𝗱, 𝗮𝗻𝗱 𝗴𝗶𝘃𝗲𝗻 𝗮 𝗳𝘂𝘁𝘂𝗿𝗲 𝗳𝗶𝗹𝗹𝗲𝗱 𝘄𝗶𝘁𝗵 𝗵𝗼𝗽𝗲. #WorldVision #OurStory #HopeForEveryChild #ChildFocused #GlobalImpact #LegacyOfLove",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNM0VoTi1VRFZjNjY1NXRLak9EY1IxSVo3Ym1jUDNaRHRLUDF3cFpRNjVMV05jMXBYV2dZQS1DdkNNT3JNOHI4QnQ4N29seDEtQm5PcG04Zm1ISjZKbU5qRFh1dktvZDlYYllnel9fVFFLME91UEdHdVN4ZG9nWEFEblZRMDJrbDNxNjg3QVo2bXcyQjlCMXcybURxWHNkTjdxU2NQZjh2NXlTUlBzMWcxR0NDaHNpUGFGYmxzcXlfblJUWmdaeHBiV2pMOXRPOW1nMGlJanNfeDY?oc=5",
+      "summary": "",
+      "outlet": "Facebook",
+      "outlet_url": "https://www.facebook.com",
+      "source_id": "office_fb_global",
+      "source_name": "Facebook · World Vision International / AU / CA / UK / US",
+      "source_group": "overseas",
+      "channel": "facebook",
+      "office_hint": "",
+      "language": "EN",
+      "published_at": "2025-07-04T07:00:00Z",
+      "fetched_at": "2026-12-31T11:12:30.111942Z",
+      "id": "7ae24d9e2763b077",
+      "channel_label": "Facebook",
+      "office_id": "wv_other",
+      "office_label": "World Vision 其他分會",
+      "matched_keywords": [
+        "World Vision"
+      ],
+      "china_work_relevant": true,
+      "priority_regions": [],
+      "priority_labels": [],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "children"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "disaster_relief",
+        "fundraising"
+      ]
     }
   ]
 }

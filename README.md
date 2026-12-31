@@ -4,7 +4,7 @@
 
 ## 雙分頁監察架構
 1. **📰 香港及海外傳媒（Media Monitor）**：
-   - 監察香港傳媒（SCMP、明報、香港01、星島、RTHK、Now、東網、大公文匯等）及海外傳媒（US／UK／亞太英文媒體、海外華文、聯合國 ReliefWeb）對 **World Vision China（世界宣明會中國內地工作）** 的第三方報導。
+   - 監察香港傳媒（信報 HKEJ 官網全文直連、香港經濟日報 HKET、SCMP、明報、香港01、星島、RTHK、Now、東網、大公文匯等）及海外傳媒（US／UK／亞太英文媒體、海外華文、聯合國 ReliefWeb）對 **World Vision China（世界宣明會中國內地工作）** 的第三方報導。
    - 自動排除內地官媒、2024 年前重收錄舊聞、非中國地區新聞（如東非／加沙／蒙古／尼泊爾等）及純娛樂雜訊。
 2. **🌐 World Vision 各國分會（IG / LinkedIn / FB / 官網）**：
    - 追蹤 **World Vision Singapore、World Vision Hong Kong、World Vision International / East Asia、World Vision Malaysia、Canada、Australia、UK、US** 等其他分會於 **Instagram、LinkedIn、Facebook 及官方網站** 發布關於中國內地工作之公開動態（已排除 World Vision China 自身帳號）。

@@ -80,7 +80,18 @@ META_PUB_RE = re.compile(
     re.I,
 )
 URL_OLD_YEAR_RE = re.compile(r"/(200\d|201\d|202[0-3])(?:[/-]|$)")
-PROMO_META_RE = re.compile(r"subscribe\.christiantimes\.org\.hk|訂閱《時代論壇》|盡覽印刷網上版", re.I)
+PROMO_META_RE = re.compile(
+    r"subscribe\.christiantimes\.org\.hk|訂閱《時代論壇》|盡覽印刷網上版|《信報》印刷版出報日|信報財經新聞有限公司版權所有",
+    re.I,
+)
+ZH_DATE_RE = re.compile(r"(20\d{2})年(\d{1,2})月(\d{1,2})日")
+HKEJ_BLOCK_RE = re.compile(
+    r'<div class="result">(.*?)</div>\s*(?=<div class="result">|</div>)',
+    re.I | re.S,
+)
+HKEJ_LINK_RE = re.compile(r'<h3>\s*<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>\s*</h3>', re.I | re.S)
+HKEJ_RECAP_RE = re.compile(r'<p class="recap">(.*?)(?:<a\b|</p>)', re.I | re.S)
+HKEJ_TIME_RE = re.compile(r'<span class="timeStamp">(.*?)</span>', re.I | re.S)
 
 
 def clean_html(text: str | None) -> str:
@@ -144,7 +155,7 @@ def build_gnews_url(source: dict[str, Any], lookback: str) -> str:
 
 def fetch_xml(url: str, timeout: int = 18) -> bytes:
     last_exc: Exception | None = None
-    for attempt in range(2):
+    for attempt in range(3):
         req = urllib.request.Request(
             url,
             headers={
@@ -158,12 +169,74 @@ def fetch_xml(url: str, timeout: int = 18) -> bytes:
             return data[3:] if data.startswith(b"\xef\xbb\xbf") else data
         except urllib.error.HTTPError as exc:
             last_exc = exc
-            if exc.code in (429, 503) and attempt == 0:
-                time.sleep(2.5)
+            if exc.code in (429, 503) and attempt < 2:
+                time.sleep(3.0 * (attempt + 1))
                 continue
             raise
     assert last_exc is not None
     raise last_exc
+
+
+def parse_zh_date(raw: str | None) -> dt.datetime | None:
+    """Parse Chinese date string like '2026年11月21日' into UTC datetime (12:00 HKT)."""
+    if not raw:
+        return None
+    m = ZH_DATE_RE.search(raw)
+    if not m:
+        return None
+    try:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return dt.datetime(y, mo, d, 12, 0, tzinfo=HKT).astimezone(UTC)
+    except Exception:
+        return None
+
+
+def fetch_hkej_search_items(source: dict[str, Any], now: dt.datetime, timeout: int = 18) -> list[dict[str, Any]]:
+    """Fetch public full-text search results directly from HKEJ (信報網站)."""
+    q = str(source.get("query") or "世界宣明會").strip()
+    url = "https://search.hkej.com/template/fulltextsearch/php/search.php?" + urllib.parse.urlencode({"q": q})
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": BROWSER_UA, "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        body = resp.read().decode("utf-8", errors="ignore")
+
+    items: list[dict[str, Any]] = []
+    for block in HKEJ_BLOCK_RE.findall(body):
+        m_link = HKEJ_LINK_RE.search(block)
+        if not m_link:
+            continue
+        href = m_link.group(1).strip()
+        if href.startswith("//"):
+            href = "https:" + href
+        elif href.startswith("/"):
+            href = "https://www.hkej.com" + href
+        title = clean_title(m_link.group(2))
+        if not title or not href:
+            continue
+        m_recap = HKEJ_RECAP_RE.search(block)
+        recap = clean_html(m_recap.group(1)) if m_recap else ""
+        m_time = HKEJ_TIME_RE.search(block)
+        pub_dt = parse_zh_date(m_time.group(1) if m_time else "") or now
+        items.append(
+            {
+                "title": title,
+                "url": href,
+                "summary": recap[:300],
+                "outlet": "信報",
+                "outlet_url": "https://www.hkej.com",
+                "source_id": source["id"],
+                "source_name": source["name"],
+                "source_group": source.get("group", "hk"),
+                "channel": source.get("channel", ""),
+                "office_hint": source.get("office_hint", ""),
+                "language": source.get("language", "ZH"),
+                "published_at": pub_dt.isoformat().replace("+00:00", "Z"),
+                "fetched_at": now.isoformat().replace("+00:00", "Z"),
+            }
+        )
+    return items
 
 
 def decode_gnews_url(source_url: str, timeout: int = 10) -> str:
@@ -398,8 +471,8 @@ def main() -> int:
 
     lookback = os.environ.get("LOOKBACK_WINDOW", cfg.get("default_lookback", "365d")).strip()
     dashboard_url = os.environ.get("DASHBOARD_URL", DEFAULT_DASHBOARD_URL)
-    per_source_decode = int(os.environ.get("PER_SOURCE_DECODE", "16"))
-    per_source_body = int(os.environ.get("PER_SOURCE_BODY", "14"))
+    per_source_decode = int(os.environ.get("PER_SOURCE_DECODE", "12"))
+    per_source_body = int(os.environ.get("PER_SOURCE_BODY", "10"))
     max_age_days = int(cfg.get("max_age_days", 730))
     min_year = int(cfg.get("min_publish_year", 2024))
     cutoff = now - dt.timedelta(days=max_age_days)
@@ -458,9 +531,12 @@ def main() -> int:
             media_health.append(h)
             continue
 
-        time.sleep(0.7)
+        time.sleep(1.1)
         try:
-            raw_items = parse_rss_items(fetch_xml(build_gnews_url(src, lookback), timeout=18), src, now)
+            if src.get("type") == "hkej_search":
+                raw_items = fetch_hkej_search_items(src, now, timeout=18)
+            else:
+                raw_items = parse_rss_items(fetch_xml(build_gnews_url(src, lookback), timeout=18), src, now)
             h["status"] = "ok"
             h["fetched"] = len(raw_items)
         except Exception as exc:
@@ -505,7 +581,7 @@ def main() -> int:
 
             body_lead = ""
             if not GNEWS_HOST_RE.match(direct_url) and src_body < per_source_body:
-                meta_desc, lead, true_pub = fetch_page_details(direct_url, timeout=8)
+                meta_desc, lead, true_pub = fetch_page_details(direct_url, timeout=6)
                 src_body += 1
                 if true_pub and (true_pub < cutoff or true_pub.year < min_year):
                     checked_media_misses.add(nt)
@@ -532,6 +608,7 @@ def main() -> int:
 
         h["matched"] = matched_here
         media_health.append(h)
+        print(f"  [media] {src['id']:22s} ok fetched={h['fetched']:3d} matched={matched_here}", flush=True)
 
     final_media = sorted(merged_media.values(), key=lambda x: str(x.get("published_at", "")), reverse=True)
     final_media = final_media[: int(cfg.get("max_articles", 800))]
@@ -567,7 +644,7 @@ def main() -> int:
             office_health.append(h)
             continue
 
-        time.sleep(0.7)
+        time.sleep(1.1)
         try:
             raw_items = parse_rss_items(fetch_xml(build_gnews_url(src, lookback), timeout=18), src, now)
             h["status"] = "ok"
@@ -613,7 +690,7 @@ def main() -> int:
             # For social posts (IG/LI/FB), og:description often contains full post caption
             body_lead = ""
             if not GNEWS_HOST_RE.match(direct_url) and src_body < per_source_body:
-                meta_desc, lead, true_pub = fetch_page_details(direct_url, timeout=8)
+                meta_desc, lead, true_pub = fetch_page_details(direct_url, timeout=6)
                 src_body += 1
                 if true_pub and (true_pub < cutoff or true_pub.year < min_year):
                     checked_office_misses.add(nt)
@@ -640,6 +717,7 @@ def main() -> int:
 
         h["matched"] = matched_here
         office_health.append(h)
+        print(f"  [office] {src['id']:21s} ok fetched={h['fetched']:3d} matched={matched_here}", flush=True)
 
     final_office = sorted(merged_office.values(), key=lambda x: str(x.get("published_at", "")), reverse=True)
     final_office = final_office[: int(cfg.get("max_office_posts", 800))]
