@@ -1,7 +1,7 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T07:42:50.571426Z",
-  "updated_at_hkt": "2026-12-31 15:42 HKT",
+  "updated_at": "2026-12-31T09:12:46.069439Z",
+  "updated_at_hkt": "2026-12-31 17:12 HKT",
   "lookback_window": "30d",
   "priority_regions": [
     {
@@ -113,10 +113,10 @@
       "group": "hk",
       "language": "ZH",
       "note": "Google News HK 繁體",
-      "status": "ok",
-      "fetched": 1,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "hk_zh_mainland",
@@ -125,10 +125,10 @@
       "group": "hk",
       "language": "ZH",
       "note": "Google News HK 繁體",
-      "status": "ok",
-      "fetched": 1,
-      "matched": 1,
-      "message": ""
+      "status": "error",
+      "fetched": 0,
+      "matched": 0,
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "hk_zh_provinces",
@@ -137,10 +137,10 @@
       "group": "hk",
       "language": "ZH",
       "note": "Google News HK 項目省市",
-      "status": "ok",
-      "fetched": 1,
-      "matched": 1,
-      "message": ""
+      "status": "error",
+      "fetched": 0,
+      "matched": 0,
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "hk_scmp",
@@ -149,10 +149,10 @@
       "group": "hk",
       "language": "EN",
       "note": "SCMP 專屬檢索",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "hk_hk01",
@@ -161,10 +161,10 @@
       "group": "hk",
       "language": "ZH",
       "note": "HK01 專屬檢索",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "hk_mingpao",
@@ -173,10 +173,10 @@
       "group": "hk",
       "language": "ZH",
       "note": "明報專屬檢索",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "overseas_en_exact",
@@ -185,10 +185,10 @@
       "group": "overseas",
       "language": "EN",
       "note": "Google News 全球精準詞",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "overseas_en_us",
@@ -197,10 +197,10 @@
       "group": "overseas",
       "language": "EN",
       "note": "Google News US",
-      "status": "ok",
-      "fetched": 16,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "overseas_en_provinces",
@@ -209,10 +209,10 @@
       "group": "overseas",
       "language": "EN",
       "note": "Google News 英文省市專項",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "overseas_zh_global",
@@ -221,10 +221,10 @@
       "group": "overseas",
       "language": "ZH",
       "note": "Google News 海外華文",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "overseas_reliefweb",
@@ -233,10 +233,10 @@
       "group": "overseas",
       "language": "EN",
       "note": "UN OCHA 國際人道報告",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     }
   ],
   "office_source_health": [
@@ -246,10 +246,10 @@
       "channel": "instagram",
       "language": "EN",
       "note": "IG 公開帖文索引",
-      "status": "ok",
-      "fetched": 10,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "office_ig_hk",
@@ -257,10 +257,10 @@
       "channel": "instagram",
       "language": "ZH",
       "note": "IG 公開帖文索引",
-      "status": "ok",
-      "fetched": 2,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_ig_global",
@@ -268,10 +268,10 @@
       "channel": "instagram",
       "language": "EN",
       "note": "IG 各國分會公開帖文",
-      "status": "ok",
-      "fetched": 38,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_li_sg",
@@ -279,10 +279,10 @@
       "channel": "linkedin",
       "language": "EN",
       "note": "LinkedIn 公開帖文",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_li_hk_ea",
@@ -290,10 +290,10 @@
       "channel": "linkedin",
       "language": "EN",
       "note": "LinkedIn 分會帖文",
-      "status": "ok",
-      "fetched": 3,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_li_global",
@@ -301,10 +301,10 @@
       "channel": "linkedin",
       "language": "EN",
       "note": "LinkedIn 全球分會",
-      "status": "ok",
-      "fetched": 2,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_fb_sg_hk_my",
@@ -312,10 +312,10 @@
       "channel": "facebook",
       "language": "EN",
       "note": "Facebook 公開帖文",
-      "status": "ok",
-      "fetched": 2,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_fb_global",
@@ -323,10 +323,10 @@
       "channel": "facebook",
       "language": "EN",
       "note": "Facebook 歐美澳分會",
-      "status": "ok",
-      "fetched": 78,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_web_hk",
@@ -334,10 +334,10 @@
       "channel": "website",
       "language": "ZH",
       "note": "香港宣明會官網",
-      "status": "ok",
-      "fetched": 4,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_web_sg_my",
@@ -345,10 +345,10 @@
       "channel": "website",
       "language": "EN",
       "note": "星馬分會官網",
-      "status": "ok",
-      "fetched": 1,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_web_wvi",
@@ -356,10 +356,10 @@
       "channel": "website",
       "language": "EN",
       "note": "國際總部官網",
-      "status": "ok",
-      "fetched": 21,
+      "status": "error",
+      "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "office_web_western",
@@ -367,52 +367,15 @@
       "channel": "website",
       "language": "EN",
       "note": "歐美澳分會官網",
-      "status": "ok",
+      "status": "error",
       "fetched": 0,
       "matched": 0,
-      "message": ""
+      "message": "HTTP Error 503: Service Unavailable"
     }
   ],
-  "total_articles": 4,
+  "total_articles": 3,
   "total_office_posts": 3,
   "articles": [
-    {
-      "title": "《不同腦力‧同一身體》研討會 探討教會共融牧養的新方向",
-      "url": "https://www.gospelherald.com/news/hxqp3y2yymoe",
-      "summary": "香港世界宣明會與關注SEN人士及其家庭的OneSEN在12月5日於大埔浸信會公立學校圓滿舉行《不同腦力。同一身體》2026 SEN信仰研討會，近200名教牧、事工同工、SEN/神經非典型人士及其家長、照顧者及信徒參與。",
-      "outlet": "基督日報",
-      "outlet_url": "https://www.gospelherald.com",
-      "source_id": "hk_zh_mainland",
-      "source_name": "香港中文傳媒（宣明會・內地）",
-      "source_group": "hk",
-      "channel": "",
-      "office_hint": "",
-      "language": "ZH",
-      "published_at": "2026-12-10T08:00:00Z",
-      "fetched_at": "2026-12-31T07:42:50.571426Z",
-      "id": "ac01e8a12b7ff69f",
-      "group": "hk",
-      "group_label": "香港傳媒",
-      "matched_keywords": [
-        "世界宣明會",
-        "宣明會"
-      ],
-      "china_work_relevant": true,
-      "priority_regions": [],
-      "priority_labels": [],
-      "risk_level": "positive",
-      "risk_label_zh": "正面／公益動態",
-      "sentiment": "positive",
-      "risk_triggers": [
-        "感謝",
-        "支持"
-      ],
-      "topic": "child_welfare",
-      "topics": [
-        "child_welfare"
-      ],
-      "domain": "gospelherald.com"
-    },
     {
       "title": "（有片）香港特區政府賑災基金馳援遼寧災後重建- 各地動態",
       "url": "https://www.tkww.hk/a/202611/20/AP6affd9e9e4b0bcb39b19aac2.html",
