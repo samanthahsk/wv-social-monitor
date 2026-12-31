@@ -1,0 +1,328 @@
+{
+  "brand_name": "世界宣明會 World Vision",
+  "updated_at": "2026-12-31T00:53:41.607310Z",
+  "updated_at_hkt": "2026-12-31 08:53 HKT",
+  "setup_required": true,
+  "active_providers": [],
+  "keywords": [
+    {
+      "id": "wv_tc_full",
+      "term": "世界宣明會",
+      "label": "世界宣明會（繁）"
+    },
+    {
+      "id": "wv_tc_short",
+      "term": "宣明會",
+      "label": "宣明會（繁）"
+    },
+    {
+      "id": "wv_sc_full",
+      "term": "世界宣明会",
+      "label": "世界宣明会（简）"
+    },
+    {
+      "id": "wv_sc_short",
+      "term": "宣明会",
+      "label": "宣明会（简）"
+    },
+    {
+      "id": "wv_en",
+      "term": "World Vision",
+      "label": "World Vision"
+    }
+  ],
+  "risk_levels": {
+    "high": {
+      "label_zh": "高風險預警",
+      "priority": 1
+    },
+    "watch": {
+      "label_zh": "需關注爭議",
+      "priority": 2
+    },
+    "positive": {
+      "label_zh": "正面／公益動態",
+      "priority": 3
+    },
+    "neutral": {
+      "label_zh": "中性資訊",
+      "priority": 4
+    }
+  },
+  "topics": {
+    "crisis_risk": {
+      "label_zh": "投訴／爭議風險"
+    },
+    "disaster_relief": {
+      "label_zh": "救災／緊急救援"
+    },
+    "fundraising": {
+      "label_zh": "籌款／助養活動"
+    },
+    "child_welfare": {
+      "label_zh": "兒童／社區發展"
+    },
+    "partnership": {
+      "label_zh": "企業／機構合作"
+    },
+    "general": {
+      "label_zh": "一般提及"
+    }
+  },
+  "provider_health": [
+    {
+      "id": "apify_wechat",
+      "name": "微信公眾號（Apify）",
+      "platform": "wechat",
+      "provider": "apify",
+      "status": "unconfigured",
+      "fetched": 0,
+      "matched": 0,
+      "message": "尚未設定 APIFY_API_TOKEN（免費版每月送 US$5 額度）"
+    },
+    {
+      "id": "apify_weibo",
+      "name": "微博推文（Apify）",
+      "platform": "weibo",
+      "provider": "apify",
+      "status": "unconfigured",
+      "fetched": 0,
+      "matched": 0,
+      "message": "尚未設定 APIFY_API_TOKEN（免登入微博搜尋）"
+    },
+    {
+      "id": "tikhub_wechat",
+      "name": "微信搜一搜 V2（TikHub）",
+      "platform": "wechat",
+      "provider": "tikhub",
+      "status": "standby",
+      "fetched": 0,
+      "matched": 0,
+      "message": "可選擴充：加入 TIKHUB_API_KEY 即自動啟用"
+    },
+    {
+      "id": "tikhub_weibo",
+      "name": "微博 Web V2（TikHub）",
+      "platform": "weibo",
+      "provider": "tikhub",
+      "status": "standby",
+      "fetched": 0,
+      "matched": 0,
+      "message": "可選擴充：加入 TIKHUB_API_KEY 即自動啟用"
+    }
+  ],
+  "total_posts": 5,
+  "posts": [
+    {
+      "id": "demo_wc_high_01",
+      "platform": "wechat",
+      "platform_label": "微信微文",
+      "provider": "demo",
+      "is_demo": true,
+      "title": "【示例預覽】網民討論公益捐款行政費爭議，提及世界宣明會助養計劃透明度問題",
+      "summary": "此為介面預覽示例。設定 APIFY_API_TOKEN 或 TIKHUB_API_KEY 後，系統會自動替換為真實微信公眾號文章，並自動標示高風險／投訴爭議字眼（例如「爭議」、「行政費」、「取消助養」）。",
+      "content": "示例文章內容：討論世界宣明會與宣明会助養計劃的行政費透明度、善款去向與網民質疑聲音。",
+      "author": "示例公眾號 · 公益觀察（Demo）",
+      "author_id": "demo_wechat_1",
+      "author_verified": true,
+      "author_verified_info": "示例機構帳號",
+      "url": "https://mp.weixin.qq.com/",
+      "published_at": "2026-12-30T21:53:41.607310Z",
+      "fetched_at": "2026-12-31T00:53:41.607310Z",
+      "search_query": "宣明会",
+      "metrics": {
+        "reads": 12400,
+        "likes": 186,
+        "comments": 42,
+        "shares": 95
+      },
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會",
+        "宣明会"
+      ],
+      "risk_level": "high",
+      "risk_label_zh": "高風險預警",
+      "sentiment": "negative",
+      "risk_triggers": [
+        "取消助養",
+        "投訴",
+        "爭議",
+        "質疑",
+        "透明度",
+        "善款去向"
+      ],
+      "topic": "crisis_risk",
+      "topics": [
+        "crisis_risk",
+        "fundraising"
+      ]
+    },
+    {
+      "id": "demo_wb_high_02",
+      "platform": "weibo",
+      "platform_label": "微博推文",
+      "provider": "demo",
+      "is_demo": true,
+      "title": "【示例預覽】請問點樣取消助養？聯絡客服幾日都未回覆，想查詢扣款投訴流程 #世界宣明會#",
+      "summary": "【示例預覽】請問點樣取消助養？聯絡客服幾日都未回覆，想查詢扣款投訴流程，有無人試過退捐？ #世界宣明會 #World Vision",
+      "content": "【示例預覽】請問點樣取消助養？聯絡客服幾日都未回覆，想查詢扣款投訴流程，有無人試過退捐？ #世界宣明會 #World Vision",
+      "author": "示例微博用戶_HK（Demo）",
+      "author_id": "demo_weibo_1",
+      "author_verified": false,
+      "author_verified_info": "iPhone 客戶端",
+      "url": "https://s.weibo.com/weibo?q=%E5%AE%A3%E6%98%8E%E4%BC%9A",
+      "published_at": "2026-12-30T17:53:41.607310Z",
+      "fetched_at": "2026-12-31T00:53:41.607310Z",
+      "search_query": "世界宣明會",
+      "metrics": {
+        "reads": 0,
+        "likes": 64,
+        "comments": 29,
+        "shares": 18
+      },
+      "matched_keywords": [
+        "世界宣明會",
+        "宣明會",
+        "World Vision"
+      ],
+      "risk_level": "high",
+      "risk_label_zh": "高風險預警",
+      "sentiment": "negative",
+      "risk_triggers": [
+        "退捐",
+        "取消助養",
+        "扣款投訴",
+        "投訴"
+      ],
+      "topic": "crisis_risk",
+      "topics": [
+        "crisis_risk",
+        "fundraising"
+      ]
+    },
+    {
+      "id": "demo_wc_pos_03",
+      "platform": "wechat",
+      "platform_label": "微信微文",
+      "provider": "demo",
+      "is_demo": true,
+      "title": "【示例預覽】携手世界宣明会开展乡村儿童清洁饮水与校园卫生公益项目",
+      "summary": "此為正面動態預覽示例：介紹愛心企業與世界宣明会合作夥伴在雲南及貴州鄉村學校推動潔淨食水與兒童保護公益項目，獲當地師生感謝。",
+      "content": "携手世界宣明会开展乡村儿童清洁饮水与校园卫生公益项目，爱心捐赠与志愿者团队走进乡村学校。",
+      "author": "示例公眾號 · 鄉村公益行（Demo）",
+      "author_id": "demo_wechat_2",
+      "author_verified": true,
+      "author_verified_info": "示例公益媒體",
+      "url": "https://mp.weixin.qq.com/",
+      "published_at": "2026-12-30T06:53:41.607310Z",
+      "fetched_at": "2026-12-31T00:53:41.607310Z",
+      "search_query": "宣明会",
+      "metrics": {
+        "reads": 5820,
+        "likes": 143,
+        "comments": 19,
+        "shares": 76
+      },
+      "matched_keywords": [
+        "世界宣明会",
+        "宣明会"
+      ],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "感謝",
+        "愛心",
+        "爱心",
+        "志愿者",
+        "捐赠"
+      ],
+      "topic": "child_welfare",
+      "topics": [
+        "child_welfare",
+        "partnership",
+        "fundraising"
+      ]
+    },
+    {
+      "id": "demo_wb_pos_04",
+      "platform": "weibo",
+      "platform_label": "微博推文",
+      "provider": "demo",
+      "is_demo": true,
+      "title": "【示例預覽】今日參加 Global 6K for Water 慈善跑！支持 World Vision 宣明會潔淨水籌款活動",
+      "summary": "【示例預覽】今日參加 Global 6K for Water 慈善跑！好開心同一班義工一齊支持 World Vision 宣明會嘅非洲潔淨食水籌款活動，好有正能量！",
+      "content": "【示例預覽】今日參加 Global 6K for Water 慈善跑！好開心同一班義工一齊支持 World Vision 宣明會嘅非洲潔淨食水籌款活動，好有正能量！",
+      "author": "示例跑手日記（Demo）",
+      "author_id": "demo_weibo_2",
+      "author_verified": true,
+      "author_verified_info": "公益博主",
+      "url": "https://s.weibo.com/weibo?q=World+Vision",
+      "published_at": "2026-12-29T20:53:41.607310Z",
+      "fetched_at": "2026-12-31T00:53:41.607310Z",
+      "search_query": "World Vision",
+      "metrics": {
+        "reads": 0,
+        "likes": 215,
+        "comments": 31,
+        "shares": 44
+      },
+      "matched_keywords": [
+        "宣明會",
+        "World Vision"
+      ],
+      "risk_level": "positive",
+      "risk_label_zh": "正面／公益動態",
+      "sentiment": "positive",
+      "risk_triggers": [
+        "支持",
+        "義工",
+        "Global 6K",
+        "正能量"
+      ],
+      "topic": "fundraising",
+      "topics": [
+        "fundraising",
+        "child_welfare"
+      ]
+    },
+    {
+      "id": "demo_wc_neu_05",
+      "platform": "wechat",
+      "platform_label": "微信微文",
+      "provider": "demo",
+      "is_demo": true,
+      "title": "【示例預覽】2026 年度境外非政府组织在华项目动态汇编（含世界宣明会简介）",
+      "summary": "此為中性資訊預覽示例：行業簡報收錄多間國際公益組織（包括 World Vision / 世界宣明会）於華南及西南地區的年度項目備案與聯絡資料。",
+      "content": "2026 年度境外非政府组织在华项目动态汇编，提及 World Vision 世界宣明会项目备案信息。",
+      "author": "示例公眾號 · 公益資訊周報（Demo）",
+      "author_id": "demo_wechat_3",
+      "author_verified": false,
+      "author_verified_info": "",
+      "url": "https://mp.weixin.qq.com/",
+      "published_at": "2026-12-28T18:53:41.607310Z",
+      "fetched_at": "2026-12-31T00:53:41.607310Z",
+      "search_query": "World Vision",
+      "metrics": {
+        "reads": 2190,
+        "likes": 28,
+        "comments": 4,
+        "shares": 17
+      },
+      "matched_keywords": [
+        "世界宣明会",
+        "宣明会",
+        "World Vision"
+      ],
+      "risk_level": "neutral",
+      "risk_label_zh": "中性資訊",
+      "sentiment": "neutral",
+      "risk_triggers": [],
+      "topic": "general",
+      "topics": [
+        "general"
+      ]
+    }
+  ]
+}

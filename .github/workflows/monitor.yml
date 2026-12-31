@@ -1,0 +1,63 @@
+name: Scheduled Social Monitor
+
+on:
+  schedule:
+    # Run 4 times daily: 08:20, 14:20, 20:20, 02:20 HKT (budget-friendly for Apify Free Tier & TikHub)
+    - cron: '20 0,6,12,18 * * *'
+  workflow_dispatch:
+    inputs:
+      lookback_window:
+        description: 'WeChat search lookback window (day / week / half_year / all)'
+        required: false
+        default: 'week'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  fetch-and-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch WeChat & Weibo mentions (Apify / TikHub)
+        env:
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          TIKHUB_API_KEY: ${{ secrets.TIKHUB_API_KEY }}
+          LOOKBACK_WINDOW: ${{ inputs.lookback_window || 'week' }}
+          DASHBOARD_URL: https://samanthahsk.github.io/wv-social-monitor/
+        run: python3 scripts/fetch_social.py
+
+      - name: Send instant alert for new high-risk / watch mentions
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_MENTION: ${{ github.repository_owner }}
+          DASHBOARD_URL: https://samanthahsk.github.io/wv-social-monitor/
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+        run: python3 scripts/send_alert.py
+
+      - name: Commit updated data if changed
+        run: |
+          if [ -n "$(git status --porcelain docs/data/ scripts/alert_state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/data/ scripts/alert_state.json
+            git commit -m "chore: update social monitor data [skip ci]"
+            git push
+          else
+            echo "No data changes to commit."
+          fi

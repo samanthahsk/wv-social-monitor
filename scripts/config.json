@@ -1,0 +1,177 @@
+{
+  "brand_name": "世界宣明會 World Vision",
+  "max_posts": 1500,
+  "max_age_days": 185,
+  "default_lookback": "30d",
+  "keywords": {
+    "match_terms": [
+      { "id": "wv_tc_full", "term": "世界宣明會", "label": "世界宣明會（繁）" },
+      { "id": "wv_tc_short", "term": "宣明會", "label": "宣明會（繁）" },
+      { "id": "wv_sc_full", "term": "世界宣明会", "label": "世界宣明会（简）" },
+      { "id": "wv_sc_short", "term": "宣明会", "label": "宣明会（简）" },
+      { "id": "wv_en", "term": "World Vision", "label": "World Vision" }
+    ],
+    "search_queries": [
+      "宣明会",
+      "宣明會",
+      "World Vision"
+    ],
+    "exclude_phrases": [
+      "world vision optical",
+      "world vision eyewear",
+      "world vision lens",
+      "world vision sunglasses"
+    ]
+  },
+  "providers": {
+    "apify": {
+      "enabled": true,
+      "api_base": "https://api.apify.com/v2",
+      "timeout_seconds": 180,
+      "wechat": {
+        "enabled": true,
+        "actor_id": "memo23~wechat-official-account-scraper",
+        "search_source": "wechat",
+        "fallback_to_sogou": true,
+        "search_sort": "latest",
+        "search_publish_time": "week",
+        "max_items": 40,
+        "max_pages": 1,
+        "monitor_mode": true,
+        "monitor_state_name": "wv-wechat-watch",
+        "include_stats": false,
+        "include_content": false,
+        "note": "Apify WeChat Official Account Scraper（免費額度內可用，monitorMode 自動跳過舊文不重複扣費）"
+      },
+      "weibo": {
+        "enabled": true,
+        "actor_id": "themineworks~weibo-scraper",
+        "max_posts_per_keyword": 30,
+        "max_posts_per_profile": 0,
+        "note": "Apify Weibo Scraper（免登入 Cookie，按實際抓回條數計費，US$5 免費額度約可抓 1,600 條）"
+      }
+    },
+    "tikhub": {
+      "enabled": true,
+      "api_base": "https://api.tikhub.io",
+      "timeout_seconds": 45,
+      "wechat": {
+        "enabled": true,
+        "endpoint": "/api/v1/wechat_search/v2/fetch_search",
+        "business_type": "article",
+        "sort": "latest",
+        "publish_time": "week",
+        "note": "TikHub 微信搜一搜 V2（如設定 TIKHUB_API_KEY 即自動啟用，按次 US$0.01）"
+      },
+      "weibo": {
+        "enabled": true,
+        "endpoint": "/api/v1/weibo/web_v2/fetch_advanced_search",
+        "fallback_endpoint": "/api/v1/weibo/web_v2/fetch_realtime_search",
+        "pages": 1,
+        "note": "TikHub 微博 Web V2 搜尋（如設定 TIKHUB_API_KEY 即自動啟用，按次約 US$0.001）"
+      }
+    }
+  },
+  "risk_levels": {
+    "high": {
+      "label_zh": "高風險預警",
+      "priority": 1,
+      "keywords": [
+        "騙局", "骗局", "詐騙", "诈骗", "造假", "貪污", "贪污", "私吞", "挪用",
+        "黑幕", "醜聞", "丑闻", "假慈善", "洗錢", "洗钱", "非法集資", "非法集资",
+        "違法", "违法", "被查", "立案", "避雷", "垃圾機構", "垃圾机构", "黑店",
+        "退捐", "取消助養", "取消助养", "停止捐款", "中止捐款", "終止助養", "终止助养",
+        "亂扣費", "乱扣费", "擅自扣款", "強迫捐款", "强迫捐款", "扣款投訴", "扣款投诉",
+        "行政費過高", "行政费过高", "投訴", "投诉", "維權", "维权", "舉報", "举报",
+        "報警", "报警", "起訴", "起诉", "抵制", "罷捐", "罢捐", "虛假宣傳", "虚假宣传",
+        "scam", "fraud", "corrupt", "corruption", "boycott", "lawsuit", "scandal", "misuse", "embezzle"
+      ]
+    },
+    "watch": {
+      "label_zh": "需關注爭議",
+      "priority": 2,
+      "keywords": [
+        "爭議", "争议", "質疑", "质疑", "疑問", "疑问", "透明度", "不透明",
+        "善款去向", "捐款去向", "行政開支", "行政开支", "行政費", "行政费", "營運費", "运营费",
+        "財務報告", "财务报告", "審計", "审计", "退款", "退費", "退费",
+        "聯絡唔到", "联系不上", "客服差", "態度差", "态度差", "騷擾", "骚扰",
+        "硬銷", "硬销", "推銷", "推销", "街頭籌款", "街头筹款", "街站", "煩人", "烦人",
+        "批評", "批评", "負面", "负面", "風波", "风波", "熱議", "热议", "公關危機", "公关危机",
+        "controversy", "concern", "complaint", "refund", "transparency", "criticize", "backlash", "audit"
+      ]
+    },
+    "positive": {
+      "label_zh": "正面／公益動態",
+      "priority": 3,
+      "keywords": [
+        "感謝", "感谢", "多謝", "多谢", "支持", "點讚", "点赞", "好評", "好评",
+        "溫暖", "温暖", "感動", "感动", "愛心", "爱心", "義工", "义工", "志願者", "志愿者",
+        "助養兒童", "助养儿童", "饑饉三十", "饥馑三十", "饑饉", "饥馑", "Global 6K", "跑出希望",
+        "捐贈", "捐赠", "頒獎", "颁奖", "表彰", "榮獲", "荣获", "合作夥伴", "合作伙伴",
+        "正能量", "公益項目", "公益项目", "愛心捐贈", "爱心捐赠", "兒童保護", "儿童保护",
+        "救災援助", "救灾援助", "感謝信", "感谢信", "獲獎", "获奖",
+        "charity", "volunteer", "thankful", "grateful", "partnership", "award", "impact", "milestone"
+      ]
+    },
+    "neutral": {
+      "label_zh": "中性資訊",
+      "priority": 4,
+      "keywords": []
+    }
+  },
+  "topics": {
+    "crisis_risk": {
+      "label_zh": "投訴／爭議風險",
+      "keywords": [
+        "騙局", "骗局", "詐騙", "诈骗", "投訴", "投诉", "質疑", "质疑", "爭議", "争议",
+        "取消助養", "取消助养", "退捐", "退款", "行政費", "行政费", "善款去向", "維權", "维权",
+        "舉報", "举报", "黑幕", "醜聞", "丑闻", "造假", "扣款", "騷擾", "骚扰", "街站",
+        "scam", "fraud", "complaint", "boycott", "controversy", "refund"
+      ]
+    },
+    "disaster_relief": {
+      "label_zh": "救災／緊急救援",
+      "keywords": [
+        "地震", "洪水", "暴雨", "颱風", "台风", "旱災", "旱灾", "泥石流", "山泥傾瀉",
+        "救災", "救灾", "賑災", "赈灾", "救援", "緊急援助", "紧急援助", "應急", "应急",
+        "受災", "受灾", "災區", "灾区", "災後重建", "灾后重建", "物資", "物资", "人道主義", "人道主义",
+        "earthquake", "flood", "typhoon", "disaster", "emergency", "relief", "humanitarian"
+      ]
+    },
+    "fundraising": {
+      "label_zh": "籌款／助養活動",
+      "keywords": [
+        "籌款", "筹款", "募捐", "捐款", "助養", "助养", "饑饉三十", "饥馑三十", "饑饉", "饥馑",
+        "Global 6K", "義賣", "义卖", "慈善跑", "月捐", "善款", "愛心捐贈", "爱心捐赠",
+        "fundraising", "donation", "sponsor", "sponsorship", "charity run"
+      ]
+    },
+    "child_welfare": {
+      "label_zh": "兒童／社區發展",
+      "keywords": [
+        "兒童", "儿童", "留守兒童", "留守儿童", "助學", "助学", "教育", "學校", "学校",
+        "鄉村", "乡村", "農村", "农村", "社區", "社区", "潔淨食水", "洁净饮水", "水資源", "水资源",
+        "營養", "营养", "醫療", "医疗", "衛生", "卫生", "婦女", "妇女", "青少年",
+        "child", "children", "education", "water", "health", "community", "school"
+      ]
+    },
+    "partnership": {
+      "label_zh": "企業／機構合作",
+      "keywords": [
+        "合作", "攜手", "携手", "聯合", "联合", "夥伴", "伙伴", "簽約", "签约",
+        "企業社會責任", "企业社会责任", "ESG", "CSR", "公益基金", "基金會", "基金会",
+        "代表處", "代表处", "民政", "慈善總會", "慈善总会",
+        "partnership", "collaborate", "corporate", "foundation", "mou"
+      ]
+    },
+    "general": {
+      "label_zh": "一般提及",
+      "keywords": []
+    }
+  },
+  "alerts": {
+    "risk_levels_to_alert": ["high", "watch"],
+    "alert_on_all_new_mentions": false,
+    "max_alert_age_hours": 72
+  }
+}

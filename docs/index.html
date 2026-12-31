@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界宣明會社媒輿情監測｜微信微文 × 微博推文</title>
+  <meta name="description" content="自動監測微信公眾號微文與微博推文提及「世界宣明會／宣明會／世界宣明会／宣明会／World Vision」，內建風險與情緒標記、趨勢分析、即時預警及日報匯出。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-inner">
+        <div class="masthead-title-block">
+          <div class="masthead-kicker">WORLD VISION SOCIAL LISTENING · 微信微文 × 微博自動監測</div>
+          <h1 id="page-title">世界宣明會社媒輿情監測儀表板</h1>
+          <p class="masthead-sub">持續追蹤微信公眾號微文與微博推文品牌提及，自動標記投訴／爭議風險與公益動態</p>
+        </div>
+        <div class="masthead-actions">
+          <div class="meta-sync">
+            <span class="meta-label">最後掃描</span>
+            <span class="meta-value" id="last-updated">載入中…</span>
+          </div>
+          <div class="action-buttons">
+            <button type="button" class="btn btn-ghost" id="btn-sources" aria-haspopup="dialog">
+              <span class="status-dot" id="health-dot"></span>
+              API 狀態 <span id="sources-summary">—</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-export-csv">匯出 CSV</button>
+            <button type="button" class="btn btn-primary" id="btn-digest" aria-haspopup="dialog">產生輿情日報</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Setup Guide Banner (Auto-hidden once live API key is configured) -->
+    <section class="setup-banner" id="setup-banner" hidden aria-label="首次啟用提示">
+      <div class="setup-banner-main">
+        <span class="setup-pill">示例預覽模式 DEMO</span>
+        <div class="setup-text">
+          <strong>目前顯示示例預覽數據：</strong>只需於 GitHub Repo 設定免費的 <code>APIFY_API_TOKEN</code>（每月送 US$5 免費額度，免信用卡）或 <code>TIKHUB_API_KEY</code>，系統即自動切換為真實微信微文＋微博監測數據。
+        </div>
+      </div>
+      <div class="setup-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="btn-open-setup">查看 2 分鐘啟用步驟</button>
+      </div>
+    </section>
+
+    <main>
+      <!-- KPI Strip -->
+      <section class="kpi-strip" aria-label="監測統計概覽">
+        <div class="kpi-cell">
+          <span class="kpi-label">符合條件提及</span>
+          <strong class="kpi-value" id="kpi-total">—</strong>
+          <span class="kpi-note" id="kpi-platform-split">微信 — · 微博 —</span>
+        </div>
+        <div class="kpi-cell kpi-cell-alert" id="kpi-risk-card" role="button" tabindex="0" title="點擊篩選高風險與需關注貼文">
+          <span class="kpi-label">高風險／需關注預警</span>
+          <strong class="kpi-value kpi-danger" id="kpi-risk">—</strong>
+          <span class="kpi-note" id="kpi-risk-note">高風險 — · 關注 —</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">過去 24 小時新增</span>
+          <strong class="kpi-value" id="kpi-24h">—</strong>
+          <span class="kpi-note">即時社媒聲量熱度</span>
+        </div>
+        <div class="kpi-cell">
+          <span class="kpi-label">涉及帳號／公眾號</span>
+          <strong class="kpi-value" id="kpi-authors">—</strong>
+          <span class="kpi-note" id="kpi-top-kw">最常命中：—</span>
+        </div>
+      </section>
+
+      <!-- Keyword & Risk Quick Strip -->
+      <section class="keyword-strip" aria-label="監測關鍵詞與快速預警篩選">
+        <div class="keyword-head">
+          <span class="keyword-title">監測關鍵詞（5 組）</span>
+          <button type="button" class="risk-toggle-btn" id="btn-risk-only" aria-pressed="false">
+            🚨 只睇風險＋關注 <span class="count-badge" id="risk-total-count">0</span>
+          </button>
+          <a class="rss-link" href="./data/alerts.xml" target="_blank" rel="noopener noreferrer" title="在 Outlook 或 RSS 閱讀器訂閱預警貼文">預警 RSS</a>
+        </div>
+        <div class="keyword-chips" id="keyword-chips"></div>
+      </section>
+
+      <!-- Analytics Band -->
+      <section class="analytics-band" aria-label="聲量趨勢與風險分佈">
+        <div class="panel panel-timeline">
+          <div class="panel-header">
+            <div>
+              <h2 id="timeline-title">社媒聲量趨勢（微信 vs 微博）</h2>
+              <div class="legend-inline">
+                <span class="legend-item"><i class="swatch swatch-wechat"></i>微信微文</span>
+                <span class="legend-item"><i class="swatch swatch-weibo"></i>微博推文</span>
+              </div>
+            </div>
+            <span class="panel-hint">點擊長條可篩選該時段</span>
+          </div>
+          <div class="timeline-wrap" id="timeline-chart" role="img" aria-label="微信與微博提及趨勢長條圖"></div>
+        </div>
+
+        <div class="panel panel-breakdown">
+          <div class="panel-header">
+            <div class="tab-mini" role="tablist" aria-label="分佈檢視切換">
+              <button type="button" class="tab-mini-btn active" data-mode="risk" role="tab" aria-selected="true">風險／情緒</button>
+              <button type="button" class="tab-mini-btn" data-mode="topic" role="tab" aria-selected="false">議題分類</button>
+              <button type="button" class="tab-mini-btn" data-mode="keyword" role="tab" aria-selected="false">關鍵詞</button>
+            </div>
+            <span class="panel-hint">點擊快速篩選</span>
+          </div>
+          <div class="breakdown-list" id="breakdown-list"></div>
+        </div>
+      </section>
+
+      <!-- Filter Toolbar -->
+      <section class="toolbar" aria-label="篩選與搜尋">
+        <div class="toolbar-row-top">
+          <div class="segmented" role="tablist" aria-label="平台篩選">
+            <button type="button" class="seg-btn active" data-platform="all" role="tab" aria-selected="true">全部平台</button>
+            <button type="button" class="seg-btn" data-platform="wechat" role="tab" aria-selected="false">微信微文</button>
+            <button type="button" class="seg-btn" data-platform="weibo" role="tab" aria-selected="false">微博推文</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.75" />
+                <path d="M13.5 13.5L17 17" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="search-input" class="search-input" placeholder="搜尋標題、內容、公眾號、微博帳號或風險詞…" autocomplete="off" />
+            </div>
+
+            <select id="time-filter" class="select-input" aria-label="時間範圍">
+              <option value="24h">過去 24 小時</option>
+              <option value="7d">過去 7 日</option>
+              <option value="30d" selected>過去 30 日</option>
+              <option value="90d">過去 3 個月</option>
+              <option value="180d">過去半年</option>
+              <option value="all">全部時間</option>
+            </select>
+
+            <button type="button" class="btn btn-star-filter" id="btn-starred-only" aria-pressed="false">
+              ★ 已標記 <span id="starred-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row-bottom">
+          <div class="risk-pills" id="risk-pills" aria-label="風險等級篩選"></div>
+          <div class="active-filters" id="active-filters"></div>
+        </div>
+      </section>
+
+      <!-- Feed Section -->
+      <section class="feed-section" aria-label="社媒貼文清單">
+        <div class="feed-meta-bar">
+          <span id="feed-count">載入貼文中…</span>
+          <span class="feed-note">標記 ★ 會儲存在瀏覽器，方便團隊挑選貼文整理每日簡報</span>
+        </div>
+
+        <div class="feed-list" id="feed-list"></div>
+
+        <div class="load-more-wrap" id="load-more-wrap" hidden>
+          <button type="button" class="btn btn-ghost btn-wide" id="btn-load-more">載入更多貼文</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>World Vision Social Monitor · GitHub Pages + GitHub Actions</span>
+        <span class="footer-sep">·</span>
+        <span>支援 Apify（免費額度）與 TikHub 雙引擎接口（僅供公開品牌輿情監察參考）</span>
+      </div>
+      <div class="footer-right">
+        <span id="footer-updated">—</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- API / Source Health & Setup Modal -->
+  <div class="modal-backdrop" id="modal-sources" role="dialog" aria-modal="true" aria-labelledby="modal-sources-title" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-sources-title">數據源 API 狀態與啟用指南</h2>
+          <p class="modal-sub" id="modal-sources-sub">上次掃描：—</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-sources" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>數據源</th>
+                <th>平台</th>
+                <th>引擎</th>
+                <th>狀態</th>
+                <th class="num">抓回</th>
+                <th class="num">命中</th>
+                <th>備註</th>
+              </tr>
+            </thead>
+            <tbody id="sources-tbody"></tbody>
+          </table>
+        </div>
+        <div class="setup-guide-box">
+          <h3>如何啟用真實數據（約 2 分鐘）</h3>
+          <ol>
+            <li><strong>方案 A（免信用卡起步）</strong>：前往 <strong>apify.com</strong> 免費註冊帳號（每月自動送 US$5 免費額度）→ <strong>Settings → API &amp; Integrations</strong> 複製 Personal API Token → 到本 Repo <strong>Settings → Secrets and variables → Actions</strong> 新增 Secret <code>APIFY_API_TOKEN</code>。</li>
+            <li><strong>方案 B（高覆蓋擴充／可與 Apify 並用）</strong>：前往 <strong>tikhub.io</strong> 註冊並儲值（最低 US$5，支援 PayPal／支付寶）→ 複製 API Key → 於同處新增 Secret <code>TIKHUB_API_KEY</code>。</li>
+            <li>完成後到 Repo <strong>Actions → Scheduled Social Monitor → Run workflow</strong>，約 1–2 分鐘後重新整理本頁即自動切換為真實數據。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Digest Modal -->
+  <div class="modal-backdrop" id="modal-digest" role="dialog" aria-modal="true" aria-labelledby="modal-digest-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-digest-title">產生輿情日報摘要（可貼入 Outlook／Teams）</h2>
+          <p class="modal-sub">自動按風險等級排序，一鍵複製整齊簡報格式</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-digest" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="digest-controls">
+          <div class="segmented segmented-sm" role="tablist">
+            <button type="button" class="seg-btn active" data-digest="filtered">目前篩選</button>
+            <button type="button" class="seg-btn" data-digest="risk">高風險＋關注</button>
+            <button type="button" class="seg-btn" data-digest="24h">過去 24 小時</button>
+            <button type="button" class="seg-btn" data-digest="7d">過去 7 日</button>
+            <button type="button" class="seg-btn" data-digest="starred">已標記 ★</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-copy-digest">複製文字摘要</button>
+        </div>
+        <textarea id="digest-textarea" class="digest-textarea" readonly aria-label="輿情日報摘要內容"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
