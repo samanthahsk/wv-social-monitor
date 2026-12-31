@@ -1,7 +1,7 @@
 {
   "brand_name": "World Vision China（世界宣明會・中國內地工作）",
-  "updated_at": "2026-12-31T17:13:51.657666Z",
-  "updated_at_hkt": "2027-01-01 01:13 HKT",
+  "updated_at": "2026-12-31T19:14:25.537667Z",
+  "updated_at_hkt": "2027-01-01 03:14 HKT",
   "lookback_window": "30d",
   "priority_regions": [
     {
@@ -212,7 +212,7 @@
       "language": "EN",
       "note": "Google News US",
       "status": "ok",
-      "fetched": 16,
+      "fetched": 17,
       "matched": 0,
       "message": ""
     },
@@ -356,7 +356,7 @@
       "office_hint": "",
       "language": "ZH",
       "published_at": "2026-11-20T04:00:00Z",
-      "fetched_at": "2026-12-31T17:13:51.657666Z",
+      "fetched_at": "2026-12-31T19:14:25.537667Z",
       "id": "5aeb5fa6a16359a4",
       "group": "hk",
       "group_label": "香港傳媒",
